@@ -1,0 +1,264 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
+  background: var(--laca);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--laca);
+  color: var(--marfil);
+  font-family: var(--serif);
+  font-size: var(--t-base);
+  font-optical-sizing: auto;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ambar);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  background: var(--grafito);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--marfil);
+  color: var(--laca);
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Botones ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  color: var(--marfil);
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+.btn:hover {
+  border-color: var(--acero);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.btn--accent {
+  border-color: var(--rojo);
+  background: var(--rojo);
+  color: #fff;
+}
+.btn--accent:hover {
+  border-color: var(--rojo-hover);
+  background: var(--rojo-hover);
+}
+.btn--accent[aria-pressed='true'] {
+  background: transparent;
+  color: var(--marfil);
+}
+.btn--quiet {
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 0.2rem;
+  color: var(--acero);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--linea-fuerte);
+  border-radius: 4px;
+  min-height: 2.75rem;
+}
+.btn--quiet:hover {
+  color: var(--marfil);
+  text-decoration-color: var(--marfil);
+  border-color: transparent;
+}
+.btn--small {
+  min-height: 2.5rem;
+  padding: 0.4rem 1rem;
+}
+.btn--large {
+  min-height: 3.25rem;
+  padding: 0.8rem 1.6rem;
+  font-size: var(--t-base);
+}
+
+.link {
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+  color: var(--acero);
+  text-underline-offset: 0.3em;
+}
+.link:hover {
+  color: var(--marfil);
+}
+
+/* ---------- Encabezado ---------- */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+  border-bottom: 1px solid transparent;
+}
+.site-header--solid {
+  background: rgba(7, 9, 12, 0.86);
+  border-bottom-color: var(--linea);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.wordmark {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav {
+  display: flex;
+  gap: 1.75rem;
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+}
+.site-nav a {
+  color: var(--acero-tenue);
+  text-decoration: none;
+  padding: 0.5rem 0;
+}
+.site-nav a:hover {
+  color: var(--marfil);
+}
+@media (max-width: 860px) {
+  .site-nav {
+    display: none;
+  }
+  .site-header .btn {
+    margin-left: auto;
+  }
+}
+
+/* ---------- Secciones genéricas ---------- */
+
+.section {
+  position: relative;
+  padding: clamp(5rem, 3rem + 7vw, 9rem) var(--gutter);
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin: 0 auto;
+}
+.section__intro {
+  max-width: 40rem;
+  margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+}
+.section__title {
+  margin: 0 0 1rem;
+  font-size: var(--t-xl);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.section__lead {
+  margin: 0;
+  max-width: 34em;
+  color: var(--acero);
+  font-size: var(--t-md);
+  line-height: 1.55;
+}
+
+/* ---------- Pie ---------- */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  align-items: baseline;
+  padding: 2.5rem var(--gutter) 3rem;
+  border-top: 1px solid var(--linea);
+  color: var(--acero-tenue);
+  font-size: var(--t-base);
+}
+.site-footer p {
+  margin: 0;
+}
+.site-footer .wordmark {
+  color: var(--marfil);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

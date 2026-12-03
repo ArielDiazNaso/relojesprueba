@@ -1,0 +1,475 @@
+/* ------------------------------------------------------------------ */
+/* Foto de estudio                                                      */
+/* ------------------------------------------------------------------ */
+
+.studio__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.studio__note {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--acero-tenue);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 999px;
+}
+.segmented__option {
+  min-height: 2.5rem;
+  padding: 0.35rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--acero);
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+  cursor: pointer;
+}
+.segmented__option[aria-checked='true'] {
+  background: var(--marfil);
+  color: var(--laca);
+}
+.segmented__option:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Marco: fondo de estudio con foco de luz y piso */
+.studio__frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 38%, #1f242c 0%, #0d1015 55%, #07090c 100%);
+}
+.studio__frame::after {
+  /* Viñeta del marco */
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 120px 30px rgba(0, 0, 0, 0.65);
+}
+
+.studio__frame--empty {
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  border-style: dashed;
+  border-color: var(--linea-fuerte);
+}
+.studio__frame--empty::after {
+  display: none;
+}
+.studio__empty {
+  max-width: 32rem;
+  text-align: center;
+  color: var(--acero);
+  font-size: 1rem;
+}
+.studio__empty-title {
+  margin: 0 0 0.5rem;
+  color: var(--marfil);
+  font-size: var(--t-md);
+}
+
+/* Foto original con tratamiento de estudio (cuando no hay versión editada) */
+.studio__graded {
+  position: absolute;
+  inset: 0;
+}
+.studio__graded img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.14) brightness(0.86) saturate(0.82);
+}
+.studio__graded::before,
+.studio__graded::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.studio__graded::before {
+  /* Viñeta fuerte que apaga el fondo y concentra la mirada en el reloj */
+  background: radial-gradient(ellipse 42% 52% at 50% 50%, transparent 0%, rgba(7, 9, 12, 0.55) 70%, rgba(7, 9, 12, 0.94) 100%);
+}
+.studio__graded::after {
+  /* Barrido de luz sobre el cristal */
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.09) 44%, transparent 56%);
+  mix-blend-mode: screen;
+}
+
+/* Foto editada recortada: flota sobre el fondo con reflejo en el piso */
+.studio__cutout {
+  position: absolute;
+  inset: 6% 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.studio__cutout img {
+  height: 74%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
+}
+.studio__cutout .studio__reflection {
+  height: 74%;
+  margin-top: 2px;
+  transform: scaleY(-1);
+  opacity: 0.22;
+  filter: blur(1.5px);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 38%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 38%);
+}
+
+/* ---------- Comparación antes / después ---------- */
+
+.compare {
+  --pos: 50%;
+  touch-action: pan-y;
+}
+.compare__layer {
+  position: absolute;
+  inset: 0;
+}
+.compare__before img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.compare__after {
+  clip-path: inset(0 0 0 var(--pos));
+}
+.compare__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.compare__handle::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -0.5px;
+  width: 1px;
+  background: var(--marfil);
+  opacity: 0.8;
+}
+.compare__handle span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  translate: -50% -50%;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--marfil);
+  background:
+    linear-gradient(var(--marfil), var(--marfil)) 13px 50% / 5px 1.5px no-repeat,
+    linear-gradient(var(--marfil), var(--marfil)) 22px 50% / 5px 1.5px no-repeat,
+    rgba(7, 9, 12, 0.7);
+}
+.compare__input {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  opacity: 0;
+}
+.compare__input:focus-visible {
+  opacity: 0.01;
+}
+.compare:has(.compare__input:focus-visible) .compare__handle span {
+  outline: 2px solid var(--ambar);
+  outline-offset: 3px;
+}
+.compare__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 48px;
+  height: 100vh;
+}
+.compare__input::-moz-range-thumb {
+  width: 48px;
+  height: 100vh;
+  border: 0;
+}
+.compare__tag {
+  position: absolute;
+  bottom: 1rem;
+  z-index: 2;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 4px;
+  background: rgba(7, 9, 12, 0.7);
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  pointer-events: none;
+}
+.compare__tag--before {
+  left: 1rem;
+}
+.compare__tag--after {
+  right: 1rem;
+}
+
+/* ---------- Vista editorial ---------- */
+
+.editorial {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr minmax(12rem, 16rem);
+  aspect-ratio: auto;
+  min-height: min(44rem, 70vh);
+}
+.editorial__image {
+  position: relative;
+  min-height: 22rem;
+}
+.editorial__notes {
+  list-style: none;
+  margin: 0;
+  padding: 2rem 1.75rem;
+  border-left: 1px solid var(--linea);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.4rem;
+  z-index: 1;
+}
+.editorial__notes li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.editorial__label {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--acero-tenue);
+}
+.editorial__value {
+  font-size: var(--t-md);
+  line-height: 1.25;
+}
+.editorial__caption {
+  grid-column: 1 / -1;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--linea);
+  font-style: italic;
+  color: var(--acero);
+  z-index: 1;
+}
+
+@media (max-width: 760px) {
+  .studio__frame {
+    aspect-ratio: 4 / 5;
+  }
+  .editorial {
+    grid-template-columns: 1fr;
+    aspect-ratio: auto;
+  }
+  .editorial__image {
+    aspect-ratio: 4 / 5;
+  }
+  .editorial__notes {
+    border-left: 0;
+    border-top: 1px solid var(--linea);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+  .editorial__value {
+    font-size: 1.05rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Especificaciones                                                     */
+/* ------------------------------------------------------------------ */
+
+.specs__list {
+  border-top: 1px solid var(--linea-fuerte);
+}
+.spec {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  padding: clamp(2rem, 1.5rem + 2vw, 3rem) 0;
+  border-bottom: 1px solid var(--linea);
+}
+.spec__title {
+  margin: 0 0 0.75rem;
+  font-size: var(--t-lg);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+}
+.spec__text {
+  margin: 0 0 0.75rem;
+  max-width: 33em;
+  color: var(--acero);
+}
+.spec__action {
+  font-size: var(--t-sm);
+}
+.spec__data {
+  margin: 0;
+  align-self: start;
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+}
+.spec__row {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px dotted var(--linea-fuerte);
+}
+.spec__row:last-child {
+  border-bottom: 0;
+}
+.spec__row dt {
+  color: var(--acero-tenue);
+}
+.spec__row dd {
+  margin: 0;
+  color: var(--marfil);
+}
+
+@media (max-width: 760px) {
+  .spec {
+    grid-template-columns: 1fr;
+  }
+  .spec__row {
+    grid-template-columns: 8rem 1fr;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Consulta                                                             */
+/* ------------------------------------------------------------------ */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.contact__intro .btn {
+  margin-top: 2rem;
+}
+.contact__info {
+  margin: 2.5rem 0 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.contact__info dt {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--acero-tenue);
+}
+.contact__info dd {
+  margin: 0;
+}
+
+.form {
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 10px;
+  background: var(--grafito);
+}
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+.field label {
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+  color: var(--acero);
+}
+.field__optional {
+  color: var(--acero-tenue);
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 6px;
+  background: var(--laca);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.field select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--acero) 50%),
+    linear-gradient(135deg, var(--acero) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 55%,
+    calc(100% - 13px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2rem;
+}
+.field textarea {
+  resize: vertical;
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--acero-tenue);
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--acero);
+}
+.field [aria-invalid='true'] {
+  border-color: var(--rojo);
+}
+.field__error {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: #f0857f;
+}
+.form .btn {
+  justify-self: start;
+}
+.form__status {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+  color: var(--acero);
+}
+
+@media (max-width: 860px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,384 @@
+import {
+  CanvasTexture,
+  ClampToEdgeWrapping,
+  RepeatWrapping,
+  SRGBColorSpace,
+  type Texture,
+} from 'three';
+import { DIAL } from './dimensions';
+
+/**
+ * Texturas dibujadas en canvas: no dependen de imágenes externas y se ven nítidas al acercar.
+ * Todas las texturas circulares usan mapeo plano: el canvas completo cubre el diámetro exterior.
+ */
+
+const MONO = '"IBM Plex Mono", ui-monospace, monospace';
+const SERIF = '"Bodoni Moda", "Didot", Georgia, serif';
+
+const INK = '#e9e6de';
+const INK_SOFT = 'rgba(233, 230, 222, 0.55)';
+const RED = '#c2362f';
+
+function canvas(size: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D no disponible');
+  return [c, ctx];
+}
+
+function finish(c: HTMLCanvasElement, maxAnisotropy: number, color = true, repeat = false): Texture {
+  const t = new CanvasTexture(c);
+  if (color) t.colorSpace = SRGBColorSpace;
+  t.anisotropy = maxAnisotropy;
+  t.wrapS = t.wrapT = repeat ? RepeatWrapping : ClampToEdgeWrapping;
+  t.needsUpdate = true;
+  return t;
+}
+
+/** Escribe texto siguiendo un arco, centrado en `angle` (radianes desde las 12, horario). */
+function arcText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  radius: number,
+  angle: number,
+  font: string,
+  color: string,
+  letterSpacing = 0,
+) {
+  ctx.save();
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const widths = [...text].map((ch) => ctx.measureText(ch).width + letterSpacing);
+  const total = widths.reduce((a, b) => a + b, 0);
+  let a = angle - total / radius / 2;
+  [...text].forEach((ch, i) => {
+    const w = widths[i];
+    a += w / radius / 2;
+    ctx.save();
+    ctx.rotate(a);
+    ctx.fillText(ch, 0, -radius);
+    ctx.restore();
+    a += w / radius / 2;
+  });
+  ctx.restore();
+}
+
+/* ------------------------------------------------------------------ */
+/* Bisel taquimétrico                                                   */
+/* ------------------------------------------------------------------ */
+
+export const TACHY_VALUES = [500, 400, 300, 250, 200, 180, 160, 140, 120, 110, 100, 90, 85, 80, 75, 70, 65, 60];
+
+/** Ángulo (rad) de un valor taquimétrico: el segundo 3600/v del minuto. */
+export const tachyAngle = (v: number) => (3600 / v / 60) * Math.PI * 2;
+
+export function makeBezelTexture(innerRatio: number, maxAnisotropy: number, size = 2048): Texture {
+  const [c, ctx] = canvas(size);
+  const R = size / 2;
+  ctx.translate(R, R);
+
+  // Esmalte negro con un leve brillo radial
+  const g = ctx.createRadialGradient(0, 0, R * innerRatio, 0, 0, R);
+  g.addColorStop(0, '#0b0c0e');
+  g.addColorStop(0.5, '#060708');
+  g.addColorStop(1, '#0d0e10');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(0, 0, R, 0, Math.PI * 2);
+  ctx.fill();
+
+  const rOut = R * 0.975;
+  const band = R * (1 - innerRatio);
+  const rText = R * innerRatio + band * 0.42;
+
+  // Rayitas finas entre 7 y 60 segundos
+  ctx.strokeStyle = INK_SOFT;
+  for (let s = 7.5; s < 60; s += 0.5) {
+    const a = (s / 60) * Math.PI * 2;
+    const long = s % 1 === 0;
+    ctx.save();
+    ctx.rotate(a);
+    ctx.lineWidth = long ? size * 0.0016 : size * 0.001;
+    ctx.beginPath();
+    ctx.moveTo(0, -rOut);
+    ctx.lineTo(0, -(rOut - band * (long ? 0.16 : 0.09)));
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Números de la escala
+  const fontPx = band * 0.3;
+  TACHY_VALUES.forEach((v) => {
+    const a = tachyAngle(v);
+    ctx.save();
+    ctx.rotate(a);
+    ctx.fillStyle = v === 60 ? RED : INK;
+    ctx.fillRect(-size * 0.0018, -rOut, size * 0.0036, band * 0.26);
+    ctx.restore();
+    if (v === 60) return;
+    arcText(ctx, String(v), rText, a, `500 ${fontPx}px ${MONO}`, INK);
+  });
+
+  // Marca roja a las 12 y la palabra de la escala en el tramo vacío
+  ctx.save();
+  ctx.fillStyle = RED;
+  ctx.beginPath();
+  ctx.moveTo(0, -(rText - fontPx * 0.55));
+  ctx.lineTo(-fontPx * 0.45, -(rText + fontPx * 0.45));
+  ctx.lineTo(fontPx * 0.45, -(rText + fontPx * 0.45));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+  arcText(ctx, 'TAQUÍMETRO', rText, tachyAngle(500) * 0.5, `500 ${fontPx * 0.62}px ${MONO}`, INK_SOFT, fontPx * 0.18);
+
+  return finish(c, maxAnisotropy);
+}
+
+/* ------------------------------------------------------------------ */
+/* Esfera                                                              */
+/* ------------------------------------------------------------------ */
+
+const DIAS = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
+
+export interface DialTextureOptions {
+  date: Date;
+  brand: string;
+  maxAnisotropy: number;
+  size?: number;
+}
+
+export function makeDialTexture({ date, brand, maxAnisotropy, size = 2048 }: DialTextureOptions): Texture {
+  const [c, ctx] = canvas(size);
+  const R = size / 2;
+  const mm = R / DIAL.radius; // píxeles por milímetro
+  ctx.translate(R, R);
+
+  // Base negra con acabado soleil (rayos que cambian el brillo según el ángulo)
+  ctx.fillStyle = '#08090b';
+  ctx.fillRect(-R, -R, size, size);
+  for (let i = 0; i < 720; i++) {
+    const a = (i / 720) * Math.PI * 2;
+    const k = 0.5 + 0.5 * Math.cos(a * 2 - 0.8);
+    ctx.strokeStyle = `rgba(150, 160, 175, ${0.012 + k * 0.035})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(a) * R, Math.sin(a) * R);
+    ctx.stroke();
+  }
+  const vignette = ctx.createRadialGradient(0, 0, R * 0.2, 0, 0, R);
+  vignette.addColorStop(0, 'rgba(0,0,0,0)');
+  vignette.addColorStop(1, 'rgba(0,0,0,0.55)');
+  ctx.fillStyle = vignette;
+  ctx.fillRect(-R, -R, size, size);
+
+  // Pista de minutos y quintos de segundo
+  const rTrack = R * 0.965;
+  for (let i = 0; i < 300; i++) {
+    const a = (i / 300) * Math.PI * 2;
+    const minute = i % 5 === 0;
+    const five = i % 25 === 0;
+    ctx.save();
+    ctx.rotate(a);
+    ctx.fillStyle = five ? INK : minute ? 'rgba(233,230,222,0.85)' : INK_SOFT;
+    const len = five ? 1.1 * mm : minute ? 0.8 * mm : 0.45 * mm;
+    const w = five ? 0.22 * mm : minute ? 0.14 * mm : 0.07 * mm;
+    ctx.fillRect(-w / 2, -rTrack, w, len);
+    ctx.restore();
+  }
+
+  // Subesferas
+  for (const sub of DIAL.subdials) {
+    const cx = sub.x * mm;
+    const cy = -sub.y * mm;
+    const r = DIAL.subRadius * mm;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = '#0b0c0f';
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+    // Azurage: anillos concéntricos muy finos
+    for (let k = 0; k < r; k += 0.09 * mm) {
+      ctx.strokeStyle = `rgba(190, 196, 206, ${k % (0.18 * mm) < 0.09 * mm ? 0.07 : 0.025})`;
+      ctx.lineWidth = 0.045 * mm;
+      ctx.beginPath();
+      ctx.arc(0, 0, k, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    // Escala
+    const ticks = sub.ticks;
+    for (let i = 0; i < ticks; i++) {
+      const a = (i / ticks) * Math.PI * 2;
+      const major = i % sub.majorEvery === 0;
+      ctx.save();
+      ctx.rotate(a);
+      ctx.fillStyle = major ? INK : INK_SOFT;
+      const len = major ? 0.75 * mm : 0.4 * mm;
+      const w = major ? 0.16 * mm : 0.08 * mm;
+      ctx.fillRect(-w / 2, -r * 0.96, w, len);
+      ctx.restore();
+    }
+    ctx.font = `500 ${0.95 * mm}px ${MONO}`;
+    ctx.fillStyle = INK;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    sub.labels.forEach((label, i) => {
+      const a = ((i + 1) / sub.labels.length) * Math.PI * 2;
+      const rr = r * 0.6;
+      ctx.fillText(label, Math.sin(a) * rr, -Math.cos(a) * rr);
+    });
+    ctx.restore();
+  }
+
+  // Ventana de día y fecha a las 3
+  const w = DIAL.window;
+  ctx.save();
+  ctx.translate(w.x * mm, -w.y * mm);
+  ctx.fillStyle = '#ece8de';
+  ctx.fillRect((-w.width / 2) * mm, (-w.height / 2) * mm, w.width * mm, w.height * mm);
+  ctx.fillStyle = '#121212';
+  ctx.font = `600 ${1.45 * mm}px ${MONO}`;
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  const dia = DIAS[date.getDay()];
+  ctx.fillText(dia, (-w.width / 2 + 0.55) * mm, 0.08 * mm);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = dia === 'DOM' ? RED : '#121212';
+  ctx.fillText(String(date.getDate()), (w.width / 2 - 0.5) * mm, 0.08 * mm);
+  ctx.restore();
+
+  // Marca de la tienda en arco sobre la subesfera de las 12; rótulos técnicos junto al centro
+  arcText(ctx, brand, DIAL.brandArcR * mm, 0, `500 ${0.92 * mm}px ${SERIF}`, INK, 0.03 * mm);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `500 ${0.56 * mm}px ${MONO}`;
+  ctx.fillStyle = INK_SOFT;
+  ctx.fillText('AUTOMÁTICO', 0, -2.05 * mm);
+  ctx.fillStyle = RED;
+  ctx.fillText('CRONÓGRAFO', 0, 2.05 * mm);
+
+  return finish(c, maxAnisotropy);
+}
+
+/** Rehaut: anillo inclinado entre esfera y cristal con la escala de segundos. */
+export function makeFlangeTexture(innerRatio: number, maxAnisotropy: number, size = 1024): Texture {
+  const [c, ctx] = canvas(size);
+  const R = size / 2;
+  ctx.translate(R, R);
+  ctx.fillStyle = '#0a0b0d';
+  ctx.beginPath();
+  ctx.arc(0, 0, R, 0, Math.PI * 2);
+  ctx.fill();
+  const band = R * (1 - innerRatio);
+  for (let i = 0; i < 240; i++) {
+    const a = (i / 240) * Math.PI * 2;
+    const major = i % 20 === 0;
+    const mid = i % 4 === 0;
+    ctx.save();
+    ctx.rotate(a);
+    ctx.fillStyle = major ? INK : mid ? 'rgba(233,230,222,0.7)' : INK_SOFT;
+    const len = band * (major ? 0.6 : mid ? 0.42 : 0.26);
+    const w = major ? size * 0.004 : size * 0.0018;
+    ctx.fillRect(-w / 2, -R * innerRatio - len, w, len);
+    ctx.restore();
+  }
+  return finish(c, maxAnisotropy);
+}
+
+/* ------------------------------------------------------------------ */
+/* Decoraciones del movimiento                                          */
+/* ------------------------------------------------------------------ */
+
+/** Côtes de Genève: bandas paralelas con brillo en degradé. Se usa como mapa de color y de rugosidad. */
+export function makeCotesTexture(maxAnisotropy: number, size = 512): { map: Texture; roughness: Texture } {
+  const [c, ctx] = canvas(size);
+  const [rc, rctx] = canvas(size);
+  const bands = 8;
+  const h = size / bands;
+  for (let b = 0; b < bands; b++) {
+    const g = ctx.createLinearGradient(0, b * h, 0, (b + 1) * h);
+    g.addColorStop(0, '#8d929a');
+    g.addColorStop(0.45, '#e3e6ea');
+    g.addColorStop(0.55, '#f2f3f5');
+    g.addColorStop(1, '#7d828a');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, b * h, size, h);
+    const rg = rctx.createLinearGradient(0, b * h, 0, (b + 1) * h);
+    rg.addColorStop(0, '#9a9a9a');
+    rg.addColorStop(0.5, '#3a3a3a');
+    rg.addColorStop(1, '#9a9a9a');
+    rctx.fillStyle = rg;
+    rctx.fillRect(0, b * h, size, h);
+  }
+  const map = finish(c, maxAnisotropy, true, true);
+  const roughness = finish(rc, maxAnisotropy, false, true);
+  return { map, roughness };
+}
+
+/** Perlage: círculos superpuestos tipo graneado, para la platina. */
+export function makePerlageTexture(maxAnisotropy: number, size = 1024): Texture {
+  const [c, ctx] = canvas(size);
+  ctx.fillStyle = '#9fa4ab';
+  ctx.fillRect(0, 0, size, size);
+  const step = size / 22;
+  for (let y = 0; y < size + step; y += step * 0.8) {
+    for (let x = 0; x < size + step; x += step * 0.8) {
+      const g = ctx.createRadialGradient(x - step * 0.2, y - step * 0.2, 0, x, y, step * 0.62);
+      g.addColorStop(0, 'rgba(240,242,245,0.9)');
+      g.addColorStop(0.6, 'rgba(170,175,182,0.7)');
+      g.addColorStop(1, 'rgba(110,115,122,0.9)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, step * 0.62, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  return finish(c, maxAnisotropy, true, true);
+}
+
+/** Disco de fechas visible al separar la esfera. */
+export function makeDateDiscTexture(innerRatio: number, maxAnisotropy: number, size = 1024): Texture {
+  const [c, ctx] = canvas(size);
+  const R = size / 2;
+  ctx.translate(R, R);
+  ctx.fillStyle = '#e6e2d8';
+  ctx.beginPath();
+  ctx.arc(0, 0, R, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#1a1a1a';
+  ctx.font = `600 ${R * 0.07}px ${MONO}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const rr = R * (innerRatio + (1 - innerRatio) * 0.5);
+  for (let d = 1; d <= 31; d++) {
+    const a = ((d - 1) / 31) * Math.PI * 2;
+    ctx.save();
+    ctx.rotate(a);
+    ctx.fillText(String(d), 0, -rr);
+    ctx.restore();
+  }
+  return finish(c, maxAnisotropy);
+}
+
+/** Grabado del rotor: nombre de la tienda en arco. Mapa de rugosidad/color claro sobre acero. */
+export function makeRotorTexture(brand: string, maxAnisotropy: number, size = 1024): Texture {
+  const [c, ctx] = canvas(size);
+  const R = size / 2;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, size, size);
+  ctx.translate(R, R);
+  // Côtes circulares
+  for (let r = R * 0.2; r < R; r += R * 0.06) {
+    ctx.strokeStyle = 'rgba(120,125,135,0.35)';
+    ctx.lineWidth = R * 0.012;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  arcText(ctx, brand.toUpperCase(), R * 0.72, 0, `600 ${R * 0.085}px ${SERIF}`, '#4b5058', R * 0.02);
+  return finish(c, maxAnisotropy);
+}
