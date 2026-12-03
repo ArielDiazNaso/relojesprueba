@@ -20,6 +20,10 @@ const EXPLODE_SPAN = 0.74;
 
 type Status = 'loading' | 'ready' | 'error';
 
+/** Mismo corte que los estilos del hero para celular y tablet vertical. */
+const compactLayout = window.matchMedia('(max-width: 900px)');
+const phonePortrait = window.matchMedia('(max-width: 600px) and (orientation: portrait)');
+
 const DEMO_ORDER: PartId[] = ['cristal', 'bisel', 'esfera', 'corona', 'movimiento', 'caja', 'brazalete'];
 
 export function Hero() {
@@ -48,7 +52,13 @@ export function Hero() {
     try {
       v = new WatchViewer(host, {
         reducedMotion,
-        horizontalShift: 0.2,
+        // Getters: se evalúan en cada cuadro o cambio de tamaño, así siguen al girar el celular
+        get horizontalShift() {
+          return compactLayout.matches ? 0 : 0.2;
+        },
+        get frameScale() {
+          return phonePortrait.matches ? 1.3 : 1;
+        },
         onSelect: (part) => viewerStore.select(part),
         onHover: (part) => viewerStore.hover(part),
         onUserInteract: () => stopDemo(),
@@ -254,8 +264,11 @@ export function Hero() {
             Un cronógrafo de acero, abierto pieza por pieza
           </h1>
           <p className="hero__lead">
-            Girá el reloj, separá sus piezas y tocá cada una para ver qué hace. Es el trabajo que hacemos todos los días en
-            el taller, ahora a la vista.
+            <span className="hero__lead-full">
+              Girá el reloj, separá sus piezas y tocá cada una para ver qué hace. Es el trabajo que hacemos todos los días
+              en el taller, ahora a la vista.
+            </span>
+            <span className="hero__lead-short">Giralo y tocá cada pieza para ver qué hace.</span>
           </p>
         </div>
 
@@ -318,7 +331,7 @@ export function Hero() {
           />
           <p className="hero__hint">
             <span className="hint--fine">Arrastrá para girar y usá la rueda para acercar.</span>
-            <span className="hint--coarse">Girá con dos dedos. Deslizá hacia abajo para separar las piezas.</span>
+            <span className="hint--coarse">Girá con dos dedos · Deslizá para despiezar</span>
           </p>
         </div>
       </div>

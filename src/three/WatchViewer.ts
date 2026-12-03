@@ -48,6 +48,8 @@ export interface WatchViewerOptions {
   onUserInteract?: () => void;
   /** Corrimiento horizontal del reloj en pantallas anchas, como fracción del ancho (0 = centrado). */
   horizontalShift: number;
+  /** Acercamiento del reloj armado (1 = encuadre normal). Se diluye con el despiece para que las piezas entren. */
+  frameScale?: number;
 }
 
 const smoothstep = (t: number) => t * t * (3 - 2 * t);
@@ -353,7 +355,8 @@ export class WatchViewer {
     // Con el despiece, el reloj gira de costado y la cámara se aleja un poco
     this.pivot.rotation.y = -smoothstep(e) * 0.32;
     this.pivot.rotation.x = smoothstep(e) * 0.1;
-    const zoom = 1 / (1 + smoothstep(e) * (this.camera.aspect < 1 ? 0.55 : 0.3));
+    const frame = 1 + ((this.options.frameScale ?? 1) - 1) * (1 - smoothstep(e));
+    const zoom = frame / (1 + smoothstep(e) * (this.camera.aspect < 1 ? 0.55 : 0.3));
     if (Math.abs(this.camera.zoom - zoom) > 1e-4) {
       this.camera.zoom = zoom;
       this.camera.updateProjectionMatrix();
