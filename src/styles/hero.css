@@ -456,6 +456,43 @@
   color: var(--acero-tenue);
 }
 
+/* ---------- Escritorio: el texto de arriba y los controles de abajo nunca se pisan ---------- */
+
+@media (min-width: 901px) {
+  .hero__copy {
+    max-width: min(46rem, 48vw);
+  }
+  /* El título crece con el alto de la pantalla y entra en una línea */
+  .hero__title {
+    font-size: min(var(--t-hero), 9vh);
+    margin-bottom: 0.9rem;
+  }
+}
+@media (min-width: 901px) and (max-height: 780px) {
+  .hero__copy {
+    top: calc(var(--header-h) + 2.5vh);
+  }
+  .scale__ends {
+    display: none;
+  }
+  .hero__meta {
+    margin-bottom: 0.9rem;
+  }
+  .hero__lead {
+    font-size: var(--t-base);
+  }
+  .hero__buttons {
+    margin-bottom: 1rem;
+  }
+}
+@media (min-width: 901px) and (max-height: 600px) {
+  .hero__lead,
+  .hero__note,
+  .hero__hint {
+    display: none;
+  }
+}
+
 /* ---------- Celular y tablet vertical ---------- */
 
 @media (max-width: 900px) {
