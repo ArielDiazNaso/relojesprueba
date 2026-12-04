@@ -10,7 +10,9 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useViewerState, viewerStore } from '../state/viewerStore';
 import { WatchViewer, type AnchorScreen } from '../three/WatchViewer';
 import { buildProceduralWatch } from '../three/buildProceduralWatch';
+import type { WatchData } from '../watches/types';
 import { ExplodeScale, type ExplodeScaleHandle } from './ExplodeScale';
+import { OriginMark } from './OriginMark';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollToPlugin);
 
@@ -26,8 +28,15 @@ const phonePortrait = window.matchMedia('(max-width: 600px) and (orientation: po
 
 const DEMO_ORDER: PartId[] = ['cristal', 'bisel', 'esfera', 'corona', 'movimiento', 'caja', 'brazalete'];
 
-export function Hero() {
+interface HeroProps {
+  marca: string;
+  modelo: string;
+  origen: WatchData['origen'];
+}
+
+export function Hero({ marca, modelo, origen }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const scaleRef = useRef<ExplodeScaleHandle>(null);
   const hotspotRefs = useRef(new Map<PartId, HTMLButtonElement>());
@@ -142,6 +151,10 @@ export function Hero() {
         },
       });
       tl.to(viewer.params, { explode: 1, ease: 'none', duration: EXPLODE_SPAN }, EXPLODE_FROM);
+      // Al despiezar, el fondo se abre y se apaga un poco para que las piezas se lean mejor
+      if (backdropRef.current) {
+        tl.to(backdropRef.current, { opacity: 0.45, scale: 1.12, ease: 'none', duration: EXPLODE_SPAN }, EXPLODE_FROM);
+      }
       tl.set({}, {}, 1);
     },
     { scope: sectionRef, dependencies: [viewer, reducedMotion], revertOnUpdate: true },
@@ -225,6 +238,10 @@ export function Hero() {
   return (
     <section id="pieza" className="hero" ref={sectionRef} aria-labelledby="hero-title">
       <div className="hero__stage">
+        {/* Fondo de estudio: luz cenital, resplandor del país de origen y grano fino */}
+        <div className="hero__backdrop" ref={backdropRef} aria-hidden="true">
+          {origen.bandera === 'CH' && <div className="hero__flag" />}
+        </div>
         <div className="hero__viewer" data-status={status}>
           <div className="hero__canvas" ref={hostRef} />
           <div className={`hotspots${explodedEnough ? ' hotspots--named' : ''}`} aria-label="Piezas del reloj">
@@ -260,17 +277,18 @@ export function Hero() {
         </div>
 
         <div className="hero__copy">
-          <h2 id="hero-title" className="hero__title">
-            Un cronógrafo, abierto pieza por pieza
-          </h2>
-          <p className="hero__lead">
-            <span className="hero__lead-full">
-              Girá el reloj, separá sus piezas y tocá cada una para ver qué hace. Es el trabajo que hacemos todos los días
-              en el taller, ahora a la vista.
-            </span>
-            <span className="hero__lead-short">Giralo y tocá cada pieza para ver qué hace.</span>
+          <p className="hero__brand">{marca}</p>
+          <h1 id="hero-title" className="hero__title">
+            {modelo}
+          </h1>
+          <p className="hero__meta">
+            <OriginMark origen={origen} />
+            <span>Cronógrafo automático</span>
           </p>
-          <p className="hero__note">Modelo ilustrativo de un cronógrafo de este tipo, hecho por el taller.</p>
+          <p className="hero__lead">
+            Girá el reloj, separá sus piezas y tocá cada una para ver qué hace.
+          </p>
+          <p className="hero__note">Modelo 3D ilustrativo hecho por el taller.</p>
         </div>
 
         {selectedInfo && (

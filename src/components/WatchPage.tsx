@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react';
 import { site, whatsappUrl } from '../config/site';
-import { catalogHref, onNavClick } from '../router';
 import { viewerStore } from '../state/viewerStore';
 import { watchName } from '../watches';
 import type { WatchData } from '../watches/types';
 import { Contact } from './Contact';
 import { Hero } from './Hero';
-import { OriginMark } from './OriginMark';
 import { Specs } from './Specs';
 
-/** Página de un reloj: fotos y datos arriba, visor 3D, especificaciones y consulta. */
+/** Página de un reloj: arranca con el visor 3D; después fotos e historia, especificaciones y consulta. */
 export function WatchPage({ watch }: { watch: WatchData }) {
   const [foto, setFoto] = useState(0);
   const actual = watch.fotos[foto] ?? watch.fotos[0];
@@ -25,22 +23,9 @@ export function WatchPage({ watch }: { watch: WatchData }) {
 
   return (
     <main id="contenido">
-      <section className="watch" aria-labelledby="watch-title">
-        <a className="watch__back link" href={catalogHref()} onClick={onNavClick}>
-          <span aria-hidden="true">‹</span> Volver a la vitrina
-        </a>
+      <Hero marca={watch.marca} modelo={watch.modelo} origen={watch.origen} />
 
-        <div className="watch__heading">
-          <p className="watch-brand">{watch.marca}</p>
-          <h1 id="watch-title" className="watch__model">
-            {watch.modelo}
-          </h1>
-          <p className="watch-meta">
-            <OriginMark origen={watch.origen} />
-            {watch.referencia && <span>Ref. {watch.referencia}</span>}
-          </p>
-        </div>
-
+      <section id="fotos" className="watch" aria-labelledby="watch-title">
         <figure className="watch__media">
           <div className="watch__frame">
             <img
@@ -49,7 +34,7 @@ export function WatchPage({ watch }: { watch: WatchData }) {
               alt={actual.alt}
               width={actual.ancho}
               height={actual.alto}
-              fetchPriority="high"
+              loading="lazy"
             />
           </div>
           {watch.fotos.length > 1 && (
@@ -71,12 +56,16 @@ export function WatchPage({ watch }: { watch: WatchData }) {
         </figure>
 
         <div className="watch__body">
+          <h2 id="watch-title" className="watch__title">
+            La historia de la pieza
+          </h2>
           <div className="watch__story">
             {watch.historia.map((linea) => (
               <p key={linea}>{linea}</p>
             ))}
           </div>
           {watch.estado && <p className="watch__state">{watch.estado}</p>}
+          {watch.referencia && <p className="watch-meta">Ref. {watch.referencia}</p>}
           <div className="watch__actions">
             <a
               className="btn btn--accent btn--large"
@@ -86,14 +75,10 @@ export function WatchPage({ watch }: { watch: WatchData }) {
             >
               Consultar por WhatsApp
             </a>
-            <a className="btn" href="#pieza">
-              Ver en 3D
-            </a>
           </div>
         </div>
       </section>
 
-      <Hero />
       <Specs specs={watch.specs} />
       <Contact pieza={watchName(watch)} mensajeWhatsapp={watch.mensajeWhatsapp} />
     </main>

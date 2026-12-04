@@ -6,9 +6,11 @@ interface HeaderProps {
   /** Anclajes de la página actual. Vacío en la vitrina. */
   nav?: { href: string; label: string }[];
   mensajeWhatsapp?: string;
+  /** Muestra "‹ Vitrina" para volver al catálogo. */
+  back?: boolean;
 }
 
-export function SiteHeader({ nav = [], mensajeWhatsapp }: HeaderProps) {
+export function SiteHeader({ nav = [], mensajeWhatsapp, back = false }: HeaderProps) {
   const [solid, setSolid] = useState(false);
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 24);
@@ -19,6 +21,12 @@ export function SiteHeader({ nav = [], mensajeWhatsapp }: HeaderProps) {
 
   return (
     <header className={`site-header${solid ? ' site-header--solid' : ''}`}>
+      {back && (
+        <a href={catalogHref()} className="site-header__back" onClick={onNavClick} aria-label="Volver a la vitrina">
+          <span aria-hidden="true">‹</span>
+          <span className="site-header__back-text">Vitrina</span>
+        </a>
+      )}
       <a href={catalogHref()} className="wordmark" onClick={onNavClick}>
         {site.nombre}
       </a>

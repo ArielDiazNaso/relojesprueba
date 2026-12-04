@@ -5,7 +5,7 @@ import { useWatchSlug } from './router';
 import { findWatch } from './watches';
 
 const WATCH_NAV = [
-  { href: '#pieza', label: 'Pieza 3D' },
+  { href: '#fotos', label: 'Fotos e historia' },
   { href: '#especificaciones', label: 'Especificaciones' },
   { href: '#consulta', label: 'Consulta' },
 ];
@@ -19,7 +19,7 @@ export function App() {
       <a className="skip-link" href={watch ? '#consulta' : '#contenido'}>
         {watch ? 'Ir a la consulta' : 'Ir al contenido'}
       </a>
-      <SiteHeader nav={watch ? WATCH_NAV : []} mensajeWhatsapp={watch?.mensajeWhatsapp} />
+      <SiteHeader nav={watch ? WATCH_NAV : []} mensajeWhatsapp={watch?.mensajeWhatsapp} back={Boolean(watch)} />
       {watch ? <WatchPage key={watch.slug} watch={watch} /> : <Catalog />}
       <SiteFooter />
     </>
