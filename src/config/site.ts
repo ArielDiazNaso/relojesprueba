@@ -21,7 +21,7 @@ export const site: SiteConfig = {
   /** Número de WhatsApp en formato internacional, solo dígitos (ej. Argentina: 549 + área + número). */
   whatsapp: '5491100000000',
   /** Mensaje con el que se abre el chat desde los botones generales. */
-  mensajeWhatsapp: 'Hola, vi el cronógrafo de acero en la web y quería hacer una consulta.',
+  mensajeWhatsapp: 'Hola, vi la vitrina en la web y quería hacer una consulta.',
 
   direccion: '',
   horario: '',

@@ -29,6 +29,8 @@ export const viewerStore = {
   select: (part: PartId | null) => set({ selected: part }),
   hover: (part: PartId | null) => set({ hovered: part }),
   focus: (part: PartId) => set({ focusRequest: { part, id: (state.focusRequest?.id ?? 0) + 1 } }),
+  /** Al entrar a la página de otro reloj: sin selección ni pedidos pendientes. */
+  reset: () => set({ selected: null, hovered: null, focusRequest: null }),
 };
 
 export function useViewerState<T>(selector: (s: ViewerState) => T): T {

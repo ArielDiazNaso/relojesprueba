@@ -260,9 +260,9 @@ export function Hero() {
         </div>
 
         <div className="hero__copy">
-          <h1 id="hero-title" className="hero__title">
-            Un cronógrafo de acero, abierto pieza por pieza
-          </h1>
+          <h2 id="hero-title" className="hero__title">
+            Un cronógrafo, abierto pieza por pieza
+          </h2>
           <p className="hero__lead">
             <span className="hero__lead-full">
               Girá el reloj, separá sus piezas y tocá cada una para ver qué hace. Es el trabajo que hacemos todos los días
@@ -270,6 +270,7 @@ export function Hero() {
             </span>
             <span className="hero__lead-short">Giralo y tocá cada pieza para ver qué hace.</span>
           </p>
+          <p className="hero__note">Modelo ilustrativo de un cronógrafo de este tipo, hecho por el taller.</p>
         </div>
 
         {selectedInfo && (

@@ -1,7 +1,14 @@
 import { useEffect, useState } from 'react';
 import { site, whatsappUrl } from '../config/site';
+import { catalogHref, onNavClick } from '../router';
 
-export function SiteHeader() {
+interface HeaderProps {
+  /** Anclajes de la página actual. Vacío en la vitrina. */
+  nav?: { href: string; label: string }[];
+  mensajeWhatsapp?: string;
+}
+
+export function SiteHeader({ nav = [], mensajeWhatsapp }: HeaderProps) {
   const [solid, setSolid] = useState(false);
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 24);
@@ -12,16 +19,24 @@ export function SiteHeader() {
 
   return (
     <header className={`site-header${solid ? ' site-header--solid' : ''}`}>
-      <a href="#pieza" className="wordmark">
+      <a href={catalogHref()} className="wordmark" onClick={onNavClick}>
         {site.nombre}
       </a>
-      <nav className="site-nav" aria-label="Secciones">
-        <a href="#pieza">Pieza 3D</a>
-        <a href="#foto">Foto de estudio</a>
-        <a href="#especificaciones">Especificaciones</a>
-        <a href="#consulta">Consulta</a>
-      </nav>
-      <a className="btn btn--small" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+      {nav.length > 0 && (
+        <nav className="site-nav" aria-label="Secciones">
+          {nav.map((n) => (
+            <a key={n.href} href={n.href}>
+              {n.label}
+            </a>
+          ))}
+        </nav>
+      )}
+      <a
+        className="btn btn--small site-header__cta"
+        href={whatsappUrl(mensajeWhatsapp)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         WhatsApp
       </a>
     </header>

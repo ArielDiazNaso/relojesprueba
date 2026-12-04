@@ -1,7 +1,7 @@
-import { SPECS } from '../config/watch';
+import type { SpecGroup } from '../config/watch';
 import { viewerStore } from '../state/viewerStore';
 
-export function Specs() {
+export function Specs({ specs }: { specs: SpecGroup[] }) {
   return (
     <section id="especificaciones" className="section specs" aria-labelledby="specs-title">
       <div className="section__intro">
@@ -14,7 +14,7 @@ export function Specs() {
       </div>
 
       <div className="specs__list">
-        {SPECS.map((group) => (
+        {specs.map((group) => (
           <article key={group.id} className="spec" aria-labelledby={`spec-${group.id}`}>
             <div className="spec__body">
               <h3 id={`spec-${group.id}`} className="spec__title">

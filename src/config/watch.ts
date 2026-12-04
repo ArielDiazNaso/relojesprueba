@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Piezas del reloj y fichas técnicas.
  * Los valores técnicos son de referencia para un cronógrafo automático de este tipo:
  * revisalos y ajustalos a la pieza real antes de publicar.
@@ -77,59 +77,3 @@ export interface SpecGroup {
   pieza: PartId;
   datos: { etiqueta: string; valor: string }[];
 }
-
-export const SPECS: SpecGroup[] = [
-  {
-    id: 'movimiento',
-    titulo: 'Movimiento automático cronógrafo',
-    texto:
-      'Un calibre mecánico de carga automática con módulo de cronógrafo integrado. El rotor oscilante tensa el resorte real con cada movimiento de la muñeca; el volante oscila ocho veces por segundo.',
-    pieza: 'movimiento',
-    datos: [
-      { etiqueta: 'Tipo', valor: 'Automático, cronógrafo con leva' },
-      { etiqueta: 'Frecuencia', valor: '28.800 alt/h (4 Hz)' },
-      { etiqueta: 'Reserva de marcha', valor: '42 h aprox.' },
-      { etiqueta: 'Rubíes', valor: '25' },
-      { etiqueta: 'Funciones', valor: 'Horas, minutos, segundos, día, fecha, cronógrafo 12 h' },
-    ],
-  },
-  {
-    id: 'bisel',
-    titulo: 'Bisel taquimétrico',
-    texto:
-      'La escala del bisel convierte tiempo en velocidad. Arrancás el cronógrafo en un mojón, lo parás en el siguiente kilómetro y la aguja roja señala la velocidad media.',
-    pieza: 'bisel',
-    datos: [
-      { etiqueta: 'Escala', valor: '500 a 60 unidades/h' },
-      { etiqueta: 'Inserto', valor: 'Negro esmaltado' },
-      { etiqueta: 'Tipo', valor: 'Fijo' },
-    ],
-  },
-  {
-    id: 'esfera',
-    titulo: 'Esfera y subesferas',
-    texto:
-      'Tres contadores con acabado azurage para leerlos de un vistazo: minutos del cronógrafo a las 12, horas a las 6 y segundero continuo a las 9. La ventana de las 3 muestra día y fecha.',
-    pieza: 'esfera',
-    datos: [
-      { etiqueta: 'Color', valor: 'Negro soleil' },
-      { etiqueta: 'Contadores', valor: '30 min · 12 h · segundero' },
-      { etiqueta: 'Calendario', valor: 'Día y fecha a las 3' },
-      { etiqueta: 'Luminiscencia', valor: 'Agujas e índices' },
-    ],
-  },
-  {
-    id: 'caja',
-    titulo: 'Caja y brazalete de acero',
-    texto:
-      'Superficies cepilladas que no muestran marcas del uso diario y biseles pulidos que capturan la luz. El brazalete continúa la caja sin cortes.',
-    pieza: 'caja',
-    datos: [
-      { etiqueta: 'Diámetro', valor: '43 mm' },
-      { etiqueta: 'Material', valor: 'Acero inoxidable 316L' },
-      { etiqueta: 'Hermeticidad', valor: '100 m' },
-      { etiqueta: 'Cristal', valor: 'Zafiro, frente y fondo' },
-      { etiqueta: 'Brazalete', valor: 'Acero, cierre desplegable' },
-    ],
-  },
-];

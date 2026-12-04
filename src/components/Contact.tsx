@@ -1,7 +1,13 @@
 import { useState, type FormEvent } from 'react';
 import { site, whatsappUrl } from '../config/site';
 
-const MOTIVOS = ['Quiero este cronógrafo', 'Reparación o service', 'Tasación', 'Otra consulta'] as const;
+const MOTIVOS = ['Quiero este reloj', 'Reparación o service', 'Tasación', 'Otra consulta'] as const;
+
+interface Props {
+  /** Nombre del reloj de la página, para que el mensaje llegue con contexto. */
+  pieza: string;
+  mensajeWhatsapp: string;
+}
 
 interface Errors {
   nombre?: string;
@@ -12,7 +18,7 @@ interface Errors {
  * Consulta rápida: el formulario arma el mensaje y abre WhatsApp con el texto listo para enviar.
  * No necesita servidor.
  */
-export function Contact() {
+export function Contact({ pieza, mensajeWhatsapp }: Props) {
   const [errors, setErrors] = useState<Errors>({});
   const [sentUrl, setSentUrl] = useState<string | null>(null);
 
@@ -36,7 +42,7 @@ export function Contact() {
 
     const texto = [
       `Hola, soy ${nombre}.`,
-      `Motivo: ${motivo}.`,
+      `Motivo: ${motivo === MOTIVOS[0] ? `${motivo} (${pieza})` : motivo}.`,
       reloj ? `Reloj: ${reloj}.` : '',
       mensaje,
     ]
@@ -51,13 +57,13 @@ export function Contact() {
     <section id="consulta" className="section contact" aria-labelledby="contact-title">
       <div className="contact__intro">
         <h2 id="contact-title" className="section__title">
-          Consultanos por esta pieza o por tu reloj
+          Consultanos por esta pieza
         </h2>
         <p className="section__lead">
-          Respondemos por WhatsApp. Si es por un service, mandanos una foto de la esfera y otra del fondo: con eso ya te
-          podemos orientar.
+          Respondemos por WhatsApp. Podés preguntar por el estado, coordinar para verlo en el local o consultar por tu
+          propio reloj.
         </p>
-        <a className="btn btn--accent btn--large" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+        <a className="btn btn--accent btn--large" href={whatsappUrl(mensajeWhatsapp)} target="_blank" rel="noopener noreferrer">
           Escribir por WhatsApp
         </a>
         {(site.direccion || site.horario || site.email) && (

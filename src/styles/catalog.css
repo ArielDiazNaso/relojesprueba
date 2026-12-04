@@ -1,0 +1,324 @@
+/* ------------------------------------------------------------------ */
+/* Vitrina y página de cada reloj                                      */
+/* ------------------------------------------------------------------ */
+
+.site-header__cta {
+  margin-left: auto;
+}
+@media (min-width: 861px) {
+  .site-nav ~ .site-header__cta {
+    margin-left: 0;
+  }
+}
+
+/* Piezas compartidas: marca, datos y origen */
+.watch-brand {
+  margin: 0;
+  font-style: italic;
+  font-size: var(--t-md);
+  color: var(--acero);
+  line-height: 1.2;
+}
+.watch-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--acero-tenue);
+}
+.origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.origin__flag {
+  width: 0.7rem;
+  height: 0.7rem;
+  opacity: 0.7;
+}
+
+/* ---------- Vitrina ---------- */
+
+.catalog {
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: calc(var(--header-h) + clamp(1.25rem, 4vh, 3rem)) var(--gutter) clamp(4rem, 3rem + 4vw, 7rem);
+}
+.catalog__intro {
+  margin-bottom: clamp(1.25rem, 3vh, 2.5rem);
+}
+.catalog__title {
+  margin: 0;
+  font-size: var(--t-lg);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.catalog__lead {
+  margin: 0.35rem 0 0;
+  color: var(--acero-tenue);
+  font-size: var(--t-base);
+}
+
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(1.5rem, 1rem + 3vw, 4.5rem);
+  color: inherit;
+  text-decoration: none;
+}
+.showcase__media {
+  overflow: hidden;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background: #040506;
+  transition: border-color 0.3s;
+}
+.showcase__media img {
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - var(--header-h) - 9rem);
+  object-fit: contain;
+  transition: scale 0.8s var(--ease-out);
+}
+.showcase:hover .showcase__media {
+  border-color: var(--linea-fuerte);
+}
+.showcase:hover .showcase__media img {
+  scale: 1.025;
+}
+.showcase:focus-visible {
+  outline-offset: 6px;
+}
+.showcase__body {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+}
+.showcase__model {
+  margin: 0;
+  font-size: var(--t-xl);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.showcase__summary {
+  margin: 0;
+  max-width: 26em;
+  color: var(--acero);
+}
+.showcase__cta {
+  margin-top: 0.6rem;
+}
+
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: 2rem;
+  margin: clamp(3rem, 2rem + 4vw, 5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.watch-card {
+  display: grid;
+  gap: 0.35rem;
+  color: inherit;
+  text-decoration: none;
+}
+.watch-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+.watch-card__model {
+  font-size: var(--t-md);
+}
+
+.catalog__more {
+  margin: clamp(3rem, 2rem + 4vw, 5rem) 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linea);
+  max-width: 40rem;
+  color: var(--acero-tenue);
+  font-size: var(--t-base);
+}
+
+@media (max-width: 760px) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .showcase__media img {
+    max-height: 58svh;
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Página del reloj ---------- */
+
+.watch {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-areas:
+    'back back'
+    'media heading'
+    'media body';
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(1.5rem, 1rem + 3.5vw, 5rem);
+  row-gap: 1.25rem;
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 1rem) var(--gutter) clamp(3rem, 2rem + 4vw, 6rem);
+}
+.watch__back {
+  grid-area: back;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+.watch__heading {
+  grid-area: heading;
+  align-self: end;
+  display: grid;
+  gap: 0.6rem;
+}
+.watch__model {
+  margin: 0;
+  font-size: var(--t-hero);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.watch__media {
+  grid-area: media;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.watch__frame {
+  overflow: hidden;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background: #040506;
+}
+.watch__frame img {
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - var(--header-h) - 9.5rem);
+  object-fit: contain;
+  animation: watch-photo-in 0.6s var(--ease-out);
+}
+@keyframes watch-photo-in {
+  from {
+    opacity: 0;
+  }
+}
+.watch__thumbs {
+  display: flex;
+  gap: 0.6rem;
+}
+.watch__thumb {
+  width: 4.25rem;
+  height: 4.25rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  background: #040506;
+  cursor: pointer;
+  opacity: 0.6;
+  transition:
+    opacity 0.2s,
+    border-color 0.2s;
+}
+.watch__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.watch__thumb:hover,
+.watch__thumb[aria-pressed='true'] {
+  opacity: 1;
+}
+.watch__thumb[aria-pressed='true'] {
+  border-color: var(--acero);
+}
+.watch__body {
+  grid-area: body;
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linea);
+}
+.watch__story {
+  max-width: 32em;
+  color: var(--acero);
+  font-size: var(--t-base);
+  line-height: 1.65;
+}
+.watch__story p {
+  margin: 0 0 0.6em;
+}
+.watch__state {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+  color: var(--acero);
+}
+.watch__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero__note {
+  margin: 0.9rem 0 0;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--acero-tenue);
+}
+@media (max-width: 600px) {
+  /* En celular el texto del visor se achica al mínimo para no tapar el reloj */
+  .hero__note {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .watch {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'back'
+      'heading'
+      'media'
+      'body';
+    grid-template-rows: none;
+    row-gap: 1rem;
+    padding-top: var(--header-h);
+  }
+  .watch__model {
+    font-size: var(--t-xl);
+  }
+  .watch__frame img {
+    max-height: 60svh;
+    margin-inline: auto;
+  }
+  .watch__thumbs {
+    justify-content: center;
+  }
+  .watch__thumb {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+}

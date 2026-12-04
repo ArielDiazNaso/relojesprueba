@@ -1,0 +1,16 @@
+import type { WatchData } from '../watches/types';
+
+/** Origen de la pieza: el nombre del país y, si hay, una bandera mínima y apagada. */
+export function OriginMark({ origen }: { origen: WatchData['origen'] }) {
+  return (
+    <span className="origin">
+      {origen.bandera === 'CH' && (
+        <svg className="origin__flag" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="3" fill="#a8322c" />
+          <path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#ece9e1" />
+        </svg>
+      )}
+      {origen.pais}
+    </span>
+  );
+}

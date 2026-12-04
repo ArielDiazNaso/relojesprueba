@@ -1,22 +1,26 @@
-import { Contact } from './components/Contact';
-import { Hero } from './components/Hero';
+import { Catalog } from './components/Catalog';
 import { SiteFooter, SiteHeader } from './components/SiteChrome';
-import { Specs } from './components/Specs';
-import { StudioPhoto } from './components/StudioPhoto';
+import { WatchPage } from './components/WatchPage';
+import { useWatchSlug } from './router';
+import { findWatch } from './watches';
+
+const WATCH_NAV = [
+  { href: '#pieza', label: 'Pieza 3D' },
+  { href: '#especificaciones', label: 'Especificaciones' },
+  { href: '#consulta', label: 'Consulta' },
+];
 
 export function App() {
+  // Si el slug no existe (enlace viejo o mal copiado) se muestra la vitrina
+  const watch = findWatch(useWatchSlug());
+
   return (
     <>
-      <a className="skip-link" href="#consulta">
-        Ir a la consulta
+      <a className="skip-link" href={watch ? '#consulta' : '#contenido'}>
+        {watch ? 'Ir a la consulta' : 'Ir al contenido'}
       </a>
-      <SiteHeader />
-      <main>
-        <Hero />
-        <StudioPhoto />
-        <Specs />
-        <Contact />
-      </main>
+      <SiteHeader nav={watch ? WATCH_NAV : []} mensajeWhatsapp={watch?.mensajeWhatsapp} />
+      {watch ? <WatchPage key={watch.slug} watch={watch} /> : <Catalog />}
       <SiteFooter />
     </>
   );

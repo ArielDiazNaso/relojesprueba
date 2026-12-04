@@ -1,0 +1,37 @@
+import type { SpecGroup } from '../config/watch';
+
+/** Foto de la pieza. Las rutas son relativas a /public. */
+export interface WatchPhoto {
+  src: string;
+  alt: string;
+  ancho: number;
+  alto: number;
+}
+
+/**
+ * Todo lo que define la página de un reloj. Para sumar otro reloj:
+ * 1. Copiá `carrera-calibre-16.ts` con otro nombre y cambiá los datos.
+ * 2. Poné sus fotos en /public/relojes/<slug>/.
+ * 3. Agregalo a la lista de `index.ts`.
+ */
+export interface WatchData {
+  /** Identificador para la dirección: ?reloj=<slug>. Solo minúsculas, números y guiones. */
+  slug: string;
+  marca: string;
+  modelo: string;
+  /** Referencia del fabricante, si se conoce. */
+  referencia?: string;
+  /** País de origen. `bandera` se dibuja chiquita junto al nombre; hoy solo está la de Suiza. */
+  origen: { pais: string; bandera: 'CH' | null };
+  /** Una línea para la tarjeta del catálogo. */
+  resumen: string;
+  /** Historia breve: 3 o 4 líneas en total. */
+  historia: string[];
+  /** Estado y trabajo de taller. Si está vacío no se muestra. */
+  estado?: string;
+  /** La primera es la principal (tarjeta del catálogo y primera vista). */
+  fotos: WatchPhoto[];
+  specs: SpecGroup[];
+  /** Mensaje con el que se abre WhatsApp desde la página de este reloj. */
+  mensajeWhatsapp: string;
+}
