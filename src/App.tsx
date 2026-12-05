@@ -1,4 +1,4 @@
-import { Catalog } from './components/Catalog';
+import { Home } from './components/Home';
 import { SiteFooter, SiteHeader } from './components/SiteChrome';
 import { WatchPage } from './components/WatchPage';
 import { useWatchSlug } from './router';
@@ -10,6 +10,12 @@ const WATCH_NAV = [
   { href: '#consulta', label: 'Consulta' },
 ];
 
+const HOME_NAV = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#relojes', label: 'Relojes' },
+  { href: '#local', label: 'El local' },
+];
+
 export function App() {
   // Si el slug no existe (enlace viejo o mal copiado) se muestra la vitrina
   const watch = findWatch(useWatchSlug());
@@ -19,8 +25,13 @@ export function App() {
       <a className="skip-link" href={watch ? '#consulta' : '#contenido'}>
         {watch ? 'Ir a la consulta' : 'Ir al contenido'}
       </a>
-      <SiteHeader nav={watch ? WATCH_NAV : []} mensajeWhatsapp={watch?.mensajeWhatsapp} back={Boolean(watch)} />
-      {watch ? <WatchPage key={watch.slug} watch={watch} /> : <Catalog />}
+      <SiteHeader
+        key={`header-${watch?.slug ?? 'inicio'}`}
+        nav={watch ? WATCH_NAV : HOME_NAV}
+        mensajeWhatsapp={watch?.mensajeWhatsapp}
+        back={Boolean(watch)}
+      />
+      {watch ? <WatchPage key={watch.slug} watch={watch} /> : <Home />}
       <SiteFooter />
     </>
   );

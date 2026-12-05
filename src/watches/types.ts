@@ -1,4 +1,5 @@
-import type { SpecGroup } from '../config/watch';
+import type { PartId, PartInfo, SpecGroup } from '../config/watch';
+import type { ModelStyle } from '../three/style';
 
 /** Foto de la pieza. Las rutas son relativas a /public. */
 export interface WatchPhoto {
@@ -23,6 +24,12 @@ export interface WatchData {
   referencia?: string;
   /** País de origen. `bandera` se dibuja chiquita junto al nombre; hoy solo está la de Suiza. */
   origen: { pais: string; bandera: 'CH' | null };
+  /** Tipo de reloj en pocas palabras, por ejemplo "Cronógrafo automático". */
+  categoria: string;
+  /** Variante del modelo 3D. Si falta, se usa el cronógrafo de acero. */
+  modelo3d?: ModelStyle;
+  /** Textos de las etiquetas del 3D que cambian para esta pieza (el resto sale de config/watch.ts). */
+  piezas?: Partial<Record<PartId, Partial<Omit<PartInfo, 'id'>>>>;
   /** Una línea para la tarjeta del catálogo. */
   resumen: string;
   /** Historia breve: 3 o 4 líneas en total. */

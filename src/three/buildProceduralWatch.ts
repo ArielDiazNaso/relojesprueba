@@ -1,19 +1,28 @@
 import { Group, Object3D, Vector3 } from 'three';
 import type { PartId } from '../config/watch';
 import { CROWN } from './dimensions';
-import { buildBezel, buildCrystal } from './parts/bezelAndCrystal';
+import { buildBezel, buildCrystal, buildPlainBezel } from './parts/bezelAndCrystal';
 import { buildCase, buildCaseBack } from './parts/case';
-import { buildBraceletSide, buildCrown, buildPushers } from './parts/crownAndBracelet';
+import { buildBraceletSide, buildCrown, buildPushers, buildStrapSide } from './parts/crownAndBracelet';
 import { buildDial } from './parts/dial';
 import { disposeObject, tagPart } from './parts/helpers';
 import { buildMovement } from './parts/movement';
+import { withMetal } from './materials';
+import { DEFAULT_STYLE, type ModelStyle } from './style';
 import type { ExplodeNode, PartAnchor, WatchModel } from './types';
 
 /**
  * Arma el cronógrafo completo a partir de piezas generadas en código.
  * Cada capa se registra como nodo de despiece con su dirección, distancia y tramo de animación.
  */
-export function buildProceduralWatch(opts: { brand: string; maxAnisotropy: number; date?: Date }): WatchModel {
+export function buildProceduralWatch(opts: {
+  brand: string;
+  maxAnisotropy: number;
+  date?: Date;
+  style?: ModelStyle;
+}): WatchModel {
+  const style = opts.style ?? DEFAULT_STYLE;
+  const inMetal = <T,>(build: () => T) => withMetal(style.metal, build);
   const root = new Group();
   root.name = 'reloj';
   const nodes: ExplodeNode[] = [];
@@ -45,27 +54,35 @@ export function buildProceduralWatch(opts: { brand: string; maxAnisotropy: numbe
   };
 
   /* Caja (queda fija) y fondo (sale hacia atrás) */
-  const caseBody = buildCase();
+  const caseBody = inMetal(buildCase);
   add(caseBody, 'caja', [0, 0, 0], 0, [0, 1]);
   anchor(caseBody, 'caja', -18.6, -11.2, 0.4);
-  const caseBack = buildCaseBack();
+  const caseBack = inMetal(buildCaseBack);
   add(caseBack, 'caja', [0, 0, -1], 40, [0.18, 0.72]);
 
   /* Movimiento y rotor (hacia atrás) */
   const mv = buildMovement({ brand: opts.brand, maxAnisotropy: opts.maxAnisotropy });
   add(mv.movement, 'movimiento', [0, 0, -1], 17, [0.28, 0.84]);
-  add(mv.rotor, 'movimiento', [0, 0, -1], 27, [0.32, 0.9]);
+  // Un calibre de cuerda manual no tiene rotor: se ve el puente del volante directo
+  if (style.movimiento === 'automatico') add(mv.rotor, 'movimiento', [0, 0, -1], 27, [0.32, 0.9]);
   anchor(mv.movement, 'movimiento', -9.5, 6.5, -4.4);
 
   /* Esfera, agujas y rehaut (hacia adelante) */
-  const dial = buildDial({ brand: opts.brand, date: opts.date ?? new Date(), maxAnisotropy: opts.maxAnisotropy });
+  const dial = inMetal(() =>
+    buildDial({
+      brand: opts.brand,
+      date: opts.date ?? new Date(),
+      maxAnisotropy: opts.maxAnisotropy,
+      vintage: style.esfera === 'clara-dos-contadores',
+    }),
+  );
   add(dial.dial, 'esfera', [0, 0, 1], 13, [0.22, 0.76]);
   add(dial.hands, 'esfera', [0, 0, 1], 22, [0.16, 0.7]);
   add(dial.flange, 'esfera', [0, 0, 1], 29, [0.12, 0.66]);
   anchor(dial.dial, 'esfera', 7.4, -9.2, 1.0);
 
   /* Bisel y cristal (hacia adelante, más lejos) */
-  const bezel = buildBezel(opts.maxAnisotropy);
+  const bezel = inMetal(() => (style.bisel === 'liso' ? buildPlainBezel() : buildBezel(opts.maxAnisotropy)));
   add(bezel, 'bisel', [0, 0, 1], 38, [0.07, 0.6]);
   anchor(bezel, 'bisel', -13.2, 13.2, 4.3);
   const crystal = buildCrystal();
@@ -73,18 +90,23 @@ export function buildProceduralWatch(opts: { brand: string; maxAnisotropy: numbe
   anchor(crystal, 'cristal', 6.5, 8.5, 5.0);
 
   /* Corona y pulsadores (hacia afuera, en su eje) */
-  const crown = buildCrown();
+  const crown = inMetal(buildCrown);
   add(crown, 'corona', [1, 0, 0], 11, [0.18, 0.68]);
   anchor(crown, 'corona', CROWN.crown.to + 0.4, 0, 0);
-  for (const { group, angle } of buildPushers()) {
+  for (const { group, angle } of inMetal(buildPushers)) {
     add(group, 'corona', [Math.cos(angle), Math.sin(angle), 0], 9, [0.22, 0.72]);
   }
 
   /* Brazalete: cada mitad se abre hacia su lado */
-  const top = buildBraceletSide(1, false);
+  const side = (sign: 1 | -1, end: boolean) =>
+    style.correa === 'malla'
+      ? // Sin hebilla a la vista: en este encuadre quedaba flotando junto a la corona
+        inMetal(() => buildStrapSide(sign, false, opts.maxAnisotropy))
+      : buildBraceletSide(sign, end);
+  const top = side(1, false);
   add(top.group, 'brazalete', [0, 1, -0.8], 24, [0.3, 1]);
   anchor(top.group, 'brazalete', top.labelPoint.x, top.labelPoint.y, top.labelPoint.z);
-  const bottom = buildBraceletSide(-1, true);
+  const bottom = side(-1, true);
   add(bottom.group, 'brazalete', [0, -1, -0.8], 24, [0.3, 1]);
 
   return {
@@ -95,6 +117,9 @@ export function buildProceduralWatch(opts: { brand: string; maxAnisotropy: numbe
       dial.setTime(s.now, s.chrono, !s.reducedMotion);
       mv.animate(s.elapsed, s.rotorAngle, s.reducedMotion);
     },
-    dispose: () => disposeObject(root),
+    dispose: () => {
+      disposeObject(root);
+      if (!mv.rotor.parent) disposeObject(mv.rotor);
+    },
   };
 }

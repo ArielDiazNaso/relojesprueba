@@ -12,6 +12,10 @@ export interface SiteConfig {
   email: string;
   /** Usuario sin @ o con @, por ejemplo 'lamaquinadeltiempo'. */
   instagram: string;
+  /** Enlace "Cómo llegar". */
+  mapa: string;
+  /** Línea corta de reputación, por ejemplo la nota de Google. Revisala cada tanto. */
+  reputacion: string;
 }
 
 export const site: SiteConfig = {
@@ -19,14 +23,17 @@ export const site: SiteConfig = {
   bajada: 'Relojería, reparación y antigüedades',
 
   /** Número de WhatsApp en formato internacional, solo dígitos (ej. Argentina: 549 + área + número). */
-  whatsapp: '5491100000000',
+  // Datos tomados del sitio publicado (la-maquina-del-tiempo.vercel.app)
+  whatsapp: '5492235997500',
   /** Mensaje con el que se abre el chat desde los botones generales. */
-  mensajeWhatsapp: 'Hola, vi la vitrina en la web y quería hacer una consulta.',
+  mensajeWhatsapp: 'Hola Gustavo, vi la página de La Máquina del Tiempo y quería hacerte una consulta.',
 
-  direccion: '',
-  horario: '',
+  direccion: 'Galería Luro, Local 8, Mar del Plata',
+  horario: 'Lunes a viernes de 10 a 13:30 y de 16:30 a 19:30. Sábados de 10 a 14.',
   email: '',
-  instagram: '',
+  instagram: 'lamaquinadeltiempo_mdp',
+  mapa: 'https://www.google.com/maps/search/?api=1&query=La+M%C3%A1quina+del+Tiempo+Galer%C3%ADa+Luro+Mar+del+Plata',
+  reputacion: '4,9 en Google, con más de 120 opiniones',
 };
 
 /**

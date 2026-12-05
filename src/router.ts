@@ -20,11 +20,14 @@ export function useWatchSlug(): string | null {
 export const watchHref = (slug: string) => `?${PARAM}=${encodeURIComponent(slug)}`;
 export const catalogHref = () => window.location.pathname;
 
-/** Navega sin recargar la página y vuelve arriba. */
+/** Navega sin recargar la página: va a la sección del anclaje, o arriba si no tiene. */
 export function navigate(href: string) {
   window.history.pushState(null, '', href);
   window.dispatchEvent(new PopStateEvent('popstate'));
   window.scrollTo({ top: 0, behavior: 'instant' });
+  const id = href.split('#')[1];
+  // Se espera un cuadro: la página nueva todavía se está dibujando
+  if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }));
 }
 
 /** onClick para un <a>: navega sin recargar, salvo que el usuario quiera abrir otra pestaña. */

@@ -12,6 +12,13 @@ interface HeaderProps {
 
 export function SiteHeader({ nav = [], mensajeWhatsapp, back = false }: HeaderProps) {
   const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 24);
     onScroll();
@@ -20,9 +27,9 @@ export function SiteHeader({ nav = [], mensajeWhatsapp, back = false }: HeaderPr
   }, []);
 
   return (
-    <header className={`site-header${solid ? ' site-header--solid' : ''}`}>
+    <header className={`site-header${solid || open ? ' site-header--solid' : ''}`}>
       {back && (
-        <a href={catalogHref()} className="site-header__back" onClick={onNavClick} aria-label="Volver a la vitrina">
+        <a href={`${catalogHref()}#relojes`} className="site-header__back" onClick={onNavClick} aria-label="Volver a la vitrina">
           <span aria-hidden="true">‹</span>
           <span className="site-header__back-text">Vitrina</span>
         </a>
@@ -31,9 +38,9 @@ export function SiteHeader({ nav = [], mensajeWhatsapp, back = false }: HeaderPr
         {site.nombre}
       </a>
       {nav.length > 0 && (
-        <nav className="site-nav" aria-label="Secciones">
+        <nav id="site-nav" className={`site-nav${open ? ' site-nav--open' : ''}`} aria-label="Secciones">
           {nav.map((n) => (
-            <a key={n.href} href={n.href}>
+            <a key={n.href} href={n.href} onClick={() => setOpen(false)}>
               {n.label}
             </a>
           ))}
@@ -47,6 +54,18 @@ export function SiteHeader({ nav = [], mensajeWhatsapp, back = false }: HeaderPr
       >
         WhatsApp
       </a>
+      {nav.length > 0 && (
+        <button
+          type="button"
+          className="site-header__menu"
+          aria-expanded={open}
+          aria-controls="site-nav"
+          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          onClick={() => setOpen(!open)}
+        >
+          <span aria-hidden="true" />
+        </button>
+      )}
     </header>
   );
 }
@@ -56,6 +75,12 @@ export function SiteFooter() {
     <footer className="site-footer">
       <p className="wordmark">{site.nombre}</p>
       <p>{site.bajada}</p>
+      {site.direccion && <p>{site.direccion}</p>}
+      <p>
+        <a href={`${catalogHref()}#legal`} onClick={onNavClick}>
+          Términos y aviso legal
+        </a>
+      </p>
       {site.instagram && (
         <p>
           <a href={`https://instagram.com/${site.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer">

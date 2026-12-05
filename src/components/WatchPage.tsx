@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { site, whatsappUrl } from '../config/site';
 import { viewerStore } from '../state/viewerStore';
-import { watchName } from '../watches';
+import { partsFor, watchName } from '../watches';
 import type { WatchData } from '../watches/types';
 import { Contact } from './Contact';
 import { Hero } from './Hero';
@@ -23,7 +23,14 @@ export function WatchPage({ watch }: { watch: WatchData }) {
 
   return (
     <main id="contenido">
-      <Hero marca={watch.marca} modelo={watch.modelo} origen={watch.origen} />
+      <Hero
+        marca={watch.marca}
+        modelo={watch.modelo}
+        origen={watch.origen}
+        categoria={watch.categoria}
+        partes={partsFor(watch)}
+        modelStyle={watch.modelo3d}
+      />
 
       <section id="fotos" className="watch" aria-labelledby="watch-title">
         <figure className="watch__media">

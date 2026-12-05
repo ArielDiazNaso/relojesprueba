@@ -114,31 +114,6 @@
   margin-top: 0.6rem;
 }
 
-.catalog__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
-  gap: 2rem;
-  margin: clamp(3rem, 2rem + 4vw, 5rem) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.watch-card {
-  display: grid;
-  gap: 0.35rem;
-  color: inherit;
-  text-decoration: none;
-}
-.watch-card img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border: 1px solid var(--linea);
-  border-radius: 6px;
-  margin-bottom: 0.5rem;
-}
-.watch-card__model {
-  font-size: var(--t-md);
-}
 
 .catalog__more {
   margin: clamp(3rem, 2rem + 4vw, 5rem) 0 0;
@@ -332,5 +307,22 @@
   .watch__thumb {
     width: 3.5rem;
     height: 3.5rem;
+  }
+}
+
+/* Lista de la vitrina: una fila por reloj, con la foto alternando de lado */
+.catalog__list {
+  display: grid;
+  gap: clamp(3.5rem, 2rem + 6vw, 7rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 761px) {
+  .catalog__list > li:nth-child(even) .showcase {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+  .catalog__list > li:nth-child(even) .showcase__media {
+    order: 2;
   }
 }

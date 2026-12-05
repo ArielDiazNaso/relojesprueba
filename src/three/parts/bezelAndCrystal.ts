@@ -68,6 +68,22 @@ export function buildBezel(maxAnisotropy: number) {
   return group;
 }
 
+/** Bisel liso de los cronógrafos de época: un aro pulido y abombado, sin escala. */
+export function buildPlainBezel() {
+  const group = new Group();
+  group.name = 'bisel';
+  const profile: [number, number][] = [[BEZEL.innerR, BEZEL.zBase]];
+  // Curva suave desde el cristal hasta el flanco, como un aro torneado
+  for (let i = 0; i <= 12; i++) {
+    const t = i / 12;
+    const r = BEZEL.innerR + 0.2 + t * (BEZEL.outerR - BEZEL.innerR - 0.2);
+    profile.push([r, BEZEL.zTop - 0.35 - 0.9 * t * t + 0.25 * Math.sin(t * Math.PI)]);
+  }
+  profile.push([BEZEL.outerR, BEZEL.zBase]);
+  group.add(lathe(profile, polishedSteel()));
+  return group;
+}
+
 /** Cristal de zafiro levemente abombado. */
 export function buildCrystal() {
   const group = new Group();

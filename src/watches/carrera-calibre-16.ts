@@ -11,6 +11,7 @@ export const carreraCalibre16: WatchData = {
   modelo: 'Carrera Calibre 16',
   referencia: '',
   origen: { pais: 'Suiza', bandera: 'CH' },
+  categoria: 'Cronógrafo automático',
   resumen: 'Cronógrafo automático de acero con bisel taquimétrico, día y fecha.',
   historia: [
     'La línea Carrera nació en 1963 como un cronógrafo para pilotos: esfera limpia, contadores grandes y nada que distraiga.',

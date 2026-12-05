@@ -3,13 +3,14 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { useGSAP } from '@gsap/react';
-import { PARTS, PART_BY_ID, type PartId } from '../config/watch';
+import type { PartId, PartInfo } from '../config/watch';
 import { externalModel } from '../config/model';
 import { site } from '../config/site';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useViewerState, viewerStore } from '../state/viewerStore';
 import { WatchViewer, type AnchorScreen } from '../three/WatchViewer';
 import { buildProceduralWatch } from '../three/buildProceduralWatch';
+import type { ModelStyle } from '../three/style';
 import type { WatchData } from '../watches/types';
 import { ExplodeScale, type ExplodeScaleHandle } from './ExplodeScale';
 import { OriginMark } from './OriginMark';
@@ -32,9 +33,13 @@ interface HeroProps {
   marca: string;
   modelo: string;
   origen: WatchData['origen'];
+  categoria: string;
+  /** Fichas de las piezas para las etiquetas y el panel. */
+  partes: PartInfo[];
+  modelStyle?: ModelStyle;
 }
 
-export function Hero({ marca, modelo, origen }: HeroProps) {
+export function Hero({ marca, modelo, origen, categoria, partes, modelStyle }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
@@ -117,7 +122,10 @@ export function Hero({ marca, modelo, origen }: HeroProps) {
         model?.dispose();
         return;
       }
-      v.setModel(model ?? buildProceduralWatch({ brand: site.nombre, maxAnisotropy: Math.min(8, v.maxAnisotropy) }));
+      v.setModel(
+        model ??
+          buildProceduralWatch({ brand: site.nombre, maxAnisotropy: Math.min(8, v.maxAnisotropy), style: modelStyle }),
+      );
       setStatus('ready');
       viewerRef.current = v;
       setViewer(v);
@@ -233,7 +241,7 @@ export function Hero({ marca, modelo, origen }: HeroProps) {
 
   useEffect(() => () => stopDemo(), []);
 
-  const selectedInfo = selected ? PART_BY_ID[selected] : null;
+  const selectedInfo = selected ? partes.find((p) => p.id === selected) : null;
 
   return (
     <section id="pieza" className="hero" ref={sectionRef} aria-labelledby="hero-title">
@@ -245,7 +253,7 @@ export function Hero({ marca, modelo, origen }: HeroProps) {
         <div className="hero__viewer" data-status={status}>
           <div className="hero__canvas" ref={hostRef} />
           <div className={`hotspots${explodedEnough ? ' hotspots--named' : ''}`} aria-label="Piezas del reloj">
-            {PARTS.map((p) => (
+            {partes.map((p) => (
               <button
                 key={p.id}
                 type="button"
@@ -283,7 +291,7 @@ export function Hero({ marca, modelo, origen }: HeroProps) {
           </h1>
           <p className="hero__meta">
             <OriginMark origen={origen} />
-            <span>Cronógrafo automático</span>
+            <span>{categoria}</span>
           </p>
           <p className="hero__lead">
             Girá el reloj, separá sus piezas y tocá cada una para ver qué hace.

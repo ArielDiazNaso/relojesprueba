@@ -3,58 +3,44 @@ import { onNavClick, watchHref } from '../router';
 import { WATCHES, watchName } from '../watches';
 import { OriginMark } from './OriginMark';
 
-/** Vitrina: el primer reloj va destacado; los siguientes se suman en grilla debajo. */
+/** Vitrina: cada reloj ocupa su propia fila, con la foto alternando de lado. */
 export function Catalog() {
-  const [destacado, ...resto] = WATCHES;
-
   return (
-    <main id="contenido" className="catalog">
-      <header className="catalog__intro">
-        <h1 className="catalog__title">Piezas en vitrina</h1>
-        <p className="catalog__lead">Relojes que pasaron por nuestro taller y hoy están a la venta.</p>
+    <section id="relojes" className="catalog" aria-labelledby="catalog-title">
+      <header className="section__intro">
+        <h2 id="catalog-title" className="section__title">
+          Relojes en <em>vitrina</em>
+        </h2>
+        <p className="section__lead">Piezas que pasaron por nuestro taller, para verlas de cerca y en 3D.</p>
       </header>
 
-      {destacado && (
-        <a
-          className="showcase"
-          href={watchHref(destacado.slug)}
-          onClick={onNavClick}
-          title={`Ver el ${watchName(destacado)}`}
-        >
-          <div className="showcase__media">
-            <img
-              src={destacado.fotos[0].src}
-              alt={destacado.fotos[0].alt}
-              width={destacado.fotos[0].ancho}
-              height={destacado.fotos[0].alto}
-              fetchPriority="high"
-            />
-          </div>
-          <div className="showcase__body">
-            <p className="watch-brand">{destacado.marca}</p>
-            <h2 className="showcase__model">{destacado.modelo}</h2>
-            <p className="showcase__summary">{destacado.resumen}</p>
-            <p className="watch-meta">
-              <OriginMark origen={destacado.origen} />
-            </p>
-            <span className="btn btn--accent showcase__cta">Ver la pieza</span>
-          </div>
-        </a>
-      )}
-
-      {resto.length > 0 && (
-        <ul className="catalog__grid" role="list">
-          {resto.map((w) => (
-            <li key={w.slug}>
-              <a className="watch-card" href={watchHref(w.slug)} onClick={onNavClick}>
-                <img src={w.fotos[0].src} alt="" width={w.fotos[0].ancho} height={w.fotos[0].alto} loading="lazy" />
-                <span className="watch-brand">{w.marca}</span>
-                <span className="watch-card__model">{w.modelo}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul className="catalog__list" role="list">
+        {WATCHES.map((w) => (
+          <li key={w.slug}>
+            <a className="showcase" href={watchHref(w.slug)} onClick={onNavClick} title={`Ver el ${watchName(w)}`}>
+              <div className="showcase__media">
+                <img
+                  src={w.fotos[0].src}
+                  alt={w.fotos[0].alt}
+                  width={w.fotos[0].ancho}
+                  height={w.fotos[0].alto}
+                  loading="lazy"
+                />
+              </div>
+              <div className="showcase__body">
+                <p className="watch-brand">{w.marca}</p>
+                <h3 className="showcase__model">{w.modelo}</h3>
+                <p className="showcase__summary">{w.resumen}</p>
+                <p className="watch-meta">
+                  <OriginMark origen={w.origen} />
+                  {w.referencia && <span>Ref. {w.referencia}</span>}
+                </p>
+                <span className="btn btn--accent showcase__cta">Ver la pieza</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
 
       <p className="catalog__more">
         Sumamos piezas a medida que salen del taller. Si buscás algo puntual,{' '}
@@ -63,6 +49,6 @@ export function Catalog() {
         </a>
         .
       </p>
-    </main>
+    </section>
   );
 }

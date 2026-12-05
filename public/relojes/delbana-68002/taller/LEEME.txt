@@ -1,0 +1,1 @@
+﻿Fotos reales de taller (tapa abierta, calibre, fondo). Agregalas en src/watches/delbana-68002.ts, en la lista 'fotos'.

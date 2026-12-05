@@ -5,10 +5,13 @@ import {
   InstancedMesh,
   Matrix4,
   Mesh,
+  MeshPhysicalMaterial,
+  Color,
   Vector3,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { BRACELET, CROWN } from '../dimensions';
+import { BRACELET, CROWN, STRAP } from '../dimensions';
+import { makeWovenTexture, WOVEN_CELLS } from '../textures';
 import { brushedSteel, polishedSteel, redLacquer } from '../materials';
 
 /* ------------------------------------------------------------------ */
@@ -160,6 +163,94 @@ export function buildBraceletSide(sign: 1 | -1, withClasp: boolean): BraceletSid
     clasp.translateZ(-BRACELET.thickness * 0.2);
     clasp.translateY(-sign * 2.5);
     group.add(clasp);
+  }
+
+  return { group, labelPoint };
+}
+
+/* ------------------------------------------------------------------ */
+/* Correa de malla tejida                                               */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Correa de cuero tejido que sigue el mismo recorrido que el brazalete. Se arma con tramos
+ * instanciados que se afinan hacia la punta; cada tramo lleva un mosaico entero del tejido.
+ * La mitad de las 12 termina en una hebilla del mismo metal que la caja.
+ */
+export function buildStrapSide(sign: 1 | -1, withBuckle: boolean, maxAnisotropy: number): BraceletSide {
+  const group = new Group();
+  group.name = sign > 0 ? 'correa-12' : 'correa-6';
+  const curve = new CatmullRomCurve3(
+    BRACELET.path.map(([y, z]) => new Vector3(0, sign * y, z)),
+    false,
+    'centripetal',
+  );
+  const length = curve.getLength();
+  const segL = (STRAP.width / WOVEN_CELLS.across) * WOVEN_CELLS.along;
+  const count = Math.floor((length - 1) / segL);
+
+  const weave = makeWovenTexture(maxAnisotropy);
+  const mat = new MeshPhysicalMaterial({
+    map: weave,
+    bumpMap: weave,
+    bumpScale: 2.2,
+    roughness: 0.62,
+    sheen: 0.4,
+    sheenColor: new Color('#5a4636'),
+    envMapIntensity: 0.55,
+  });
+  const geo = new RoundedBoxGeometry(STRAP.width, segL - 0.06, STRAP.thickness, 2, 0.6);
+  const segs = new InstancedMesh(geo, mat, count);
+
+  const X = new Vector3(sign, 0, 0);
+  const T = new Vector3();
+  const N = new Vector3();
+  const P = new Vector3();
+  const basis = new Matrix4();
+  const local = new Matrix4();
+  const m = new Matrix4();
+  const labelPoint = new Vector3();
+  for (let i = 0; i < count; i++) {
+    const u = Math.min(1, (segL * (i + 0.5)) / length);
+    curve.getPointAt(u, P);
+    curve.getTangentAt(u, T);
+    N.crossVectors(X, T).normalize();
+    basis.makeBasis(X, T, N).setPosition(P);
+    const taper = (STRAP.width + (STRAP.endWidth - STRAP.width) * u) / STRAP.width;
+    local.makeScale(taper, 1, 1).setPosition(0, 0, -STRAP.thickness * 0.4);
+    m.multiplyMatrices(basis, local);
+    segs.setMatrixAt(i, m);
+    if (i === 1) labelPoint.copy(P).addScaledVector(N, STRAP.thickness);
+  }
+  segs.instanceMatrix.needsUpdate = true;
+  segs.computeBoundingSphere();
+  group.add(segs);
+
+  if (withBuckle) {
+    const buckle = new Group();
+    const end = curve.getPointAt(1);
+    const t = curve.getTangentAt(1);
+    const n = new Vector3().crossVectors(X, t).normalize();
+    const metal = polishedSteel();
+    const w = STRAP.endWidth + 2.4;
+    const frame: [number, number, number, number][] = [
+      [0, 3.2, w, 1.1],
+      [0, -3.2, w, 1.1],
+      [-w / 2 + 0.55, 0, 1.1, 7.4],
+      [w / 2 - 0.55, 0, 1.1, 7.4],
+    ];
+    for (const [x, y, bw, bh] of frame) {
+      const bar = new Mesh(new RoundedBoxGeometry(bw, bh, 1.1, 2, 0.4), metal);
+      bar.position.set(x, y, 0);
+      buckle.add(bar);
+    }
+    const tongue = new Mesh(new RoundedBoxGeometry(0.8, 7, 0.7, 2, 0.3), metal);
+    tongue.position.z = 0.5;
+    buckle.add(tongue);
+    basis.makeBasis(X, t, n).setPosition(end);
+    buckle.applyMatrix4(basis);
+    buckle.translateY(sign * 2);
+    group.add(buckle);
   }
 
   return { group, labelPoint };

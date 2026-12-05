@@ -5,7 +5,7 @@ import {
   SRGBColorSpace,
   type Texture,
 } from 'three';
-import { DIAL } from './dimensions';
+import { DIAL, VINTAGE_SUBDIALS } from './dimensions';
 
 /**
  * Texturas dibujadas en canvas: no dependen de imágenes externas y se ven nítidas al acercar.
@@ -264,12 +264,172 @@ export function makeDialTexture({ date, brand, maxAnisotropy, size = 2048 }: Dia
   return finish(c, maxAnisotropy);
 }
 
+/* ------------------------------------------------------------------ */
+/* Esfera clara vintage: dos contadores y taquímetro impreso al borde   */
+/* ------------------------------------------------------------------ */
+
+const V_INK = '#24221e';
+const V_INK_SOFT = 'rgba(36, 34, 30, 0.5)';
+const V_BLUE = '#3d4f74';
+const V_RED = 'rgba(178, 72, 52, 0.85)';
+
+export function makeVintageDialTexture({ brand, maxAnisotropy, size = 2048 }: DialTextureOptions): Texture {
+  const [c, ctx] = canvas(size);
+  const R = size / 2;
+  const mm = R / DIAL.radius;
+  ctx.translate(R, R);
+
+  // Plateado cálido con rayos finos y un leve amarilleo de época hacia el borde
+  ctx.fillStyle = '#ddd5c3';
+  ctx.fillRect(-R, -R, size, size);
+  for (let i = 0; i < 720; i++) {
+    const a = (i / 720) * Math.PI * 2;
+    const k = 0.5 + 0.5 * Math.cos(a * 2 - 0.6);
+    ctx.strokeStyle = `rgba(255, 252, 240, ${0.03 + k * 0.08})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(a) * R, Math.sin(a) * R);
+    ctx.stroke();
+  }
+  const aged = ctx.createRadialGradient(0, 0, R * 0.35, 0, 0, R);
+  aged.addColorStop(0, 'rgba(120, 90, 40, 0)');
+  aged.addColorStop(1, 'rgba(120, 90, 40, 0.16)');
+  ctx.fillStyle = aged;
+  ctx.fillRect(-R, -R, size, size);
+
+  // Taquímetro en azul sobre el borde, con su espiral de segundos en rojo
+  const rTachy = R * 0.9;
+  ctx.strokeStyle = V_RED;
+  ctx.lineWidth = 0.06 * mm;
+  for (const r of [R * 0.845, R * 0.955]) {
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  for (const v of TACHY_VALUES) {
+    if (v > 400) continue;
+    const a = tachyAngle(v);
+    ctx.save();
+    ctx.rotate(a);
+    ctx.fillStyle = V_BLUE;
+    ctx.fillRect(-0.05 * mm, -R * 0.955, 0.1 * mm, 0.5 * mm);
+    ctx.restore();
+    arcText(ctx, String(v), rTachy - 0.35 * mm, a, `500 ${0.62 * mm}px ${MONO}`, V_BLUE);
+  }
+
+  // Pista de minutos
+  const rTrack = R * 0.835;
+  for (let i = 0; i < 300; i++) {
+    const a = (i / 300) * Math.PI * 2;
+    const minute = i % 5 === 0;
+    ctx.save();
+    ctx.rotate(a);
+    ctx.fillStyle = minute ? V_INK : V_INK_SOFT;
+    const len = minute ? 0.55 * mm : 0.3 * mm;
+    const w = minute ? 0.1 * mm : 0.05 * mm;
+    ctx.fillRect(-w / 2, -rTrack, w, len);
+    ctx.restore();
+  }
+
+  // Contadores levemente hundidos, con anillos concéntricos
+  for (const sub of VINTAGE_SUBDIALS) {
+    const r = DIAL.subRadius * mm;
+    ctx.save();
+    ctx.translate(sub.x * mm, -sub.y * mm);
+    ctx.fillStyle = 'rgba(150, 130, 95, 0.14)';
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+    for (let k = 0; k < r; k += 0.12 * mm) {
+      ctx.strokeStyle = 'rgba(90, 75, 50, 0.08)';
+      ctx.lineWidth = 0.04 * mm;
+      ctx.beginPath();
+      ctx.arc(0, 0, k, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    for (let i = 0; i < sub.ticks; i++) {
+      const major = i % sub.majorEvery === 0;
+      ctx.save();
+      ctx.rotate((i / sub.ticks) * Math.PI * 2);
+      ctx.fillStyle = major ? V_INK : V_INK_SOFT;
+      ctx.fillRect(major ? -0.07 * mm : -0.035 * mm, -r * 0.95, major ? 0.14 * mm : 0.07 * mm, major ? 0.7 * mm : 0.35 * mm);
+      ctx.restore();
+    }
+    ctx.font = `500 ${0.95 * mm}px ${MONO}`;
+    ctx.fillStyle = V_INK;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    sub.labels.forEach((label, i) => {
+      const a = ((i + 1) / sub.labels.length) * Math.PI * 2;
+      ctx.fillText(label, Math.sin(a) * r * 0.58, -Math.cos(a) * r * 0.58);
+    });
+    ctx.restore();
+  }
+
+  // Marca de la tienda arriba y rótulo del calibre abajo, en tinta negra
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = V_INK;
+  ctx.font = `500 ${1.05 * mm}px ${SERIF}`;
+  ctx.fillText(brand, 0, -6.2 * mm);
+  ctx.font = `500 ${0.62 * mm}px ${MONO}`;
+  ctx.fillText('17 RUBÍES', 0, 5.6 * mm);
+  ctx.fillStyle = V_INK_SOFT;
+  ctx.fillText('CUERDA MANUAL', 0, 6.5 * mm);
+
+  return finish(c, maxAnisotropy);
+}
+
+/**
+ * Malla de cuero tejida en diagonal: 4 celdas a lo ancho de la correa por 2 a lo largo.
+ * Cada tramo de la correa muestra un mosaico entero, así el tejido sigue de un tramo al otro.
+ */
+export const WOVEN_CELLS = { across: 4, along: 2 } as const;
+
+export function makeWovenTexture(maxAnisotropy: number, size = 512): Texture {
+  const [c, ctx] = canvas(size);
+  c.height = (size * WOVEN_CELLS.along) / WOVEN_CELLS.across;
+  ctx.fillStyle = '#0d0a08';
+  ctx.fillRect(0, 0, size, c.height);
+  const s = size / WOVEN_CELLS.across;
+  for (let i = -1; i <= WOVEN_CELLS.across; i++) {
+    for (let j = -1; j <= WOVEN_CELLS.along; j++) {
+      const over = (((i + j) % 2) + 2) % 2 === 0;
+      const cx = (i + 0.5) * s;
+      const cy = (j + 0.5) * s;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(over ? Math.PI / 4 : -Math.PI / 4);
+      // Cada tira: cuero oscuro con brillo en el lomo y sombra en los bordes
+      const g = ctx.createLinearGradient(0, -s * 0.3, 0, s * 0.3);
+      g.addColorStop(0, '#120d0a');
+      g.addColorStop(0.45, over ? '#4a3a2e' : '#3a2d24');
+      g.addColorStop(1, '#0f0b08');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.roundRect(-s * 0.62, -s * 0.27, s * 1.24, s * 0.54, s * 0.2);
+      ctx.fill();
+      // Granulado del cuero
+      ctx.fillStyle = 'rgba(255, 230, 200, 0.05)';
+      for (let k = 0; k < 40; k++) ctx.fillRect((Math.random() - 0.5) * s, (Math.random() - 0.5) * s * 0.4, 1.5, 1.5);
+      ctx.restore();
+    }
+  }
+  return finish(c, maxAnisotropy, true, true);
+}
+
 /** Rehaut: anillo inclinado entre esfera y cristal con la escala de segundos. */
-export function makeFlangeTexture(innerRatio: number, maxAnisotropy: number, size = 1024): Texture {
+export function makeFlangeTexture(
+  innerRatio: number,
+  maxAnisotropy: number,
+  size = 1024,
+  colors: { base: string; ink: string; soft: string } = { base: '#0a0b0d', ink: INK, soft: INK_SOFT },
+): Texture {
   const [c, ctx] = canvas(size);
   const R = size / 2;
   ctx.translate(R, R);
-  ctx.fillStyle = '#0a0b0d';
+  ctx.fillStyle = colors.base;
   ctx.beginPath();
   ctx.arc(0, 0, R, 0, Math.PI * 2);
   ctx.fill();
@@ -280,7 +440,7 @@ export function makeFlangeTexture(innerRatio: number, maxAnisotropy: number, siz
     const mid = i % 4 === 0;
     ctx.save();
     ctx.rotate(a);
-    ctx.fillStyle = major ? INK : mid ? 'rgba(233,230,222,0.7)' : INK_SOFT;
+    ctx.fillStyle = major || mid ? colors.ink : colors.soft;
     const len = band * (major ? 0.6 : mid ? 0.42 : 0.26);
     const w = major ? size * 0.004 : size * 0.0018;
     ctx.fillRect(-w / 2, -R * innerRatio - len, w, len);

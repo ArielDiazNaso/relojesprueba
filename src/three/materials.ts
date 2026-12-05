@@ -15,12 +15,33 @@ export const COLORS = {
   lume: new Color('#e4e2d6'),
 };
 
+/**
+ * Metal activo para `brushedSteel` y `polishedSteel`. El armado del reloj lo cambia con `withMetal`
+ * mientras construye las piezas que van en oro; el resto sigue en acero.
+ */
+const METALS = {
+  acero: { brushed: COLORS.steel, polished: COLORS.steelBright, rough: 0 },
+  // Oro con pátina: un poco más mate que el acero, como una caja con décadas de uso
+  oro: { brushed: new Color('#c99d55'), polished: new Color('#e0b96c'), rough: 0.06 },
+};
+let metal = METALS.acero;
+
+export function withMetal<T>(kind: keyof typeof METALS, build: () => T): T {
+  const prev = metal;
+  metal = METALS[kind];
+  try {
+    return build();
+  } finally {
+    metal = prev;
+  }
+}
+
 /** Acero cepillado: reflejo estirado en una dirección gracias a la anisotropía. */
 export const brushedSteel = (rotation = 0, anisotropy = 0.45) =>
   new MeshPhysicalMaterial({
-    color: COLORS.steel,
+    color: metal.brushed,
     metalness: 1,
-    roughness: 0.36,
+    roughness: 0.36 + metal.rough,
     anisotropy,
     anisotropyRotation: rotation,
     envMapIntensity: 1.05,
@@ -29,9 +50,9 @@ export const brushedSteel = (rotation = 0, anisotropy = 0.45) =>
 /** Acero pulido espejo. */
 export const polishedSteel = () =>
   new MeshPhysicalMaterial({
-    color: COLORS.steelBright,
+    color: metal.polished,
     metalness: 1,
-    roughness: 0.07,
+    roughness: 0.07 + metal.rough,
     envMapIntensity: 1.25,
   });
 

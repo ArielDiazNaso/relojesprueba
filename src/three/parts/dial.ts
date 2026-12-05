@@ -10,9 +10,9 @@ import {
   type Material,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { DIAL, FLANGE } from '../dimensions';
+import { DIAL, FLANGE, VINTAGE_SUBDIALS, type Subdial } from '../dimensions';
 import { blackEnamel, lume, polishedSteel, redLacquer } from '../materials';
-import { makeDialTexture, makeFlangeTexture } from '../textures';
+import { makeDialTexture, makeFlangeTexture, makeVintageDialTexture } from '../textures';
 import { flatRing } from './helpers';
 
 export interface DialBuild {
@@ -23,13 +23,15 @@ export interface DialBuild {
   setTime: (now: Date, chronoSeconds: number, smoothSeconds: boolean) => void;
 }
 
-export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: number }): DialBuild {
+export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: number; vintage?: boolean }): DialBuild {
+  const vintage = opts.vintage ?? false;
+  const subdials: readonly Subdial[] = vintage ? VINTAGE_SUBDIALS : DIAL.subdials;
   /* ---------- Esfera ---------- */
   const dial = new Group();
   dial.name = 'esfera';
 
   const faceMat = new MeshPhysicalMaterial({
-    map: makeDialTexture({ date: opts.date, brand: opts.brand, maxAnisotropy: opts.maxAnisotropy }),
+    map: (vintage ? makeVintageDialTexture : makeDialTexture)({ date: opts.date, brand: opts.brand, maxAnisotropy: opts.maxAnisotropy }),
     metalness: 0.35,
     roughness: 0.42,
     clearcoat: 0.5,
@@ -49,12 +51,17 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
   back.position.z = DIAL.zFace - DIAL.thickness;
   dial.add(back);
 
-  const polished = polishedSteel();
-  const lumeMat = lume();
+  // En la esfera clara, el oro espejo refleja el estudio oscuro y se ve negro: va satinado
+  const polished = vintage
+    ? new MeshPhysicalMaterial({ color: '#d9b06a', metalness: 1, roughness: 0.34, envMapIntensity: 1.5 })
+    : polishedSteel();
+  // En la esfera vintage no hay luminiscente: índices y agujas son de metal macizo
+  const lumeMat = vintage ? polished : lume();
+  if (vintage) body.material = polished;
 
   // Aros pulidos de las subesferas
   const subRingGeo = new TorusGeometry(DIAL.subRadius + 0.05, 0.09, 8, 96);
-  for (const sub of DIAL.subdials) {
+  for (const sub of subdials) {
     const ring = new Mesh(subRingGeo, polished);
     ring.position.set(sub.x, sub.y, DIAL.zFace + 0.04);
     dial.add(ring);
@@ -70,7 +77,7 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
     [w.x - w.width / 2 - frameT / 2, w.y, frameT, w.height],
     [w.x + w.width / 2 + frameT / 2, w.y, frameT, w.height],
   ];
-  for (const [x, y, bw, bh] of frameBars) {
+  for (const [x, y, bw, bh] of vintage ? [] : frameBars) {
     const bar = new Mesh(new RoundedBoxGeometry(bw, bh, frameH, 2, 0.06), polished);
     bar.position.set(x, y, DIAL.zFace + frameH / 2);
     dial.add(bar);
@@ -92,9 +99,9 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
     dial.add(holder);
   };
   for (let h = 0; h < 12; h++) {
-    if (h === 3) continue;
+    if (h === 3 || (vintage && h === 9)) continue;
     const a = (h / 12) * Math.PI * 2;
-    if (h === 0) {
+    if (h === 0 && !vintage) {
       addIndex(a, -0.6);
       addIndex(a, 0.6);
     } else addIndex(a);
@@ -104,7 +111,12 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
   const flange = new Group();
   flange.name = 'rehaut';
   const flangeMat = new MeshPhysicalMaterial({
-    map: makeFlangeTexture(FLANGE.innerR / FLANGE.outerR, opts.maxAnisotropy),
+    map: makeFlangeTexture(
+      FLANGE.innerR / FLANGE.outerR,
+      opts.maxAnisotropy,
+      1024,
+      vintage ? { base: '#d6cdb9', ink: '#2a2722', soft: 'rgba(42, 39, 34, 0.5)' } : undefined,
+    ),
     metalness: 0.2,
     roughness: 0.45,
   });
@@ -113,7 +125,8 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
   /* ---------- Agujas ---------- */
   const hands = new Group();
   hands.name = 'agujas';
-  const red = redLacquer();
+  // Las agujas del cronógrafo vintage son doradas, sin laca roja
+  const red = vintage ? polished : redLacquer();
 
   const hour = buildBatonHand(8.0, 1.25, polished, lumeMat);
   hour.position.z = DIAL.zFace + 0.5;
@@ -130,7 +143,7 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
   hands.add(cap);
 
   // Agujas de subesferas
-  const subHands = DIAL.subdials.map((sub) => {
+  const subHands = subdials.map((sub) => {
     const hand = buildNeedleHand(DIAL.subRadius * 0.9, 0.9, 0.16, sub.name === 'segundos' ? polished : red);
     hand.position.set(sub.x, sub.y, DIAL.zFace + 0.3);
     const hub = new Mesh(new CylinderGeometry(0.34, 0.34, 0.26, 20), polished);

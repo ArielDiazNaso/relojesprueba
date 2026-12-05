@@ -32,6 +32,24 @@ export const DIAL = {
   brandArcR: 11.2,
 } as const;
 
+export interface Subdial {
+  name: 'minutos' | 'segundos' | 'horas';
+  x: number;
+  y: number;
+  ticks: number;
+  majorEvery: number;
+  labels: readonly string[];
+}
+
+/** Esfera vintage de dos contadores: segundero continuo a las 9 y 30 minutos a las 3. */
+export const VINTAGE_SUBDIALS: readonly Subdial[] = [
+  { name: 'segundos', x: -6.8, y: 0, ticks: 60, majorEvery: 10, labels: ['20', '40', '60'] },
+  { name: 'minutos', x: 6.8, y: 0, ticks: 30, majorEvery: 5, labels: ['10', '20', '30'] },
+];
+
+/** Correa de malla tejida: un poco más angosta que el brazalete y se afina hacia la hebilla. */
+export const STRAP = { width: 18.4, endWidth: 15.6, thickness: 2.4, cell: 4.2 } as const;
+
 export const MOVEMENT = {
   plateR: 14.2,
   plateFront: -1.6,
