@@ -86,6 +86,27 @@ export function WatchPage({ watch }: { watch: WatchData }) {
         </div>
       </section>
 
+      {watch.fotosReales && watch.fotosReales.length > 0 && (
+        <section id="pieza-real" className="section real" aria-labelledby="real-title">
+          <div className="section__intro">
+            <h2 id="real-title" className="section__title">
+              La pieza real
+            </h2>
+            <p className="section__lead">Tomas sin retocar del reloj que tenemos en el local, para comparar con las fotos de estudio.</p>
+          </div>
+          <ul className="real__grid">
+            {watch.fotosReales.map((f) => (
+              <li key={f.src}>
+                <figure className="real__item">
+                  <img src={f.src} alt={f.alt} width={f.ancho} height={f.alto} loading="lazy" />
+                  <figcaption>{f.alt}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <Specs specs={watch.specs} />
       <Contact pieza={watchName(watch)} mensajeWhatsapp={watch.mensajeWhatsapp} />
     </main>

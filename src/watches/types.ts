@@ -38,6 +38,8 @@ export interface WatchData {
   estado?: string;
   /** La primera es la principal (tarjeta del catálogo y primera vista). */
   fotos: WatchPhoto[];
+  /** Tomas reales sin editar (fondo, corona, esfera en ángulo). Se muestran en "La pieza real". */
+  fotosReales?: WatchPhoto[];
   specs: SpecGroup[];
   /** Mensaje con el que se abre WhatsApp desde la página de este reloj. */
   mensajeWhatsapp: string;

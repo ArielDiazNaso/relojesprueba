@@ -61,7 +61,7 @@ export function buildProceduralWatch(opts: {
   add(caseBack, 'caja', [0, 0, -1], 40, [0.18, 0.72]);
 
   /* Movimiento y rotor (hacia atrás) */
-  const mv = buildMovement({ brand: opts.brand, maxAnisotropy: opts.maxAnisotropy });
+  const mv = buildMovement({ brand: opts.brand, maxAnisotropy: opts.maxAnisotropy, darkRotor: style.rotor === 'negro' });
   add(mv.movement, 'movimiento', [0, 0, -1], 17, [0.28, 0.84]);
   // Un calibre de cuerda manual no tiene rotor: se ve el puente del volante directo
   if (style.movimiento === 'automatico') add(mv.rotor, 'movimiento', [0, 0, -1], 27, [0.32, 0.9]);
@@ -73,7 +73,7 @@ export function buildProceduralWatch(opts: {
       brand: opts.brand,
       date: opts.date ?? new Date(),
       maxAnisotropy: opts.maxAnisotropy,
-      vintage: style.esfera === 'clara-dos-contadores',
+      variant: style.esfera === 'clara-dos-contadores' ? 'vintage' : style.esfera === 'blanca-tres-contadores' ? 'blanca' : 'negra',
     }),
   );
   add(dial.dial, 'esfera', [0, 0, 1], 13, [0.22, 0.76]);
@@ -99,9 +99,9 @@ export function buildProceduralWatch(opts: {
 
   /* Brazalete: cada mitad se abre hacia su lado */
   const side = (sign: 1 | -1, end: boolean) =>
-    style.correa === 'malla'
+    style.correa !== 'brazalete'
       ? // Sin hebilla a la vista: en este encuadre quedaba flotando junto a la corona
-        inMetal(() => buildStrapSide(sign, false, opts.maxAnisotropy))
+        inMetal(() => buildStrapSide(sign, false, opts.maxAnisotropy, style.correa === 'cuero'))
       : buildBraceletSide(sign, end);
   const top = side(1, false);
   add(top.group, 'brazalete', [0, 1, -0.8], 24, [0.3, 1]);

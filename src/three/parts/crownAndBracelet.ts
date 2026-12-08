@@ -177,7 +177,7 @@ export function buildBraceletSide(sign: 1 | -1, withClasp: boolean): BraceletSid
  * instanciados que se afinan hacia la punta; cada tramo lleva un mosaico entero del tejido.
  * La mitad de las 12 termina en una hebilla del mismo metal que la caja.
  */
-export function buildStrapSide(sign: 1 | -1, withBuckle: boolean, maxAnisotropy: number): BraceletSide {
+export function buildStrapSide(sign: 1 | -1, withBuckle: boolean, maxAnisotropy: number, smooth = false): BraceletSide {
   const group = new Group();
   group.name = sign > 0 ? 'correa-12' : 'correa-6';
   const curve = new CatmullRomCurve3(
@@ -189,17 +189,19 @@ export function buildStrapSide(sign: 1 | -1, withBuckle: boolean, maxAnisotropy:
   const segL = (STRAP.width / WOVEN_CELLS.across) * WOVEN_CELLS.along;
   const count = Math.floor((length - 1) / segL);
 
-  const weave = makeWovenTexture(maxAnisotropy);
+  // Cuero liso: mismo recorrido que la malla, sin tejido y con los tramos pegados
+  const weave = smooth ? null : makeWovenTexture(maxAnisotropy);
   const mat = new MeshPhysicalMaterial({
+    color: smooth ? '#2b211b' : '#ffffff',
     map: weave,
     bumpMap: weave,
     bumpScale: 2.2,
-    roughness: 0.62,
+    roughness: smooth ? 0.5 : 0.62,
     sheen: 0.4,
     sheenColor: new Color('#5a4636'),
     envMapIntensity: 0.55,
   });
-  const geo = new RoundedBoxGeometry(STRAP.width, segL - 0.06, STRAP.thickness, 2, 0.6);
+  const geo = new RoundedBoxGeometry(STRAP.width, segL + (smooth ? 0.3 : -0.06), STRAP.thickness, 2, 0.6);
   const segs = new InstancedMesh(geo, mat, count);
 
   const X = new Vector3(sign, 0, 0);

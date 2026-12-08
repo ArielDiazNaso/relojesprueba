@@ -29,7 +29,7 @@ export interface MovementBuild {
  * Lado esfera (+Z): disco de fechas y ruedas del calendario.
  * Lado fondo (−Z): puentes con côtes de Genève, rodaje dorado, rubíes, volante y rotor.
  */
-export function buildMovement(opts: { brand: string; maxAnisotropy: number }): MovementBuild {
+export function buildMovement(opts: { brand: string; maxAnisotropy: number; darkRotor?: boolean }): MovementBuild {
   const movement = new Group();
   movement.name = 'movimiento';
   const { plateR, plateFront, plateBack, bridgeDepth } = MOVEMENT;
@@ -204,6 +204,11 @@ export function buildMovement(opts: { brand: string; maxAnisotropy: number }): M
   const rotorMat = brushedSteel(0);
   rotorMat.map = rotorTex;
   rotorMat.roughness = 0.24;
+  if (opts.darkRotor) {
+    // Rotor con acabado negro (PVD): el grabado queda como un brillo apenas más claro
+    rotorMat.color.set('#2a2c31');
+    rotorMat.roughness = 0.3;
+  }
   const rotorMesh = new Mesh(
     new ExtrudeGeometry(rotorShape, { depth: 0.55, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.14, bevelSegments: 2, curveSegments: 72 }),
     rotorMat,

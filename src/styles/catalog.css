@@ -326,3 +326,32 @@
     order: 2;
   }
 }
+
+/* La pieza real: tomas sin retocar en grilla, debajo de las fotos de estudio */
+.real__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.real__item {
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.real__item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  background: #040506;
+}
+.real__item figcaption {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--acero-tenue);
+}

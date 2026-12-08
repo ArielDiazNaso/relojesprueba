@@ -41,6 +41,9 @@ export interface Subdial {
   labels: readonly string[];
 }
 
+/** Ventana de fecha sola (esfera blanca deportiva). */
+export const DATE_WINDOW = { x: 10.6, y: 0, width: 2.8, height: 2.2 } as const;
+
 /** Esfera vintage de dos contadores: segundero continuo a las 9 y 30 minutos a las 3. */
 export const VINTAGE_SUBDIALS: readonly Subdial[] = [
   { name: 'segundos', x: -6.8, y: 0, ticks: 60, majorEvery: 10, labels: ['20', '40', '60'] },

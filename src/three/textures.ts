@@ -5,7 +5,7 @@ import {
   SRGBColorSpace,
   type Texture,
 } from 'three';
-import { DIAL, VINTAGE_SUBDIALS } from './dimensions';
+import { DATE_WINDOW, DIAL, VINTAGE_SUBDIALS } from './dimensions';
 
 /**
  * Texturas dibujadas en canvas: no dependen de imágenes externas y se ven nítidas al acercar.
@@ -381,6 +381,112 @@ export function makeVintageDialTexture({ brand, maxAnisotropy, size = 2048 }: Di
   return finish(c, maxAnisotropy);
 }
 
+/* ------------------------------------------------------------------ */
+/* Esfera blanca deportiva: tres contadores, números 12-6-9 y fecha    */
+/* ------------------------------------------------------------------ */
+
+const W_INK = '#17191d';
+const W_INK_SOFT = 'rgba(23, 25, 29, 0.45)';
+
+export function makeWhiteDialTexture({ date, brand, maxAnisotropy, size = 2048 }: DialTextureOptions): Texture {
+  const [c, ctx] = canvas(size);
+  const R = size / 2;
+  const mm = R / DIAL.radius;
+  ctx.translate(R, R);
+
+  // Laca blanca con un sombreado muy leve hacia el borde
+  ctx.fillStyle = '#f3f2ee';
+  ctx.fillRect(-R, -R, size, size);
+  const shade = ctx.createRadialGradient(0, 0, R * 0.3, 0, 0, R);
+  shade.addColorStop(0, 'rgba(255,255,255,0)');
+  shade.addColorStop(1, 'rgba(120,124,132,0.16)');
+  ctx.fillStyle = shade;
+  ctx.fillRect(-R, -R, size, size);
+
+  // Pista de minutos y quintos de segundo (el taquímetro va en el rehaut)
+  const rTrack = R * 0.965;
+  for (let i = 0; i < 300; i++) {
+    const minute = i % 5 === 0;
+    ctx.save();
+    ctx.rotate((i / 300) * Math.PI * 2);
+    ctx.fillStyle = minute ? W_INK : W_INK_SOFT;
+    const w = minute ? 0.13 * mm : 0.06 * mm;
+    ctx.fillRect(-w / 2, -rTrack, w, minute ? 0.8 * mm : 0.45 * mm);
+    ctx.restore();
+  }
+
+  // Contadores plateados con azurage
+  for (const sub of DIAL.subdials) {
+    const r = DIAL.subRadius * mm;
+    ctx.save();
+    ctx.translate(sub.x * mm, -sub.y * mm);
+    ctx.fillStyle = '#e1e2e4';
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+    for (let k = 0; k < r; k += 0.09 * mm) {
+      ctx.strokeStyle = `rgba(90, 96, 106, ${k % (0.18 * mm) < 0.09 * mm ? 0.09 : 0.03})`;
+      ctx.lineWidth = 0.045 * mm;
+      ctx.beginPath();
+      ctx.arc(0, 0, k, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    for (let i = 0; i < sub.ticks; i++) {
+      const major = i % sub.majorEvery === 0;
+      ctx.save();
+      ctx.rotate((i / sub.ticks) * Math.PI * 2);
+      ctx.fillStyle = major ? W_INK : W_INK_SOFT;
+      ctx.fillRect(major ? -0.08 * mm : -0.04 * mm, -r * 0.96, major ? 0.16 * mm : 0.08 * mm, major ? 0.75 * mm : 0.4 * mm);
+      ctx.restore();
+    }
+    ctx.font = `500 ${0.95 * mm}px ${MONO}`;
+    ctx.fillStyle = W_INK;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    sub.labels.forEach((label, i) => {
+      const a = ((i + 1) / sub.labels.length) * Math.PI * 2;
+      ctx.fillText(label, Math.sin(a) * r * 0.6, -Math.cos(a) * r * 0.6);
+    });
+    ctx.restore();
+  }
+
+  // Números 12, 6 y 9 impresos en lugar de índices
+  ctx.font = `600 ${2.1 * mm}px ${MONO}`;
+  ctx.fillStyle = W_INK;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const rNum = 12.7 * mm;
+  ctx.fillText('12', 0, -rNum);
+  ctx.fillText('6', 0, rNum);
+  ctx.fillText('9', -rNum, 0);
+
+  // Fecha sola a las 3
+  const w = DATE_WINDOW;
+  ctx.save();
+  ctx.translate(w.x * mm, -w.y * mm);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect((-w.width / 2) * mm, (-w.height / 2) * mm, w.width * mm, w.height * mm);
+  ctx.fillStyle = '#121212';
+  ctx.font = `600 ${1.45 * mm}px ${MONO}`;
+  ctx.fillText(String(date.getDate()), 0, 0.08 * mm);
+  ctx.restore();
+
+  // Marca de la tienda en dos líneas, en el hueco entre el contador de las 12 y la fecha
+  const words = brand.split(' ');
+  const half = Math.ceil(words.length / 2);
+  const x = 5.9 * mm;
+  ctx.font = `500 ${0.9 * mm}px ${SERIF}`;
+  ctx.fillText(words.slice(0, half).join(' '), x, -2.5 * mm);
+  ctx.fillText(words.slice(half).join(' '), x, -1.4 * mm);
+  ctx.font = `500 ${0.52 * mm}px ${MONO}`;
+  ctx.fillStyle = W_INK_SOFT;
+  ctx.fillText('AUTOMÁTICO', x, 1.6 * mm);
+  ctx.fillStyle = RED;
+  ctx.fillText('CRONÓGRAFO', x, 2.4 * mm);
+
+  return finish(c, maxAnisotropy);
+}
+
 /**
  * Malla de cuero tejida en diagonal: 4 celdas a lo ancho de la correa por 2 a lo largo.
  * Cada tramo de la correa muestra un mosaico entero, así el tejido sigue de un tramo al otro.
@@ -425,6 +531,8 @@ export function makeFlangeTexture(
   maxAnisotropy: number,
   size = 1024,
   colors: { base: string; ink: string; soft: string } = { base: '#0a0b0d', ink: INK, soft: INK_SOFT },
+  /** Con escala taquimétrica en lugar de la de segundos. */
+  tachy = false,
 ): Texture {
   const [c, ctx] = canvas(size);
   const R = size / 2;
@@ -434,6 +542,20 @@ export function makeFlangeTexture(
   ctx.arc(0, 0, R, 0, Math.PI * 2);
   ctx.fill();
   const band = R * (1 - innerRatio);
+  if (tachy) {
+    for (const v of TACHY_VALUES) {
+      if (v > 400) continue;
+      const a = tachyAngle(v);
+      ctx.save();
+      ctx.rotate(a);
+      ctx.fillStyle = colors.ink;
+      ctx.fillRect(-size * 0.0015, -R * innerRatio - band * 0.22, size * 0.003, band * 0.22);
+      ctx.restore();
+      arcText(ctx, String(v), R * innerRatio + band * 0.58, a, `600 ${band * 0.4}px ${MONO}`, colors.ink);
+    }
+    arcText(ctx, 'TACHYMETRE', R * innerRatio + band * 0.58, 0.47, `500 ${band * 0.3}px ${MONO}`, colors.soft, band * 0.06);
+    return finish(c, maxAnisotropy);
+  }
   for (let i = 0; i < 240; i++) {
     const a = (i / 240) * Math.PI * 2;
     const major = i % 20 === 0;
