@@ -4,6 +4,11 @@
  * de la tienda.
  */
 export interface ModelStyle {
+  /**
+   * Silueta de la caja. 'tank' arma el reloj rectangular de vestir (src/three/tank/): usa `metal`,
+   * y la esfera, el bisel, la correa y el calibre son los suyos propios. Si falta, redonda.
+   */
+  forma?: 'redonda' | 'tank';
   /** Caja, bisel, corona, pulsadores, índices y agujas. */
   metal: 'acero' | 'oro';
   /**

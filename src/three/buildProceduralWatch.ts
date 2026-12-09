@@ -10,6 +10,7 @@ import { buildMovement } from './parts/movement';
 import { buildQuartzMovement } from './parts/quartzMovement';
 import { withMetal } from './materials';
 import { DEFAULT_STYLE, type ModelStyle } from './style';
+import { buildTankWatch } from './tank/buildTankWatch';
 import type { ExplodeNode, PartAnchor, WatchModel } from './types';
 
 /**
@@ -23,6 +24,7 @@ export function buildProceduralWatch(opts: {
   style?: ModelStyle;
 }): WatchModel {
   const style = opts.style ?? DEFAULT_STYLE;
+  if (style.forma === 'tank') return buildTankWatch({ ...opts, style });
   const inMetal = <T,>(build: () => T) => withMetal(style.metal, build);
   const root = new Group();
   root.name = 'reloj';
