@@ -10,7 +10,8 @@ export interface ModelStyle {
    * caja cojín (tonneau) con correa de caucho integrada (src/three/cojin/): usa `metal`, `fondoTexto`
    * y el resto es propio. Si falta, redonda.
    */
-  forma?: 'redonda' | 'tank' | 'cojin';
+  // 'navigator': GMT de caja cojín con bisel interno de 24 h y brazalete H (src/three/navigator/); usa `metal`.
+  forma?: 'redonda' | 'tank' | 'cojin' | 'navigator';
   /** Caja, bisel, corona, pulsadores, índices y agujas. */
   metal: 'acero' | 'oro';
   /**

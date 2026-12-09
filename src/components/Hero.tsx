@@ -249,6 +249,7 @@ export function Hero({ marca, modelo, origen, categoria, partes, modelStyle }: H
         {/* Fondo de estudio: luz cenital, resplandor del país de origen y grano fino */}
         <div className="hero__backdrop" ref={backdropRef} aria-hidden="true">
           {origen.bandera === 'CH' && <div className="hero__flag" />}
+          {origen.bandera === 'JP' && <div className="hero__flag hero__flag--jp" />}
         </div>
         <div className="hero__viewer" data-status={status}>
           <div className="hero__canvas" ref={hostRef} />

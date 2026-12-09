@@ -22,8 +22,8 @@ export interface WatchData {
   modelo: string;
   /** Referencia del fabricante, si se conoce. */
   referencia?: string;
-  /** País de origen. `bandera` se dibuja chiquita junto al nombre; Suiza o España. */
-  origen: { pais: string; bandera: 'CH' | 'ES' | null };
+  /** País de origen. `bandera` se dibuja chiquita junto al nombre: Suiza, España o Japón. */
+  origen: { pais: string; bandera: 'CH' | 'ES' | 'JP' | null };
   /** Tipo de reloj en pocas palabras, por ejemplo "Cronógrafo automático". */
   categoria: string;
   /** Variante del modelo 3D. Si falta, se usa el cronógrafo de acero. */

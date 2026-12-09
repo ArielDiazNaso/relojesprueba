@@ -16,6 +16,12 @@ export function OriginMark({ origen }: { origen: WatchData['origen'] }) {
           <rect y="8" width="32" height="16" fill="#d9ad3c" />
         </svg>
       )}
+      {origen.bandera === 'JP' && (
+        <svg className="origin__flag" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="3" fill="#d8d4ca" />
+          <circle cx="16" cy="16" r="6.5" fill="#a8322c" />
+        </svg>
+      )}
       {origen.pais}
     </span>
   );

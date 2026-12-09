@@ -596,3 +596,12 @@
     inset: calc(var(--header-h) + 3.75rem) 0 calc(10.25rem + env(safe-area-inset-bottom)) 0;
   }
 }
+
+/* Japón: apenas un velo claro con el disco rojo, más tenue que la cruz suiza */
+.hero__flag--jp {
+  background: rgba(236, 233, 225, 0.045);
+}
+.hero__flag--jp::before {
+  background: radial-gradient(circle, rgba(194, 54, 47, 0.9) 0 29%, transparent 30%);
+  opacity: 0.32;
+}
