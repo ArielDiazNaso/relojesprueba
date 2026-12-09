@@ -6,13 +6,14 @@ import { Color, MeshPhysicalMaterial } from 'three';
  */
 
 export const COLORS = {
-  steel: new Color('#c9ccd1'),
-  steelBright: new Color('#dfe2e6'),
-  enamel: new Color('#060607'),
-  red: new Color('#b8302a'),
-  ruby: new Color('#8e0f1c'),
-  gilt: new Color('#b99a62'),
-  lume: new Color('#e4e2d6'),
+  steel: new Color('#ced2d8'),
+  steelBright: new Color('#e7eaef'),
+  enamel: new Color('#08090c'),
+  red: new Color('#c9342d'),
+  orange: new Color('#ff6414'),
+  ruby: new Color('#9e1222'),
+  gilt: new Color('#cfa968'),
+  lume: new Color('#eceae0'),
 };
 
 /**
@@ -21,8 +22,8 @@ export const COLORS = {
  */
 const METALS = {
   acero: { brushed: COLORS.steel, polished: COLORS.steelBright, rough: 0 },
-  // Oro con pátina: un poco más mate que el acero, como una caja con décadas de uso
-  oro: { brushed: new Color('#c99d55'), polished: new Color('#e0b96c'), rough: 0.06 },
+  // Oro con pátina cálida: conserva reflejos vivos en aristas y cepillados
+  oro: { brushed: new Color('#d9ab5b'), polished: new Color('#f2cb7a'), rough: 0.03 },
 };
 let metal = METALS.acero;
 
@@ -37,14 +38,16 @@ export function withMetal<T>(kind: keyof typeof METALS, build: () => T): T {
 }
 
 /** Acero cepillado: reflejo estirado en una dirección gracias a la anisotropía. */
-export const brushedSteel = (rotation = 0, anisotropy = 0.45) =>
+export const brushedSteel = (rotation = 0, anisotropy = 0.65) =>
   new MeshPhysicalMaterial({
     color: metal.brushed,
     metalness: 1,
-    roughness: 0.36 + metal.rough,
+    roughness: 0.27 + metal.rough,
     anisotropy,
     anisotropyRotation: rotation,
-    envMapIntensity: 1.05,
+    envMapIntensity: 1.38,
+    clearcoat: 0.08,
+    clearcoatRoughness: 0.25,
   });
 
 /** Acero pulido espejo. */
@@ -52,19 +55,21 @@ export const polishedSteel = () =>
   new MeshPhysicalMaterial({
     color: metal.polished,
     metalness: 1,
-    roughness: 0.07 + metal.rough,
-    envMapIntensity: 1.25,
+    roughness: 0.045 + metal.rough,
+    envMapIntensity: 1.6,
+    clearcoat: 0.25,
+    clearcoatRoughness: 0.04,
   });
 
 /** Esmalte negro con capa de laca (bisel, esfera). */
 export const blackEnamel = () =>
   new MeshPhysicalMaterial({
     color: COLORS.enamel,
-    metalness: 0.15,
-    roughness: 0.38,
+    metalness: 0.18,
+    roughness: 0.18,
     clearcoat: 1,
-    clearcoatRoughness: 0.06,
-    envMapIntensity: 0.9,
+    clearcoatRoughness: 0.035,
+    envMapIntensity: 1.35,
   });
 
 /**
@@ -73,16 +78,17 @@ export const blackEnamel = () =>
  */
 export const sapphire = () =>
   new MeshPhysicalMaterial({
-    color: new Color('#dfe8f5'),
+    color: new Color('#e6f0ff'),
     metalness: 0,
-    roughness: 0.03,
+    roughness: 0.02,
     ior: 1.77,
+    reflectivity: 1,
     clearcoat: 1,
-    clearcoatRoughness: 0.02,
+    clearcoatRoughness: 0.015,
     specularIntensity: 1,
-    envMapIntensity: 1.6,
+    envMapIntensity: 1.9,
     transparent: true,
-    opacity: 0.16,
+    opacity: 0.14,
     depthWrite: false,
   });
 
@@ -90,24 +96,44 @@ export const ruby = () =>
   new MeshPhysicalMaterial({
     color: COLORS.ruby,
     metalness: 0,
-    roughness: 0.12,
+    roughness: 0.08,
     clearcoat: 1,
-    emissive: new Color('#3a0309'),
-    emissiveIntensity: 0.6,
+    clearcoatRoughness: 0.04,
+    emissive: new Color('#4d050e'),
+    emissiveIntensity: 0.75,
   });
 
 export const gilt = () =>
-  new MeshPhysicalMaterial({ color: COLORS.gilt, metalness: 1, roughness: 0.28, envMapIntensity: 1 });
+  new MeshPhysicalMaterial({ color: COLORS.gilt, metalness: 1, roughness: 0.2, envMapIntensity: 1.35 });
 
 export const lume = () =>
   new MeshPhysicalMaterial({
     color: COLORS.lume,
     metalness: 0,
-    roughness: 0.5,
-    emissive: new Color('#9fbf9a'),
-    emissiveIntensity: 0.08,
+    roughness: 0.38,
+    emissive: new Color('#a6cca0'),
+    emissiveIntensity: 0.14,
   });
 
 export const redLacquer = () =>
-  new MeshPhysicalMaterial({ color: COLORS.red, metalness: 0.2, roughness: 0.32, clearcoat: 0.6 });
+  new MeshPhysicalMaterial({
+    color: COLORS.red,
+    metalness: 0.22,
+    roughness: 0.2,
+    clearcoat: 0.9,
+    clearcoatRoughness: 0.06,
+    envMapIntensity: 1.2,
+  });
+
+export const orangeLacquer = () =>
+  new MeshPhysicalMaterial({
+    color: COLORS.orange,
+    metalness: 0.15,
+    roughness: 0.2,
+    clearcoat: 0.95,
+    clearcoatRoughness: 0.06,
+    emissive: new Color('#c93d00'),
+    emissiveIntensity: 0.22,
+    envMapIntensity: 1.25,
+  });
 

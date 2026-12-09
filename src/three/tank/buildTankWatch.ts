@@ -14,6 +14,7 @@ import {
   Path,
   PlaneGeometry,
   Shape,
+  SphereGeometry,
   TorusGeometry,
   Vector3,
   type Material,
@@ -146,6 +147,8 @@ function buildBezel(): Group {
   g.name = 'bisel';
   const { hw, hh, openHw, openHh, zBase, zTop } = TANK.bezel;
   g.add(extrude(frame(hw, hh, 1.0, openHw, openHh, 0.9, 0.22), zBase, zTop, 0.22, polishedSteel()));
+  // Escalón interior pulido que baja hacia el cristal: da el filo de luz de un marco torneado
+  g.add(extrude(frame(openHw + 0.5, openHh + 0.5, 1.15, openHw, openHh, 0.9, 0.08), zTop - 0.05, zTop + 0.12, 0.08, polishedSteel()));
   return g;
 }
 
@@ -184,6 +187,12 @@ function buildCrown(): Group {
   crown.rotation.z = -Math.PI / 2;
   crown.position.set((stemTo + to) / 2, 0, z);
   g.add(crown);
+  // Cabujón pulido en la punta de la corona, como en los Tank de época
+  const cab = new Mesh(new SphereGeometry(r * 0.62, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), polishedSteel());
+  cab.rotation.z = -Math.PI / 2;
+  cab.scale.set(1, 0.55, 1);
+  cab.position.set(to, 0, z);
+  g.add(cab);
   return g;
 }
 
@@ -202,8 +211,13 @@ function breguetHand(length: number, width: number, ringR: number, material: Mat
   tip.lineTo(0, length);
   tip.lineTo(width * 0.26, ringY + ringR * 0.8);
   tip.closePath();
-  g.add(new Mesh(new ExtrudeGeometry([stem, tip], { depth: 0.08, bevelEnabled: false }), material));
-  const ring = new Mesh(new TorusGeometry(ringR, ringR * 0.26, 8, 40), material);
+  g.add(
+    new Mesh(
+      new ExtrudeGeometry([stem, tip], { depth: 0.06, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.025, bevelSegments: 2 }),
+      material,
+    ),
+  );
+  const ring = new Mesh(new TorusGeometry(ringR, ringR * 0.26, 12, 48), material);
   ring.position.set(0, ringY, 0.04);
   g.add(ring);
   const hub = new Mesh(new CylinderGeometry(width * 0.9, width * 0.9, 0.12, 24), material);
@@ -222,10 +236,14 @@ function buildDial(brand: string, maxAnisotropy: number) {
   dial.add(base);
   const face = new Mesh(
     new PlaneGeometry(w, h),
-    new MeshPhysicalMaterial({ map: makeTankDialTexture(brand, maxAnisotropy), metalness: 0.05, roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.3 }),
+    new MeshPhysicalMaterial({ map: makeTankDialTexture(brand, maxAnisotropy), metalness: 0.05, roughness: 0.48, clearcoat: 0.55, clearcoatRoughness: 0.18 }),
   );
   face.position.z = z;
   dial.add(face);
+  // Aro fino dorado alrededor del pequeño segundero
+  const secRing = new Mesh(new TorusGeometry(seconds.half + 0.35, 0.06, 8, 64), gilt());
+  secRing.position.set(0, seconds.y, z + 0.03);
+  dial.add(secRing);
 
   // Acero azulado: con algo de emisión para que no se vea negro contra el estudio oscuro
   const blued = new MeshPhysicalMaterial({

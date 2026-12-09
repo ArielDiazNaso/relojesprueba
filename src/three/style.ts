@@ -14,23 +14,37 @@ export interface ModelStyle {
   /**
    * Negra con tres contadores y día/fecha, clara vintage con dos contadores y taquímetro impreso,
    * blanca deportiva con tres contadores, números 12-6-9, taquímetro al borde y fecha a las 3,
-   * o naranja soleil con contadores a las 10, 2 y 6 (día de la semana) y fecha a las 4:30.
+   * naranja soleil con contadores a las 10, 2 y 6 (día de la semana) y fecha a las 4:30,
+   * o azul soleil de tres agujas con segundero naranja y fecha a las 3.
    */
-  esfera: 'negra-tres-contadores' | 'clara-dos-contadores' | 'blanca-tres-contadores' | 'naranja-tres-contadores';
-  /** Con inserto taquimétrico negro, aro liso pulido, o aro de metal oscuro satinado con muescas y puntos cardinales. */
-  bisel: 'taquimetrico' | 'liso' | 'oscuro';
+  esfera:
+    | 'negra-tres-contadores'
+    | 'clara-dos-contadores'
+    | 'blanca-tres-contadores'
+    | 'naranja-tres-contadores'
+    | 'azul-tres-agujas';
+  /** Con inserto taquimétrico negro, aro liso pulido, aro oscuro con muescas, o bisel metálico grabado de buceo/sport. */
+  bisel: 'taquimetrico' | 'liso' | 'oscuro' | 'buceo-metalico';
   /** Brazalete de eslabones, correa de malla tejida, de cuero liso o de caucho gris con costura naranja. */
   correa: 'brazalete' | 'malla' | 'cuero' | 'caucho';
   /** Automático (con rotor), de cuerda manual (sin rotor) o de cuarzo (pila y bobina, sin volante). */
   movimiento: 'automatico' | 'manual' | 'cuarzo';
   /** Acabado del rotor de un automático. Si falta, acero. */
   rotor?: 'acero' | 'negro';
-  /** Pulsadores del cronógrafo. Si falta, redondos. */
-  pulsadores?: 'redondos' | 'rectangulares';
+  /** Pulsadores del cronógrafo. Si falta, redondos. 'ninguno' en relojes de tres agujas. */
+  pulsadores?: 'redondos' | 'rectangulares' | 'ninguno';
   /** Fondo con ventana de zafiro o tapa cerrada grabada. Si falta, con ventana. */
   fondo?: 'zafiro' | 'cerrado';
+  /** Leyenda personalizada para la tapa cerrada grabada. */
+  fondoTexto?: string;
   /** Pernos estriados a la vista en las asas del lado izquierdo. */
   tornillosAsas?: boolean;
+  /** Canales laterales mecanizados en la carrura. */
+  canalesLaterales?: boolean;
+  /** Protectores de corona a las 3. */
+  guardacorona?: boolean;
+  /** Firma grabada en el cierre desplegable del brazalete. */
+  cierreGrabado?: string;
 }
 
 export const DEFAULT_STYLE: ModelStyle = {

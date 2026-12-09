@@ -11,7 +11,7 @@ import {
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { BRACELET, CROWN, STRAP } from '../dimensions';
-import { makeRubberTexture, makeWovenTexture, RUBBER_TILE, WOVEN_CELLS } from '../textures';
+import { makeClaspTexture, makeRubberTexture, makeWovenTexture, RUBBER_TILE, WOVEN_CELLS } from '../textures';
 import { brushedSteel, polishedSteel, redLacquer } from '../materials';
 
 /* ------------------------------------------------------------------ */
@@ -100,7 +100,13 @@ export interface BraceletSide {
  * Los eslabones se orientan con la tangente de la curva y se dibujan con InstancedMesh
  * (un solo draw call por tipo de eslabón).
  */
-export function buildBraceletSide(sign: 1 | -1, withClasp: boolean): BraceletSide {
+export function buildBraceletSide(
+  sign: 1 | -1,
+  withClasp: boolean,
+  /** Grabado de la tapa del cierre desplegable, por ejemplo "MARCA · 12345". */
+  claspLabel?: string,
+  maxAnisotropy = 4,
+): BraceletSide {
   const group = new Group();
   group.name = sign > 0 ? 'brazalete-12' : 'brazalete-6';
   const curve = new CatmullRomCurve3(
@@ -162,12 +168,22 @@ export function buildBraceletSide(sign: 1 | -1, withClasp: boolean): BraceletSid
     const end = curve.getPointAt(1);
     const t = curve.getTangentAt(1);
     const n = new Vector3().crossVectors(X, t).normalize();
-    const cover = new Mesh(new RoundedBoxGeometry(BRACELET.width - 1.6, 12, 2.6, 3, 0.9), polishedSteel());
+    const cover = new Mesh(new RoundedBoxGeometry(BRACELET.width - 1.6, 12, 2.6, 4, 0.9), polishedSteel());
     clasp.add(cover);
     for (const side of [-1, 1]) {
       const btn = new Mesh(new RoundedBoxGeometry(1.4, 3.2, 1.6, 2, 0.5), polishedSteel());
       btn.position.set(side * (BRACELET.width / 2 - 0.2), 0, 0);
       clasp.add(btn);
+    }
+    if (claspLabel) {
+      // Placa cepillada con el grabado, apoyada sobre la tapa del cierre
+      const plateMat = brushedSteel(0, 0);
+      plateMat.map = makeClaspTexture(claspLabel, maxAnisotropy);
+      const plate = new Mesh(new RoundedBoxGeometry(BRACELET.width - 4.2, 8.4, 0.3, 2, 0.12), plateMat);
+      plate.position.z = 1.3;
+      // El texto corre a lo ancho del brazalete, como en un cierre real
+      if (sign < 0) plate.rotation.z = Math.PI;
+      clasp.add(plate);
     }
     basis.makeBasis(X, t, n).setPosition(end);
     clasp.applyMatrix4(basis);
@@ -214,14 +230,33 @@ export function buildStrapSide(
     color: smooth && !rubber ? '#2b211b' : '#ffffff',
     map: weave,
     bumpMap: weave,
-    bumpScale: rubber ? 1.4 : 2.2,
-    roughness: rubber ? 0.72 : smooth ? 0.5 : 0.62,
-    sheen: rubber ? 0.15 : 0.4,
-    sheenColor: new Color(rubber ? '#8a8f98' : '#5a4636'),
-    envMapIntensity: rubber ? 0.4 : 0.55,
+    bumpScale: 2.2,
+    roughness: rubber ? 0.55 : smooth ? 0.42 : 0.62,
+    sheen: rubber ? 0.12 : 0.4,
+    sheenColor: new Color(rubber ? '#6c717a' : '#5a4636'),
+    clearcoat: smooth && !rubber ? 0.35 : 0,
+    clearcoatRoughness: 0.4,
+    envMapIntensity: rubber ? 0.5 : 0.7,
   });
-  const geo = new RoundedBoxGeometry(STRAP.width, segL + (smooth ? 0.3 : -0.06), STRAP.thickness, 2, 0.6);
+  const geo = new RoundedBoxGeometry(STRAP.width, segL + (smooth ? 0.3 : -0.06), STRAP.thickness, 3, 0.7);
   const segs = new InstancedMesh(geo, mat, count);
+  // Caucho: pespunte en relieve, cuatro hileras por tramo y tres puntadas por hilera,
+  // en el mismo lugar donde la textura dibuja el hilo (un solo draw call)
+  const STITCH_U = [0.056, 0.112, 0.888, 0.944];
+  const stitches = rubber
+    ? new InstancedMesh(
+        new RoundedBoxGeometry(STRAP.width * 0.02, (segL / 3) * 0.6, 0.32, 1, 0.1),
+        new MeshPhysicalMaterial({
+          color: '#ff6a14',
+          roughness: 0.5,
+          sheen: 1,
+          sheenColor: new Color('#ffb070'),
+          emissive: new Color('#c63c00'),
+          emissiveIntensity: 0.35,
+        }),
+        count * STITCH_U.length * 3,
+      )
+    : null;
 
   const X = new Vector3(sign, 0, 0);
   const T = new Vector3();
@@ -241,11 +276,28 @@ export function buildStrapSide(
     local.makeScale(taper, 1, 1).setPosition(0, 0, -STRAP.thickness * 0.4);
     m.multiplyMatrices(basis, local);
     segs.setMatrixAt(i, m);
+    if (stitches) {
+      STITCH_U.forEach((u, row) => {
+        for (let k = 0; k < 3; k++) {
+          // Centro de cada puntada: mismo cálculo que el canvas (de arriba hacia abajo del tramo)
+          local
+            .makeScale(1, 1, 1)
+            .setPosition((u - 0.5) * STRAP.width * taper, segL / 2 - (segL / 3) * (0.47 + k), STRAP.thickness * 0.1 + 0.08);
+          m.multiplyMatrices(basis, local);
+          stitches.setMatrixAt((i * STITCH_U.length + row) * 3 + k, m);
+        }
+      });
+    }
     if (i === 1) labelPoint.copy(P).addScaledVector(N, STRAP.thickness);
   }
   segs.instanceMatrix.needsUpdate = true;
   segs.computeBoundingSphere();
   group.add(segs);
+  if (stitches) {
+    stitches.instanceMatrix.needsUpdate = true;
+    stitches.computeBoundingSphere();
+    group.add(stitches);
+  }
 
   if (withBuckle) {
     const buckle = new Group();

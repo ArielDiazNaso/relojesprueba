@@ -11,8 +11,15 @@ import {
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { DATE_WINDOW, DIAL, FLANGE, ORANGE_DATE_WINDOW, ORANGE_SUBDIALS, VINTAGE_SUBDIALS, type Subdial } from '../dimensions';
-import { blackEnamel, lume, polishedSteel, redLacquer } from '../materials';
-import { makeDialTexture, makeFlangeTexture, makeOrangeDialTexture, makeVintageDialTexture, makeWhiteDialTexture } from '../textures';
+import { blackEnamel, lume, orangeLacquer, polishedSteel, redLacquer } from '../materials';
+import {
+  makeBlueDialTexture,
+  makeDialTexture,
+  makeFlangeTexture,
+  makeOrangeDialTexture,
+  makeVintageDialTexture,
+  makeWhiteDialTexture,
+} from '../textures';
 import { flatRing } from './helpers';
 
 export interface DialBuild {
@@ -24,32 +31,47 @@ export interface DialBuild {
 }
 
 /** negra: tres contadores y día/fecha · vintage: clara de dos contadores · blanca: tres contadores, 12-6-9 y fecha. */
-export type DialVariant = 'negra' | 'vintage' | 'blanca' | 'naranja';
+export type DialVariant = 'negra' | 'vintage' | 'blanca' | 'naranja' | 'azul';
 
 export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: number; variant?: DialVariant }): DialBuild {
   const vintage = opts.variant === 'vintage';
   const blanca = opts.variant === 'blanca';
   const naranja = opts.variant === 'naranja';
-  const subdials: readonly Subdial[] = vintage ? VINTAGE_SUBDIALS : naranja ? ORANGE_SUBDIALS : DIAL.subdials;
+  // Azul de tres agujas: sin contadores, segundero central naranja y fecha a las 3
+  const azul = opts.variant === 'azul';
+  const subdials: readonly Subdial[] = azul ? [] : vintage ? VINTAGE_SUBDIALS : naranja ? ORANGE_SUBDIALS : DIAL.subdials;
   /* ---------- Esfera ---------- */
   const dial = new Group();
   dial.name = 'esfera';
 
+  const makeFace = vintage
+    ? makeVintageDialTexture
+    : blanca
+      ? makeWhiteDialTexture
+      : naranja
+        ? makeOrangeDialTexture
+        : azul
+          ? makeBlueDialTexture
+          : makeDialTexture;
   const faceMat = new MeshPhysicalMaterial({
-    map: (vintage ? makeVintageDialTexture : blanca ? makeWhiteDialTexture : naranja ? makeOrangeDialTexture : makeDialTexture)({ date: opts.date, brand: opts.brand, maxAnisotropy: opts.maxAnisotropy }),
+    map: makeFace({ date: opts.date, brand: opts.brand, maxAnisotropy: opts.maxAnisotropy }),
     metalness: 0.35,
     roughness: 0.42,
     clearcoat: 0.5,
     clearcoatRoughness: 0.2,
     envMapIntensity: 0.8,
   });
-  // La naranja va menos metálica: con mucho metal el entorno oscuro la apaga y se ve marrón
-  if (naranja) {
-    faceMat.metalness = 0.08;
-    faceMat.roughness = 0.36;
+  // Soleil de color (naranja y azul): poco metal para que el entorno oscuro no lo apague,
+  // laca brillante encima y un poco de emisión para conservar la saturación del color
+  if (naranja || azul) {
+    faceMat.metalness = naranja ? 0.12 : 0.3;
+    faceMat.roughness = 0.24;
+    faceMat.clearcoat = 1;
+    faceMat.clearcoatRoughness = 0.05;
+    faceMat.envMapIntensity = 1.15;
     faceMat.emissiveMap = faceMat.map;
     faceMat.emissive.set('#ffffff');
-    faceMat.emissiveIntensity = 0.22;
+    faceMat.emissiveIntensity = naranja ? 0.34 : 0.2;
   }
   const face = new Mesh(new CircleGeometry(DIAL.radius, 160), faceMat);
   face.position.z = DIAL.zFace;
@@ -70,22 +92,33 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
     : polishedSteel();
   // En la esfera vintage no hay luminiscente: índices y agujas son de metal macizo
   const lumeMat = vintage ? polished : lume();
-  if (vintage || blanca || naranja) body.material = polished;
-  // Esfera naranja: índices aplicados negros satinados, para que contrasten con el soleil
-  const indexMat = naranja
-    ? new MeshPhysicalMaterial({ color: '#141416', metalness: 0.6, roughness: 0.32, clearcoat: 0.8 })
-    : polished;
+  if (vintage || blanca || naranja || azul) body.material = polished;
+  // Negro laqueado: relleno de los índices y agujas negras de la esfera naranja
+  const blackLacquer = new MeshPhysicalMaterial({
+    color: '#0d0e11',
+    metalness: 0.3,
+    roughness: 0.18,
+    clearcoat: 1,
+    clearcoatRoughness: 0.04,
+    envMapIntensity: 1.2,
+  });
+  // Esfera naranja: índices de acero pulido con relleno negro, así brillan y contrastan con el soleil
+  const indexMat = polished;
+  const indexInsert = naranja ? blackLacquer : lumeMat;
 
-  // Aros pulidos de las subesferas
-  const subRingGeo = new TorusGeometry(DIAL.subRadius + 0.05, 0.09, 8, 96);
+  // Aros pulidos de las subesferas, con escalón interior para que se lean hundidas
+  const subRingGeo = new TorusGeometry(DIAL.subRadius + 0.05, 0.11, 10, 128);
+  const subStepGeo = new TorusGeometry(DIAL.subRadius - 0.12, 0.05, 6, 128);
   for (const sub of subdials) {
     const ring = new Mesh(subRingGeo, polished);
-    ring.position.set(sub.x, sub.y, DIAL.zFace + 0.04);
-    dial.add(ring);
+    ring.position.set(sub.x, sub.y, DIAL.zFace + 0.05);
+    const step = new Mesh(subStepGeo, polished);
+    step.position.set(sub.x, sub.y, DIAL.zFace + 0.01);
+    dial.add(ring, step);
   }
 
   // Marco de la ventana de día y fecha
-  const w = blanca ? DATE_WINDOW : naranja ? ORANGE_DATE_WINDOW : DIAL.window;
+  const w = blanca || azul ? DATE_WINDOW : naranja ? ORANGE_DATE_WINDOW : DIAL.window;
   const frameT = 0.28;
   const frameH = 0.22;
   const frameBars: [number, number, number, number][] = [
@@ -103,14 +136,16 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
   // Índices aplicados con inserto luminiscente (no hay índice a las 3: ahí va la ventana)
   const { rInner, rOuter } = DIAL.indices;
   const len = rOuter - rInner;
-  const idxGeo = new RoundedBoxGeometry(0.78, len, 0.42, 2, 0.12);
-  const idxLumeGeo = new RoundedBoxGeometry(0.3, len * 0.72, 0.1, 1, 0.04);
+  // Índices facetados: más segmentos de redondeo para que el canto pulido tome un filo de luz
+  const wide = azul ? 1.05 : 0.78;
+  const idxGeo = new RoundedBoxGeometry(wide, len, 0.46, 4, 0.14);
+  const idxLumeGeo = new RoundedBoxGeometry(wide * 0.44, len * 0.74, 0.1, 2, 0.04);
   const addIndex = (angle: number, dx = 0) => {
     const holder = new Group();
     holder.rotation.z = -angle;
     const idx = new Mesh(idxGeo, indexMat);
-    idx.position.set(dx, rInner + len / 2, DIAL.zFace + 0.21);
-    const insert = new Mesh(idxLumeGeo, lumeMat);
+    idx.position.set(dx, rInner + len / 2, DIAL.zFace + 0.23);
+    const insert = new Mesh(idxLumeGeo, indexInsert);
     insert.position.set(dx, rInner + len / 2, DIAL.zFace + 0.44);
     holder.add(idx, insert);
     dial.add(holder);
@@ -136,11 +171,15 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
         ? { base: '#d6cdb9', ink: '#2a2722', soft: 'rgba(42, 39, 34, 0.5)' }
         : blanca
           ? { base: '#eeeeeb', ink: '#17191d', soft: 'rgba(23, 25, 29, 0.55)' }
-          : undefined,
+          : azul
+            ? { base: '#0a2350', ink: '#eef3fb', soft: 'rgba(238, 243, 251, 0.55)' }
+            : undefined,
       blanca,
     ),
     metalness: 0.2,
-    roughness: 0.45,
+    roughness: 0.32,
+    clearcoat: 0.6,
+    clearcoatRoughness: 0.1,
   });
   flange.add(flatRing(FLANGE.innerR, FLANGE.outerR, FLANGE.zInner, FLANGE.zOuter, flangeMat, 192));
 
@@ -150,13 +189,15 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
   // Las agujas del cronógrafo vintage son doradas, sin laca roja
   // En la esfera blanca, el segundero del cronógrafo y las agujas de los contadores son de acero
   // En la naranja, la trotadora y las agujas de los contadores van en negro
-  const red = naranja ? indexMat : vintage || blanca ? polished : redLacquer();
+  // En la azul, el segundero central es naranja laqueado
+  const red = naranja ? blackLacquer : azul ? orangeLacquer() : vintage || blanca ? polished : redLacquer();
 
-  const hour = buildBatonHand(8.0, 1.25, polished, lumeMat);
+  // Las agujas de la azul son más anchas (lectura rápida de reloj deportivo)
+  const hour = buildBatonHand(8.0, azul ? 1.6 : 1.25, polished, lumeMat);
   hour.position.z = DIAL.zFace + 0.5;
-  const minute = buildBatonHand(12.6, 1.0, polished, lumeMat);
+  const minute = buildBatonHand(12.6, azul ? 1.3 : 1.0, polished, lumeMat);
   minute.position.z = DIAL.zFace + 0.78;
-  const chrono = buildNeedleHand(13.9, 3.4, 0.22, red);
+  const chrono = buildNeedleHand(13.9, 3.4, azul ? 0.26 : 0.22, red);
   chrono.position.z = DIAL.zFace + 1.06;
   hands.add(hour, minute, chrono);
 
@@ -187,7 +228,8 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
     minute.rotation.z = -(m / 60) * TAU;
     // Cronógrafo: aguja central = segundos, subesfera 12 = 30 min, subesfera 6 = 12 h
     const cs = smooth ? chronoSeconds : Math.floor(chronoSeconds * 8) / 8;
-    chrono.rotation.z = -((cs % 60) / 60) * TAU;
+    // Sin cronógrafo, la aguja central marca los segundos de la hora real
+    chrono.rotation.z = -(((azul ? (smooth ? s : Math.floor(s)) : cs) % 60) / 60) * TAU;
     for (const { name, hand } of subHands) {
       if (name === 'segundos') hand.rotation.z = -((smooth ? s : Math.floor(s)) / 60) * TAU;
       if (name === 'minutos') hand.rotation.z = -(((cs / 60) % 30) / 30) * TAU;
@@ -212,7 +254,8 @@ function buildBatonHand(length: number, width: number, metal: Material, lumeMat:
   s.lineTo(-width / 2, length - width * 0.8);
   s.lineTo(-width / 2, 0.6);
   s.closePath();
-  const geo = new ExtrudeGeometry(s, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 1 });
+  // Biselado de 3 pasos: el canto redondeado devuelve un filo de luz como una aguja diamantada
+  const geo = new ExtrudeGeometry(s, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.07, bevelSegments: 3 });
   g.add(new Mesh(geo, metal));
 
   const l = new Shape();
@@ -239,7 +282,7 @@ function buildNeedleHand(length: number, tail: number, width: number, material: 
   s.lineTo(-width * 0.5, length - 0.6);
   s.lineTo(-width * 0.8, -tail * 0.35);
   s.closePath();
-  const geo = new ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 1 });
+  const geo = new ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.035, bevelSegments: 2 });
   const g = new Group();
   g.add(new Mesh(geo, material));
   return g;

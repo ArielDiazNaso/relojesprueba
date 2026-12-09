@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1320" viewBox="0 0 1200 1320">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#141820"/><stop offset="1" stop-color="#05070a"/></radialGradient>
+    <radialGradient id="dial" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#1e68cf" stop-opacity=".55"/><stop offset="1" stop-color="#0b2f73" stop-opacity=".25"/></radialGradient>
+  </defs>
+  <rect width="1200" height="1320" fill="url(#bg)"/>
+  <g fill="none" stroke="#c8cdd4" stroke-opacity=".22" stroke-width="2">
+    <path d="M520 230 h160 v120 h-160z M520 970 h160 v-120 h-160z"/>
+    <circle cx="600" cy="600" r="250"/>
+    <circle cx="600" cy="600" r="214" stroke-opacity=".35"/>
+    <rect x="852" y="570" width="34" height="60" rx="8"/>
+  </g>
+  <circle cx="600" cy="600" r="196" fill="url(#dial)"/>
+  <g fill="none" stroke="#07090c" stroke-opacity=".45" stroke-width="2">
+    <circle cx="518" cy="553" r="48"/><circle cx="682" cy="553" r="48"/><circle cx="600" cy="694" r="48"/>
+  </g>
+  <g fill="#ece9e1" text-anchor="middle">
+    <text x="600" y="1000" font-family="Bodoni Moda, Didot, Georgia, serif" font-size="46" fill-opacity=".9">Vista de perfil</text>
+    <text x="600" y="1056" font-family="IBM Plex Mono, monospace" font-size="22" letter-spacing="5" fill="#d6a04a" fill-opacity=".85">FOTO DE ESTUDIO PRÓXIMAMENTE</text>
+    <text x="600" y="1210" font-family="IBM Plex Mono, monospace" font-size="18" letter-spacing="2" fill-opacity=".35">relojes/sector-330/estudio-perfil</text>
+  </g>
+</svg>

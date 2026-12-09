@@ -6,6 +6,7 @@ import {
   DirectionalLight,
   DoubleSide,
   Group,
+  HemisphereLight,
   Mesh,
   MeshBasicMaterial,
   PerspectiveCamera,
@@ -97,7 +98,7 @@ export class WatchViewer {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.outputColorSpace = SRGBColorSpace;
     this.renderer.toneMapping = ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.toneMappingExposure = 1.16;
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.domElement.className = 'viewer-canvas';
     container.appendChild(this.renderer.domElement);
@@ -106,12 +107,15 @@ export class WatchViewer {
     this.envTexture = this.makeStudioEnvironment();
     this.scene.environment = this.envTexture;
 
-    // Luz de recorte para que el esmalte y las agujas tengan brillo especular definido
-    const key = new DirectionalLight('#ffffff', 1.4);
-    key.position.set(-40, 70, 60);
-    const rim = new DirectionalLight('#ffe9d2', 0.45);
-    rim.position.set(60, -20, -40);
-    this.scene.add(key, rim);
+    // Luz de estudio: principal cenital-izquierda, relleno frontal suave y recorte cálido trasero
+    const hemi = new HemisphereLight('#eef3ff', '#161920', 0.42);
+    const key = new DirectionalLight('#ffffff', 1.85);
+    key.position.set(-42, 74, 68);
+    const fill = new DirectionalLight('#dbe7ff', 0.65);
+    fill.position.set(48, 22, 64);
+    const rim = new DirectionalLight('#ffdfb8', 0.85);
+    rim.position.set(58, -22, -46);
+    this.scene.add(hemi, key, fill, rim);
 
     // El pivote gira el reloj de costado a medida que se despieza, para que se vea la pila de piezas
     this.pivot = new Group();
@@ -258,11 +262,11 @@ export class WatchViewer {
   /* Escena                                                              */
   /* ------------------------------------------------------------------ */
 
-  /** Entorno de estudio: caja oscura con tiras de luz, convertido en mapa de reflejos (PMREM). */
+  /** Entorno de estudio: caja oscura con softboxes y tiras especulares para dar volumen al metal. */
   private makeStudioEnvironment(): Texture {
     const env = new Scene();
-    const room = new Mesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial({ color: '#121418', side: BackSide }));
-    room.scale.set(60, 44, 60);
+    const room = new Mesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial({ color: '#171b22', side: BackSide }));
+    room.scale.set(64, 48, 64);
     env.add(room);
     const panel = (w: number, h: number, pos: [number, number, number], intensity: number, color: string) => {
       const m = new Mesh(
@@ -273,13 +277,16 @@ export class WatchViewer {
       m.lookAt(0, 0, 0);
       env.add(m);
     };
-    panel(34, 9, [0, 20, 6], 5, '#ffffff'); // cenital alargada
-    panel(7, 32, [-24, 2, 8], 3.6, '#eef3ff'); // tira izquierda fría
-    panel(7, 32, [24, -2, -4], 2.8, '#f6f4f0'); // tira derecha neutra
-    panel(22, 14, [0, -8, 26], 0.9, '#ffffff'); // relleno frontal suave
-    panel(8, 2, [10, -18, -10], 1.1, '#ffc988'); // contraluz ámbar, apenas
+    panel(40, 12, [0, 22, 8], 5.6, '#ffffff'); // softbox cenital principal
+    panel(26, 10, [-10, 14, 24], 2.8, '#f7faff'); // rebote frontal superior (ilumina biseles y agujas)
+    panel(8, 36, [-27, 4, 10], 4.4, '#eef4ff'); // tira izquierda fría
+    panel(8, 36, [27, -2, 4], 3.5, '#fff8f0'); // tira derecha neutra-cálida
+    panel(34, 4, [0, 2, 28], 1.5, '#eef2fa'); // banda horizontal frontal suave para reflejos en esferas
+    panel(20, 8, [0, -18, 18], 1.3, '#dce4f2'); // rebote inferior suave para asas y brazalete
+    panel(12, 4, [12, -19, -12], 1.8, '#ffd29a'); // contraluz ámbar de recorte
+    panel(14, 18, [-14, 8, -26], 2.4, '#e6eeff'); // reflector trasero para fondo visto y calibre
     const pmrem = new PMREMGenerator(this.renderer);
-    const texture = pmrem.fromScene(env, 0.035).texture;
+    const texture = pmrem.fromScene(env, 0.032).texture;
     pmrem.dispose();
     env.traverse((o) => {
       const mesh = o as Mesh;

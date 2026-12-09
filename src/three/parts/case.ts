@@ -9,23 +9,46 @@ import { lathe } from './helpers';
  * Carrura con asas. Las superficies planas van cepilladas y los chaflanes, pulidos.
  * Con `lugScrews`, las asas del lado izquierdo muestran un perno estriado cada una.
  */
-export function buildCase(lugScrews = false) {
+export function buildCase(opts: { lugScrews?: boolean; sideChannels?: boolean; crownGuard?: boolean } = {}) {
+  const { lugScrews = false, sideChannels = false, crownGuard = false } = opts;
   const group = new Group();
   group.name = 'caja';
   const brushed = brushedSteel(Math.PI / 2);
   const polished = polishedSteel();
 
-  // Flanco cepillado
+  // Flanco cepillado. Con canales: dos ranuras mecanizadas que recorren la carrura
+  const channel = (z: number): [number, number][] => [
+    [21.74, z - 0.42],
+    [21.3, z - 0.28],
+    [21.22, z],
+    [21.3, z + 0.28],
+    [21.74, z + 0.42],
+  ];
   group.add(
     lathe(
-      [
-        [21.6, -3.7],
-        [21.75, -1.4],
-        [21.6, 1.5],
-      ],
+      sideChannels
+        ? [[21.6, -3.7], [21.72, -2.9], ...channel(-2.2), ...channel(-0.6), [21.72, 0.1], [21.6, 1.5]]
+        : [
+            [21.6, -3.7],
+            [21.75, -1.4],
+            [21.6, 1.5],
+          ],
       brushed,
+      sideChannels ? 220 : 160,
     ),
   );
+
+  // Protectores de corona: dos hombros cepillados con arista pulida a cada lado de la corona
+  if (crownGuard) {
+    const guardGeo = new RoundedBoxGeometry(3.4, 2.6, 4.6, 4, 0.9);
+    for (const sy of [-1, 1]) {
+      const guard = new Mesh(guardGeo, brushed);
+      guard.position.set(22.0, sy * 4.5, -1.4);
+      const cap = new Mesh(new RoundedBoxGeometry(3.0, 2.2, 0.4, 2, 0.15), polished);
+      cap.position.set(22.0, sy * 4.5, 1.0);
+      group.add(guard, cap);
+    }
+  }
   // Chaflanes pulidos
   group.add(
     lathe(
@@ -63,8 +86,9 @@ export function buildCase(lugScrews = false) {
   // Asas: cuerpo cepillado con arista superior pulida
   const { lug } = CASE;
   const length = lug.yEnd - lug.yStart;
-  const lugGeo = new RoundedBoxGeometry(lug.width, length, lug.height, 4, 1.1);
-  const lugEdgeGeo = new RoundedBoxGeometry(lug.width * 0.55, length * 0.98, 0.5, 2, 0.24);
+  // Asas con más segmentos de redondeo: el chaflán pulido corre como un filo continuo
+  const lugGeo = new RoundedBoxGeometry(lug.width, length, lug.height, 6, 1.1);
+  const lugEdgeGeo = new RoundedBoxGeometry(lug.width * 0.55, length * 0.98, 0.5, 3, 0.24);
   for (const sx of [-1, 1]) {
     for (const sy of [-1, 1]) {
       const holder = new Object3D();
