@@ -6,9 +6,11 @@
 export interface ModelStyle {
   /**
    * Silueta de la caja. 'tank' arma el reloj rectangular de vestir (src/three/tank/): usa `metal`,
-   * y la esfera, el bisel, la correa y el calibre son los suyos propios. Si falta, redonda.
+   * y la esfera, el bisel, la correa y el calibre son los suyos propios. 'cojin' arma el deportivo de
+   * caja cojín (tonneau) con correa de caucho integrada (src/three/cojin/): usa `metal`, `fondoTexto`
+   * y el resto es propio. Si falta, redonda.
    */
-  forma?: 'redonda' | 'tank';
+  forma?: 'redonda' | 'tank' | 'cojin';
   /** Caja, bisel, corona, pulsadores, índices y agujas. */
   metal: 'acero' | 'oro';
   /**

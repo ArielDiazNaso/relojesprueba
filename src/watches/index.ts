@@ -4,11 +4,12 @@ import { carreraSportOrange } from './carrera-sport-orange';
 import { delbana68002 } from './delbana-68002';
 import { sector330 } from './sector-330';
 import { marconiStandardTank } from './marconi-standard-tank';
+import { radiantSportDiver } from './radiant-sport-diver-ra10503';
 import { tissotPrc200 } from './tissot-prc200-t055427a';
 import type { WatchData } from './types';
 
 /** Relojes de la vitrina, en el orden en que se muestran. El primero es el destacado. */
-export const WATCHES: WatchData[] = [carreraCalibre16, delbana68002, tissotPrc200, carreraSportOrange, marconiStandardTank, sector330];
+export const WATCHES: WatchData[] = [carreraCalibre16, delbana68002, tissotPrc200, carreraSportOrange, marconiStandardTank, sector330, radiantSportDiver];
 
 export function findWatch(slug: string | null): WatchData | undefined {
   return slug ? WATCHES.find((w) => w.slug === slug) : undefined;

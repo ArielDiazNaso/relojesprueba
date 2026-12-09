@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1320" viewBox="0 0 1200 1320">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#141820"/><stop offset="1" stop-color="#05070a"/></radialGradient>
+    <radialGradient id="dial" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#2a6dff" stop-opacity=".55"/><stop offset="1" stop-color="#0b2c94" stop-opacity=".25"/></radialGradient>
+  </defs>
+  <rect width="1200" height="1320" fill="url(#bg)"/>
+  <g fill="none" stroke="#c8cdd4" stroke-opacity=".22" stroke-width="2">
+    <path d="M490 180 h220 v150 h-220z M490 1020 h220 v-150 h-220z"/>
+    <path d="M600 340 C790 340 860 380 860 600 C860 820 790 860 600 860 C410 860 340 820 340 600 C340 380 410 340 600 340z"/>
+    <circle cx="600" cy="600" r="214" stroke-opacity=".35"/>
+    <rect x="860" y="572" width="36" height="56" rx="8"/>
+  </g>
+  <circle cx="600" cy="600" r="196" fill="url(#dial)"/>
+  <path d="M600 410 A190 190 0 0 1 790 600" fill="none" stroke="#ffd21f" stroke-opacity=".55" stroke-width="16"/>
+  <g fill="#ece9e1" text-anchor="middle">
+    <text x="600" y="1100" font-family="Bodoni Moda, Didot, Georgia, serif" font-size="46" fill-opacity=".9">Vista frontal</text>
+    <text x="600" y="1156" font-family="IBM Plex Mono, monospace" font-size="22" letter-spacing="5" fill="#d6a04a" fill-opacity=".85">FOTO DE ESTUDIO PRÓXIMAMENTE</text>
+    <text x="600" y="1250" font-family="IBM Plex Mono, monospace" font-size="18" letter-spacing="2" fill-opacity=".35">relojes/radiant-sport-diver-ra10503/estudio-frontal</text>
+  </g>
+</svg>
