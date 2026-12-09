@@ -13,7 +13,7 @@ export interface ModelStyle {
    * Si falta, redonda.
    */
   // 'navigator': GMT de caja cojín con bisel interno de 24 h y brazalete H (src/three/navigator/); usa `metal`.
-  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator';
+  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator' | 'crono-cojin';
   /** Caja, bisel, corona, pulsadores, índices y agujas. */
   metal: 'acero' | 'oro';
   /**
@@ -42,6 +42,11 @@ export interface ModelStyle {
   fondo?: 'zafiro' | 'cerrado';
   /** Leyenda personalizada para la tapa cerrada grabada. */
   fondoTexto?: string;
+  /**
+   * Solo 'crono-cojin' (cronógrafo automático japonés de caja cojín, src/three/cronoCojin/): firma de esfera,
+   * rotor y tapa. Si falta, la esfera lleva la marca de la tienda y el rotor y la tapa van sin firma.
+   */
+  firma?: string;
   /** Pernos estriados a la vista en las asas del lado izquierdo. */
   tornillosAsas?: boolean;
   /** Canales laterales mecanizados en la carrura. */
