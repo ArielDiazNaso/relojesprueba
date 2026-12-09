@@ -33,7 +33,7 @@ export const DIAL = {
 } as const;
 
 export interface Subdial {
-  name: 'minutos' | 'segundos' | 'horas';
+  name: 'minutos' | 'segundos' | 'horas' | 'dia';
   x: number;
   y: number;
   ticks: number;
@@ -86,3 +86,14 @@ export const BRACELET = {
     [1.6, -51.6],
   ] as [number, number][],
 } as const;
+
+/**
+ * Esfera naranja deportiva: segundero a las 10, 30 minutos del cronógrafo a las 2 y día de la
+ * semana a las 6. La fecha va en diagonal, a las 4:30.
+ */
+export const ORANGE_SUBDIALS: readonly Subdial[] = [
+  { name: 'segundos', x: -5.9, y: 3.4, ticks: 60, majorEvery: 10, labels: ['20', '40', '60'] },
+  { name: 'minutos', x: 5.9, y: 3.4, ticks: 30, majorEvery: 5, labels: ['10', '20', '30'] },
+  { name: 'dia', x: 0, y: -6.8, ticks: 7, majorEvery: 1, labels: [] },
+];
+export const ORANGE_DATE_WINDOW = { x: 7.35, y: -7.35, width: 2.6, height: 2.2 } as const;

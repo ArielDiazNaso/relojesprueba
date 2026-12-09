@@ -1,4 +1,5 @@
-import { Group, Mesh, Vector2, LatheGeometry } from 'three';
+import { CylinderGeometry, Group, InstancedMesh, LatheGeometry, Matrix4, Mesh, MeshPhysicalMaterial, Vector2 } from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { BEZEL, CRYSTAL } from '../dimensions';
 import { blackEnamel, brushedSteel, polishedSteel, sapphire } from '../materials';
 import { makeBezelTexture } from '../textures';
@@ -81,6 +82,60 @@ export function buildPlainBezel() {
   }
   profile.push([BEZEL.outerR, BEZEL.zBase]);
   group.add(lathe(profile, polishedSteel()));
+  return group;
+}
+
+/**
+ * Bisel fijo de metal oscuro satinado: aro plano con 60 muescas en el flanco y cuatro puntos
+ * cardinales claros (el de las 12, alargado).
+ */
+export function buildDarkBezel() {
+  const group = new Group();
+  group.name = 'bisel';
+  // Gris pistola: metal pleno pero con color medio, para que tome los reflejos del estudio y no quede negro
+  const dark = new MeshPhysicalMaterial({ color: '#7b8088', metalness: 1, roughness: 0.4, envMapIntensity: 1.3 });
+  const top = BEZEL.zTop - 0.15;
+  group.add(
+    lathe(
+      // De afuera hacia adentro: así las normales de LatheGeometry miran hacia arriba y el aro toma luz
+      [
+        [BEZEL.outerR, BEZEL.zBase],
+        [BEZEL.outerR, top - 0.45],
+        [BEZEL.outerR - 0.45, top],
+        [BEZEL.innerR + 0.35, top],
+        [BEZEL.innerR, top - 0.35],
+        [BEZEL.innerR, BEZEL.zBase],
+      ],
+      dark,
+    ),
+  );
+
+  // Muescas: ranuras finas en el flanco, como en un bisel de agarre
+  const notchGeo = new RoundedBoxGeometry(0.5, 0.42, top - BEZEL.zBase - 0.5, 1, 0.08);
+  const notchMat = new MeshPhysicalMaterial({ color: '#16171a', metalness: 0.8, roughness: 0.6 });
+  const notches = new InstancedMesh(notchGeo, notchMat, 60);
+  const m = new Matrix4();
+  for (let i = 0; i < 60; i++) {
+    const a = (i / 60) * Math.PI * 2;
+    m.makeRotationZ(a).setPosition(Math.cos(a) * (BEZEL.outerR - 0.1), Math.sin(a) * (BEZEL.outerR - 0.1), (BEZEL.zBase + top) / 2);
+    notches.setMatrixAt(i, m);
+  }
+  notches.instanceMatrix.needsUpdate = true;
+  notches.computeBoundingSphere();
+  group.add(notches);
+
+  // Puntos cardinales
+  const dotMat = new MeshPhysicalMaterial({ color: '#e9e6de', metalness: 0.1, roughness: 0.35, clearcoat: 1 });
+  const rDot = (BEZEL.innerR + BEZEL.outerR) / 2;
+  for (let k = 0; k < 4; k++) {
+    const a = Math.PI / 2 - (k * Math.PI) / 2;
+    const mark =
+      k === 0
+        ? new Mesh(new RoundedBoxGeometry(0.9, 2.2, 0.3, 1, 0.12), dotMat)
+        : new Mesh(new CylinderGeometry(0.55, 0.55, 0.3, 24).rotateX(Math.PI / 2), dotMat);
+    mark.position.set(Math.cos(a) * rDot, Math.sin(a) * rDot, top + 0.02);
+    group.add(mark);
+  }
   return group;
 }
 

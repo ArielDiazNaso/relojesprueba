@@ -5,7 +5,7 @@ import {
   SRGBColorSpace,
   type Texture,
 } from 'three';
-import { DATE_WINDOW, DIAL, VINTAGE_SUBDIALS } from './dimensions';
+import { DATE_WINDOW, DIAL, ORANGE_DATE_WINDOW, ORANGE_SUBDIALS, VINTAGE_SUBDIALS } from './dimensions';
 
 /**
  * Texturas dibujadas en canvas: no dependen de imágenes externas y se ven nítidas al acercar.
@@ -663,4 +663,214 @@ export function makeRotorTexture(brand: string, maxAnisotropy: number, size = 10
   }
   arcText(ctx, brand.toUpperCase(), R * 0.72, 0, `600 ${R * 0.085}px ${SERIF}`, '#4b5058', R * 0.02);
   return finish(c, maxAnisotropy);
+}
+
+/* ------------------------------------------------------------------ */
+/* Esfera naranja deportiva: contadores a las 10, 2 y 6, fecha a 4:30   */
+/* ------------------------------------------------------------------ */
+
+const O_INK = '#121214';
+const O_INK_SOFT = 'rgba(18, 18, 20, 0.5)';
+
+export function makeOrangeDialTexture({ date, brand, maxAnisotropy, size = 2048 }: DialTextureOptions): Texture {
+  const [c, ctx] = canvas(size);
+  const R = size / 2;
+  const mm = R / DIAL.radius;
+  ctx.translate(R, R);
+
+  // Naranja intenso con rayos soleil: el brillo cambia según el ángulo, como el cepillado radial
+  ctx.fillStyle = '#f26b22';
+  ctx.fillRect(-R, -R, size, size);
+  for (let i = 0; i < 720; i++) {
+    const a = (i / 720) * Math.PI * 2;
+    const k = 0.5 + 0.5 * Math.cos(a * 2 - 0.8);
+    ctx.strokeStyle = i % 2 ? `rgba(255, 190, 120, ${0.03 + k * 0.08})` : `rgba(90, 20, 0, ${0.02 + (1 - k) * 0.05})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(a) * R, Math.sin(a) * R);
+    ctx.stroke();
+  }
+  const vignette = ctx.createRadialGradient(0, 0, R * 0.35, 0, 0, R);
+  vignette.addColorStop(0, 'rgba(0,0,0,0)');
+  vignette.addColorStop(1, 'rgba(40,8,0,0.22)');
+  ctx.fillStyle = vignette;
+  ctx.fillRect(-R, -R, size, size);
+
+  // Pista de minutos
+  const rTrack = R * 0.965;
+  for (let i = 0; i < 300; i++) {
+    const minute = i % 5 === 0;
+    ctx.save();
+    ctx.rotate((i / 300) * Math.PI * 2);
+    ctx.fillStyle = minute ? O_INK : O_INK_SOFT;
+    const w = minute ? 0.14 * mm : 0.06 * mm;
+    ctx.fillRect(-w / 2, -rTrack, w, minute ? 0.8 * mm : 0.45 * mm);
+    ctx.restore();
+  }
+
+  // Contadores un tono más oscuro, con azurage
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (const sub of ORANGE_SUBDIALS) {
+    const r = DIAL.subRadius * mm;
+    ctx.save();
+    ctx.translate(sub.x * mm, -sub.y * mm);
+    ctx.fillStyle = '#de5a19';
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+    for (let k = 0; k < r; k += 0.09 * mm) {
+      ctx.strokeStyle = `rgba(40, 10, 0, ${k % (0.18 * mm) < 0.09 * mm ? 0.12 : 0.04})`;
+      ctx.lineWidth = 0.045 * mm;
+      ctx.beginPath();
+      ctx.arc(0, 0, k, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    if (sub.name === 'dia') {
+      // Día de la semana: siete sectores con su nombre
+      ctx.font = `600 ${0.72 * mm}px ${MONO}`;
+      DIAS.forEach((d, i) => {
+        const a = (i / 7) * Math.PI * 2;
+        ctx.save();
+        ctx.rotate(a);
+        ctx.fillStyle = O_INK;
+        ctx.fillRect(-0.07 * mm, -r * 0.96, 0.14 * mm, 0.5 * mm);
+        ctx.fillStyle = d === 'DOM' ? '#7a0f0a' : O_INK;
+        ctx.fillText(d, 0, -r * 0.6);
+        ctx.restore();
+      });
+    } else {
+      for (let i = 0; i < sub.ticks; i++) {
+        const major = i % sub.majorEvery === 0;
+        ctx.save();
+        ctx.rotate((i / sub.ticks) * Math.PI * 2);
+        ctx.fillStyle = major ? O_INK : O_INK_SOFT;
+        ctx.fillRect(major ? -0.08 * mm : -0.04 * mm, -r * 0.96, major ? 0.16 * mm : 0.08 * mm, major ? 0.75 * mm : 0.4 * mm);
+        ctx.restore();
+      }
+      ctx.font = `500 ${0.95 * mm}px ${MONO}`;
+      ctx.fillStyle = O_INK;
+      sub.labels.forEach((label, i) => {
+        const a = ((i + 1) / sub.labels.length) * Math.PI * 2;
+        ctx.fillText(label, Math.sin(a) * r * 0.6, -Math.cos(a) * r * 0.6);
+      });
+    }
+    ctx.restore();
+  }
+
+  // Fecha en diagonal, a las 4:30
+  const w = ORANGE_DATE_WINDOW;
+  ctx.save();
+  ctx.translate(w.x * mm, -w.y * mm);
+  ctx.fillStyle = '#f4f1ea';
+  ctx.fillRect((-w.width / 2) * mm, (-w.height / 2) * mm, w.width * mm, w.height * mm);
+  ctx.fillStyle = O_INK;
+  ctx.font = `600 ${1.45 * mm}px ${MONO}`;
+  ctx.fillText(String(date.getDate()), 0, 0.08 * mm);
+  ctx.restore();
+
+  // Marca de la tienda en arco arriba; rótulos técnicos entre los contadores
+  arcText(ctx, brand, DIAL.brandArcR * mm, 0, `500 ${0.92 * mm}px ${SERIF}`, O_INK, 0.03 * mm);
+  ctx.font = `600 ${0.56 * mm}px ${MONO}`;
+  ctx.fillStyle = O_INK;
+  ctx.fillText('CRONÓGRAFO', 0, -8.9 * mm);
+  ctx.fillStyle = O_INK_SOFT;
+  ctx.font = `500 ${0.48 * mm}px ${MONO}`;
+  ctx.fillText('SWISS MOVEMENT', 0, -8.1 * mm);
+  ctx.fillText('100 M · 10 ATM', 0, -2.2 * mm);
+
+  return finish(c, maxAnisotropy);
+}
+
+/* ------------------------------------------------------------------ */
+/* Tapa trasera cerrada grabada                                         */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Grabado de una tapa cerrada: cepillado circular, leyenda en arco y una cruz suiza mínima.
+ * Va como mapa de color sobre el acero: blanco deja el metal como está y el gris marca el grabado.
+ */
+export function makeCaseBackTexture(legend: string, brand: string, maxAnisotropy: number, size = 1024): Texture {
+  const [c, ctx] = canvas(size);
+  const R = size / 2;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, size, size);
+  ctx.translate(R, R);
+  for (let r = R * 0.05; r < R; r += R * 0.012) {
+    ctx.strokeStyle = `rgba(110,115,125,${0.05 + 0.05 * Math.sin(r * 0.37)})`;
+    ctx.lineWidth = R * 0.004;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  const ink = '#5b6069';
+  // Aro grabado y leyenda
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = R * 0.008;
+  ctx.beginPath();
+  ctx.arc(0, 0, R * 0.7, 0, Math.PI * 2);
+  ctx.stroke();
+  arcText(ctx, legend, R * 0.79, 0, `600 ${R * 0.062}px ${MONO}`, ink, R * 0.012);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = ink;
+  ctx.font = `500 ${R * 0.085}px ${SERIF}`;
+  ctx.fillText(brand, 0, -R * 0.06);
+  ctx.font = `500 ${R * 0.05}px ${MONO}`;
+  ctx.fillText('STAINLESS STEEL', 0, R * 0.08);
+  // Cruz suiza chiquita y en bajo relieve, apenas visible
+  const s = R * 0.022;
+  ctx.globalAlpha = 0.55;
+  ctx.fillRect(-s * 3, R * 0.3 - s * 3, s * 6, s * 6);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(-s * 0.6, R * 0.3 - s * 2, s * 1.2, s * 4);
+  ctx.fillRect(-s * 2, R * 0.3 - s * 0.6, s * 4, s * 1.2);
+  ctx.globalAlpha = 1;
+  return finish(c, maxAnisotropy);
+}
+
+/* ------------------------------------------------------------------ */
+/* Correa de caucho                                                     */
+/* ------------------------------------------------------------------ */
+
+/** Largo en mm del tramo de correa de caucho que cubre un mosaico de la textura. */
+export const RUBBER_TILE = 5.2;
+
+/**
+ * Caucho gris antracita con relieve de rombos en el centro y doble pespunte naranja en los bordes.
+ * El ancho del canvas es el ancho de la correa; el alto, un tramo de `RUBBER_TILE` mm.
+ */
+export function makeRubberTexture(strapWidth: number, maxAnisotropy: number, size = 512): Texture {
+  const [c, ctx] = canvas(size);
+  c.height = Math.round((size * RUBBER_TILE) / strapWidth);
+  const H = c.height;
+  ctx.fillStyle = '#34373c';
+  ctx.fillRect(0, 0, size, H);
+  // Relieve geométrico: rombos encadenados en la franja central
+  const x0 = size * 0.16;
+  const x1 = size * 0.84;
+  const cells = 4;
+  const cw = (x1 - x0) / cells;
+  ctx.lineWidth = size * 0.008;
+  for (let i = 0; i < cells; i++) {
+    const cx = x0 + cw * (i + 0.5);
+    ctx.beginPath();
+    ctx.moveTo(cx, H * 0.08);
+    ctx.lineTo(cx + cw * 0.42, H * 0.5);
+    ctx.lineTo(cx, H * 0.92);
+    ctx.lineTo(cx - cw * 0.42, H * 0.5);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(20, 21, 24, 0.55)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(120, 125, 134, 0.35)';
+    ctx.stroke();
+  }
+  // Canal liso a cada lado y doble pespunte naranja
+  for (const u of [0.06, 0.1, 0.9, 0.94]) {
+    ctx.fillStyle = '#e2661f';
+    const dash = H / 3;
+    for (let y = dash * 0.2; y < H; y += dash) ctx.fillRect(size * u - size * 0.006, y, size * 0.012, dash * 0.6);
+  }
+  return finish(c, maxAnisotropy, true, true);
 }

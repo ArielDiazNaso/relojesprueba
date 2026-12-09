@@ -10,9 +10,9 @@ import {
   type Material,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { DATE_WINDOW, DIAL, FLANGE, VINTAGE_SUBDIALS, type Subdial } from '../dimensions';
+import { DATE_WINDOW, DIAL, FLANGE, ORANGE_DATE_WINDOW, ORANGE_SUBDIALS, VINTAGE_SUBDIALS, type Subdial } from '../dimensions';
 import { blackEnamel, lume, polishedSteel, redLacquer } from '../materials';
-import { makeDialTexture, makeFlangeTexture, makeVintageDialTexture, makeWhiteDialTexture } from '../textures';
+import { makeDialTexture, makeFlangeTexture, makeOrangeDialTexture, makeVintageDialTexture, makeWhiteDialTexture } from '../textures';
 import { flatRing } from './helpers';
 
 export interface DialBuild {
@@ -24,24 +24,33 @@ export interface DialBuild {
 }
 
 /** negra: tres contadores y día/fecha · vintage: clara de dos contadores · blanca: tres contadores, 12-6-9 y fecha. */
-export type DialVariant = 'negra' | 'vintage' | 'blanca';
+export type DialVariant = 'negra' | 'vintage' | 'blanca' | 'naranja';
 
 export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: number; variant?: DialVariant }): DialBuild {
   const vintage = opts.variant === 'vintage';
   const blanca = opts.variant === 'blanca';
-  const subdials: readonly Subdial[] = vintage ? VINTAGE_SUBDIALS : DIAL.subdials;
+  const naranja = opts.variant === 'naranja';
+  const subdials: readonly Subdial[] = vintage ? VINTAGE_SUBDIALS : naranja ? ORANGE_SUBDIALS : DIAL.subdials;
   /* ---------- Esfera ---------- */
   const dial = new Group();
   dial.name = 'esfera';
 
   const faceMat = new MeshPhysicalMaterial({
-    map: (vintage ? makeVintageDialTexture : blanca ? makeWhiteDialTexture : makeDialTexture)({ date: opts.date, brand: opts.brand, maxAnisotropy: opts.maxAnisotropy }),
+    map: (vintage ? makeVintageDialTexture : blanca ? makeWhiteDialTexture : naranja ? makeOrangeDialTexture : makeDialTexture)({ date: opts.date, brand: opts.brand, maxAnisotropy: opts.maxAnisotropy }),
     metalness: 0.35,
     roughness: 0.42,
     clearcoat: 0.5,
     clearcoatRoughness: 0.2,
     envMapIntensity: 0.8,
   });
+  // La naranja va menos metálica: con mucho metal el entorno oscuro la apaga y se ve marrón
+  if (naranja) {
+    faceMat.metalness = 0.08;
+    faceMat.roughness = 0.36;
+    faceMat.emissiveMap = faceMat.map;
+    faceMat.emissive.set('#ffffff');
+    faceMat.emissiveIntensity = 0.22;
+  }
   const face = new Mesh(new CircleGeometry(DIAL.radius, 160), faceMat);
   face.position.z = DIAL.zFace;
   dial.add(face);
@@ -61,7 +70,11 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
     : polishedSteel();
   // En la esfera vintage no hay luminiscente: índices y agujas son de metal macizo
   const lumeMat = vintage ? polished : lume();
-  if (vintage || blanca) body.material = polished;
+  if (vintage || blanca || naranja) body.material = polished;
+  // Esfera naranja: índices aplicados negros satinados, para que contrasten con el soleil
+  const indexMat = naranja
+    ? new MeshPhysicalMaterial({ color: '#141416', metalness: 0.6, roughness: 0.32, clearcoat: 0.8 })
+    : polished;
 
   // Aros pulidos de las subesferas
   const subRingGeo = new TorusGeometry(DIAL.subRadius + 0.05, 0.09, 8, 96);
@@ -72,7 +85,7 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
   }
 
   // Marco de la ventana de día y fecha
-  const w = blanca ? DATE_WINDOW : DIAL.window;
+  const w = blanca ? DATE_WINDOW : naranja ? ORANGE_DATE_WINDOW : DIAL.window;
   const frameT = 0.28;
   const frameH = 0.22;
   const frameBars: [number, number, number, number][] = [
@@ -95,7 +108,7 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
   const addIndex = (angle: number, dx = 0) => {
     const holder = new Group();
     holder.rotation.z = -angle;
-    const idx = new Mesh(idxGeo, polished);
+    const idx = new Mesh(idxGeo, indexMat);
     idx.position.set(dx, rInner + len / 2, DIAL.zFace + 0.21);
     const insert = new Mesh(idxLumeGeo, lumeMat);
     insert.position.set(dx, rInner + len / 2, DIAL.zFace + 0.44);
@@ -103,7 +116,7 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
     dial.add(holder);
   };
   for (let h = 0; h < 12; h++) {
-    if (h === 3 || (vintage && h === 9) || (blanca && h % 3 === 0)) continue;
+    if ((h === 3 && !naranja) || (vintage && h === 9) || (blanca && h % 3 === 0)) continue;
     const a = (h / 12) * Math.PI * 2;
     if (h === 0 && !vintage) {
       addIndex(a, -0.6);
@@ -136,7 +149,8 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
   hands.name = 'agujas';
   // Las agujas del cronógrafo vintage son doradas, sin laca roja
   // En la esfera blanca, el segundero del cronógrafo y las agujas de los contadores son de acero
-  const red = vintage || blanca ? polished : redLacquer();
+  // En la naranja, la trotadora y las agujas de los contadores van en negro
+  const red = naranja ? indexMat : vintage || blanca ? polished : redLacquer();
 
   const hour = buildBatonHand(8.0, 1.25, polished, lumeMat);
   hour.position.z = DIAL.zFace + 0.5;
@@ -178,6 +192,7 @@ export function buildDial(opts: { brand: string; date: Date; maxAnisotropy: numb
       if (name === 'segundos') hand.rotation.z = -((smooth ? s : Math.floor(s)) / 60) * TAU;
       if (name === 'minutos') hand.rotation.z = -(((cs / 60) % 30) / 30) * TAU;
       if (name === 'horas') hand.rotation.z = -(((cs / 3600) % 12) / 12) * TAU;
+      if (name === 'dia') hand.rotation.z = -(now.getDay() / 7) * TAU;
     }
   };
 

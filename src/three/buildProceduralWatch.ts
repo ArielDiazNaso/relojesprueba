@@ -1,12 +1,13 @@
 import { Group, Object3D, Vector3 } from 'three';
 import type { PartId } from '../config/watch';
 import { CROWN } from './dimensions';
-import { buildBezel, buildCrystal, buildPlainBezel } from './parts/bezelAndCrystal';
-import { buildCase, buildCaseBack } from './parts/case';
+import { buildBezel, buildCrystal, buildDarkBezel, buildPlainBezel } from './parts/bezelAndCrystal';
+import { buildCase, buildCaseBack, buildClosedCaseBack } from './parts/case';
 import { buildBraceletSide, buildCrown, buildPushers, buildStrapSide } from './parts/crownAndBracelet';
 import { buildDial } from './parts/dial';
 import { disposeObject, tagPart } from './parts/helpers';
 import { buildMovement } from './parts/movement';
+import { buildQuartzMovement } from './parts/quartzMovement';
 import { withMetal } from './materials';
 import { DEFAULT_STYLE, type ModelStyle } from './style';
 import type { ExplodeNode, PartAnchor, WatchModel } from './types';
@@ -54,14 +55,21 @@ export function buildProceduralWatch(opts: {
   };
 
   /* Caja (queda fija) y fondo (sale hacia atrás) */
-  const caseBody = inMetal(buildCase);
+  const caseBody = inMetal(() => buildCase(style.tornillosAsas));
   add(caseBody, 'caja', [0, 0, 0], 0, [0, 1]);
   anchor(caseBody, 'caja', -18.6, -11.2, 0.4);
-  const caseBack = inMetal(buildCaseBack);
+  const caseBack = inMetal(() =>
+    style.fondo === 'cerrado'
+      ? buildClosedCaseBack('SWISS MOVEMENT · 100 METERS WATER RESISTANT', opts.brand, opts.maxAnisotropy)
+      : buildCaseBack(),
+  );
   add(caseBack, 'caja', [0, 0, -1], 40, [0.18, 0.72]);
 
   /* Movimiento y rotor (hacia atrás) */
-  const mv = buildMovement({ brand: opts.brand, maxAnisotropy: opts.maxAnisotropy, darkRotor: style.rotor === 'negro' });
+  const mv =
+    style.movimiento === 'cuarzo'
+      ? buildQuartzMovement({ maxAnisotropy: opts.maxAnisotropy })
+      : buildMovement({ brand: opts.brand, maxAnisotropy: opts.maxAnisotropy, darkRotor: style.rotor === 'negro' });
   add(mv.movement, 'movimiento', [0, 0, -1], 17, [0.28, 0.84]);
   // Un calibre de cuerda manual no tiene rotor: se ve el puente del volante directo
   if (style.movimiento === 'automatico') add(mv.rotor, 'movimiento', [0, 0, -1], 27, [0.32, 0.9]);
@@ -73,7 +81,14 @@ export function buildProceduralWatch(opts: {
       brand: opts.brand,
       date: opts.date ?? new Date(),
       maxAnisotropy: opts.maxAnisotropy,
-      variant: style.esfera === 'clara-dos-contadores' ? 'vintage' : style.esfera === 'blanca-tres-contadores' ? 'blanca' : 'negra',
+      variant:
+        style.esfera === 'clara-dos-contadores'
+          ? 'vintage'
+          : style.esfera === 'blanca-tres-contadores'
+            ? 'blanca'
+            : style.esfera === 'naranja-tres-contadores'
+              ? 'naranja'
+              : 'negra',
     }),
   );
   add(dial.dial, 'esfera', [0, 0, 1], 13, [0.22, 0.76]);
@@ -82,7 +97,9 @@ export function buildProceduralWatch(opts: {
   anchor(dial.dial, 'esfera', 7.4, -9.2, 1.0);
 
   /* Bisel y cristal (hacia adelante, más lejos) */
-  const bezel = inMetal(() => (style.bisel === 'liso' ? buildPlainBezel() : buildBezel(opts.maxAnisotropy)));
+  const bezel = inMetal(() =>
+    style.bisel === 'liso' ? buildPlainBezel() : style.bisel === 'oscuro' ? buildDarkBezel() : buildBezel(opts.maxAnisotropy),
+  );
   add(bezel, 'bisel', [0, 0, 1], 38, [0.07, 0.6]);
   anchor(bezel, 'bisel', -13.2, 13.2, 4.3);
   const crystal = buildCrystal();
@@ -93,15 +110,16 @@ export function buildProceduralWatch(opts: {
   const crown = inMetal(buildCrown);
   add(crown, 'corona', [1, 0, 0], 11, [0.18, 0.68]);
   anchor(crown, 'corona', CROWN.crown.to + 0.4, 0, 0);
-  for (const { group, angle } of inMetal(buildPushers)) {
+  for (const { group, angle } of inMetal(() => buildPushers(style.pulsadores === 'rectangulares'))) {
     add(group, 'corona', [Math.cos(angle), Math.sin(angle), 0], 9, [0.22, 0.72]);
   }
 
   /* Brazalete: cada mitad se abre hacia su lado */
+  const strap = style.correa;
   const side = (sign: 1 | -1, end: boolean) =>
-    style.correa !== 'brazalete'
+    strap !== 'brazalete'
       ? // Sin hebilla a la vista: en este encuadre quedaba flotando junto a la corona
-        inMetal(() => buildStrapSide(sign, false, opts.maxAnisotropy, style.correa === 'cuero'))
+        inMetal(() => buildStrapSide(sign, false, opts.maxAnisotropy, strap))
       : buildBraceletSide(sign, end);
   const top = side(1, false);
   add(top.group, 'brazalete', [0, 1, -0.8], 24, [0.3, 1]);

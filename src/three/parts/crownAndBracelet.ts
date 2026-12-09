@@ -11,7 +11,7 @@ import {
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { BRACELET, CROWN, STRAP } from '../dimensions';
-import { makeWovenTexture, WOVEN_CELLS } from '../textures';
+import { makeRubberTexture, makeWovenTexture, RUBBER_TILE, WOVEN_CELLS } from '../textures';
 import { brushedSteel, polishedSteel, redLacquer } from '../materials';
 
 /* ------------------------------------------------------------------ */
@@ -58,16 +58,27 @@ export function buildCrown() {
   return group;
 }
 
-/** Pulsadores a las 2 y a las 4. Cada uno es un grupo propio para que se separe en su dirección radial. */
-export function buildPushers() {
+/**
+ * Pulsadores a las 2 y a las 4. Cada uno es un grupo propio para que se separe en su dirección radial.
+ * Redondos (vástago y botón) o rectangulares (bloque cepillado de cantos pulidos).
+ */
+export function buildPushers(rectangular = false) {
   const polished = polishedSteel();
   const brushed = brushedSteel(0);
   const { pushers, z } = CROWN;
   return pushers.angles.map((angle, i) => {
     const g = new Group();
     g.name = i === 0 ? 'pulsador-inicio' : 'pulsador-cero';
-    g.add(new Mesh(xCylinder(pushers.from, pushers.to - 1.6, pushers.r), brushed));
-    g.add(new Mesh(xCylinder(pushers.to - 1.6, pushers.to, pushers.capR, 48), polished));
+    if (rectangular) {
+      g.add(new Mesh(xCylinder(pushers.from, pushers.from + 1.4, pushers.r), polished));
+      const len = pushers.to - pushers.from - 1.2;
+      const block = new Mesh(new RoundedBoxGeometry(len, 2.4, 3.4, 3, 0.45), brushed);
+      block.position.x = pushers.from + 1.2 + len / 2;
+      g.add(block);
+    } else {
+      g.add(new Mesh(xCylinder(pushers.from, pushers.to - 1.6, pushers.r), brushed));
+      g.add(new Mesh(xCylinder(pushers.to - 1.6, pushers.to, pushers.capR, 48), polished));
+    }
     g.rotation.z = angle;
     g.position.z = z;
     return { group: g, angle };
@@ -177,7 +188,14 @@ export function buildBraceletSide(sign: 1 | -1, withClasp: boolean): BraceletSid
  * instanciados que se afinan hacia la punta; cada tramo lleva un mosaico entero del tejido.
  * La mitad de las 12 termina en una hebilla del mismo metal que la caja.
  */
-export function buildStrapSide(sign: 1 | -1, withBuckle: boolean, maxAnisotropy: number, smooth = false): BraceletSide {
+export function buildStrapSide(
+  sign: 1 | -1,
+  withBuckle: boolean,
+  maxAnisotropy: number,
+  kind: 'malla' | 'cuero' | 'caucho' = 'malla',
+): BraceletSide {
+  const smooth = kind !== 'malla';
+  const rubber = kind === 'caucho';
   const group = new Group();
   group.name = sign > 0 ? 'correa-12' : 'correa-6';
   const curve = new CatmullRomCurve3(
@@ -186,20 +204,21 @@ export function buildStrapSide(sign: 1 | -1, withBuckle: boolean, maxAnisotropy:
     'centripetal',
   );
   const length = curve.getLength();
-  const segL = (STRAP.width / WOVEN_CELLS.across) * WOVEN_CELLS.along;
+  const segL = rubber ? RUBBER_TILE : (STRAP.width / WOVEN_CELLS.across) * WOVEN_CELLS.along;
   const count = Math.floor((length - 1) / segL);
 
   // Cuero liso: mismo recorrido que la malla, sin tejido y con los tramos pegados
-  const weave = smooth ? null : makeWovenTexture(maxAnisotropy);
+  // Caucho: gris antracita mate con relieve y pespunte naranja dibujados en la textura
+  const weave = rubber ? makeRubberTexture(STRAP.width, maxAnisotropy) : smooth ? null : makeWovenTexture(maxAnisotropy);
   const mat = new MeshPhysicalMaterial({
-    color: smooth ? '#2b211b' : '#ffffff',
+    color: smooth && !rubber ? '#2b211b' : '#ffffff',
     map: weave,
     bumpMap: weave,
-    bumpScale: 2.2,
-    roughness: smooth ? 0.5 : 0.62,
-    sheen: 0.4,
-    sheenColor: new Color('#5a4636'),
-    envMapIntensity: 0.55,
+    bumpScale: rubber ? 1.4 : 2.2,
+    roughness: rubber ? 0.72 : smooth ? 0.5 : 0.62,
+    sheen: rubber ? 0.15 : 0.4,
+    sheenColor: new Color(rubber ? '#8a8f98' : '#5a4636'),
+    envMapIntensity: rubber ? 0.4 : 0.55,
   });
   const geo = new RoundedBoxGeometry(STRAP.width, segL + (smooth ? 0.3 : -0.06), STRAP.thickness, 2, 0.6);
   const segs = new InstancedMesh(geo, mat, count);
