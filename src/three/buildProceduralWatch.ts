@@ -11,6 +11,7 @@ import { buildQuartzMovement } from './parts/quartzMovement';
 import { withMetal } from './materials';
 import { DEFAULT_STYLE, type ModelStyle } from './style';
 import { buildTankWatch } from './tank/buildTankWatch';
+import { buildVintageChrono } from './vintage/buildVintageChrono';
 import { buildNavigatorWatch } from './navigator/buildNavigatorWatch';
 import { buildCushionWatch } from './cojin/buildCushionWatch';
 import type { ExplodeNode, PartAnchor, WatchModel } from './types';
@@ -27,6 +28,7 @@ export function buildProceduralWatch(opts: {
 }): WatchModel {
   const style = opts.style ?? DEFAULT_STYLE;
   if (style.forma === 'tank') return buildTankWatch({ ...opts, style });
+  if (style.forma === 'vintage') return buildVintageChrono({ maxAnisotropy: opts.maxAnisotropy, style });
   if (style.forma === 'navigator') return buildNavigatorWatch({ ...opts, style });
   if (style.forma === 'cojin') return buildCushionWatch({ ...opts, style });
   const inMetal = <T,>(build: () => T) => withMetal(style.metal, build);

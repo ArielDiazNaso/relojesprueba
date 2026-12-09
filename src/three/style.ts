@@ -6,12 +6,14 @@
 export interface ModelStyle {
   /**
    * Silueta de la caja. 'tank' arma el reloj rectangular de vestir (src/three/tank/): usa `metal`,
-   * y la esfera, el bisel, la correa y el calibre son los suyos propios. 'cojin' arma el deportivo de
-   * caja cojín (tonneau) con correa de caucho integrada (src/three/cojin/): usa `metal`, `fondoTexto`
-   * y el resto es propio. Si falta, redonda.
+   * y la esfera, el bisel, la correa y el calibre son los suyos propios. 'vintage' arma el cronógrafo
+   * bicompax de los años cuarenta con asas facetadas y calibre de rueda de pilares (src/three/vintage/):
+   * usa `metal`, `fondoTexto` y el resto es propio. 'cojin' arma el deportivo de caja cojín (tonneau)
+   * con correa de caucho integrada (src/three/cojin/): usa `metal`, `fondoTexto` y el resto es propio.
+   * Si falta, redonda.
    */
   // 'navigator': GMT de caja cojín con bisel interno de 24 h y brazalete H (src/three/navigator/); usa `metal`.
-  forma?: 'redonda' | 'tank' | 'cojin' | 'navigator';
+  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator';
   /** Caja, bisel, corona, pulsadores, índices y agujas. */
   metal: 'acero' | 'oro';
   /**
