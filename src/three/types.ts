@@ -14,6 +14,8 @@ export interface ExplodeNode {
   offset: Vector3;
   /** Tramo del despiece (0–1) en el que se mueve esta capa, para que las piezas salgan escalonadas. */
   range: [number, number];
+  /** Giro opcional sobre el eje X local al despiezar (radianes al 100 %), por ejemplo una tapa con bisagra. */
+  swingX?: number;
 }
 
 export interface PartAnchor {

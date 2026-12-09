@@ -1,4 +1,4 @@
-import { CanvasTexture, ClampToEdgeWrapping, RepeatWrapping, SRGBColorSpace, type Texture } from 'three';
+import { CanvasTexture, ClampToEdgeWrapping, NoColorSpace, RepeatWrapping, SRGBColorSpace, type Texture } from 'three';
 import { TANK } from './dimensions';
 
 /**
@@ -230,6 +230,134 @@ export function makeCaseBackTexture(lines: string[], maxAnisotropy: number, insi
   const step = inside ? 1.6 : 2.2;
   lines.forEach((line, i) => ctx.fillText(line, 0, (i - (lines.length - 1) / 2) * step));
   return finish(c, maxAnisotropy);
+}
+
+// Grotesca condensada de punzón, como la del grabado de la caja
+const STAMP = '"Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif';
+
+/**
+ * Interior de la tapa: oro laminado envejecido, mate y con marcas de uso, y el grabado de la caja
+ * tal como está en la pieza, centrado y en este orden. Devuelve el color y un mapa de relieve
+ * (el texto queda hundido).
+ */
+export function makeCaseBackInsideTexture(w: number, h: number, maxAnisotropy: number): { map: Texture; bump: Texture } {
+  const S = 48;
+  const [c, ctx] = canvas(Math.round(w * S), Math.round(h * S));
+  const [bc, bctx] = canvas(c.width, c.height);
+  for (const x of [ctx, bctx]) {
+    x.scale(S, S);
+    x.translate(w / 2, h / 2);
+  }
+
+  // Base: dorado apagado, más oscuro hacia los bordes
+  const g = ctx.createRadialGradient(0, -h * 0.05, 1, 0, 0, h * 0.62);
+  g.addColorStop(0, '#d1ad72');
+  g.addColorStop(0.65, '#bb955c');
+  g.addColorStop(1, '#86663a');
+  ctx.fillStyle = g;
+  ctx.fillRect(-w / 2, -h / 2, w, h);
+  bctx.fillStyle = '#c8c8c8';
+  bctx.fillRect(-w / 2, -h / 2, w, h);
+
+  // Granulado mate, manchas de pátina y rayas finas de uso
+  const rnd = seeded(239149);
+  for (let i = 0; i < 9000; i++) {
+    const v = rnd() > 0.5 ? '255,232,190' : '50,32,12';
+    ctx.fillStyle = `rgba(${v}, ${0.03 + rnd() * 0.07})`;
+    ctx.fillRect(rnd() * w - w / 2, rnd() * h - h / 2, 0.05, 0.05);
+  }
+  for (let i = 0; i < 60; i++) {
+    ctx.fillStyle = `rgba(40, 26, 10, ${0.03 + rnd() * 0.06})`;
+    ctx.beginPath();
+    ctx.arc(rnd() * w - w / 2, rnd() * h - h / 2, 0.08 + rnd() * 0.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.lineWidth = 0.025;
+  for (let i = 0; i < 70; i++) {
+    const x = rnd() * w - w / 2;
+    const y = rnd() * h - h / 2;
+    const a = rnd() * Math.PI;
+    const l = 0.4 + rnd() * 2.6;
+    ctx.strokeStyle = `rgba(${rnd() > 0.4 ? '235,210,165' : '45,30,12'}, ${0.12 + rnd() * 0.2})`;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l);
+    ctx.stroke();
+  }
+  // Filo del escalón interior de la tapa
+  ctx.strokeStyle = 'rgba(40, 26, 10, 0.55)';
+  ctx.lineWidth = 0.35;
+  ctx.strokeRect(-w / 2 + 0.2, -h / 2 + 0.2, w - 0.4, h - 0.4);
+
+  // Grabado: cada trazo va en los dos lienzos (color oscuro y relieve hundido)
+  const ink = (x: CanvasRenderingContext2D, bump: boolean) => {
+    x.fillStyle = bump ? '#404040' : 'rgba(48, 30, 10, 0.82)';
+    if (bump) x.filter = 'blur(1.5px)';
+    x.strokeStyle = x.fillStyle;
+  };
+  const cap = 0.68; // alto de las mayúsculas en mm
+  const lineStep = 1.22;
+  const text = (x: CanvasRenderingContext2D, line: string, y: number) => {
+    x.save();
+    x.translate(0, y);
+    x.scale(0.78, 1); // condensada
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.font = `600 ${cap * 1.36}px ${STAMP}`;
+    x.fillText(line, 0, 0);
+    x.restore();
+  };
+  const top = ['25 WORLD’S RECORDS', 'ROLLED GOLD', 'CASE', 'GUARANTEED TO WEAR', '10 YEARS'];
+  const bottom = ['WARWICK QUALITY', 'BRITISH PATENT', '239149'];
+  const y0 = -h * 0.17;
+  const yStamp = y0 + top.length * lineStep + 0.35;
+  const y1 = yStamp + 1.55;
+
+  for (const [x, bump] of [[ctx, false], [bctx, true]] as const) {
+    ink(x, bump);
+    top.forEach((line, i) => text(x, line, y0 + i * lineStep));
+    // Sello rectangular de esquinas cortadas con las letras RWC
+    const sw = 1.65;
+    const sh = 0.72;
+    const k = 0.22;
+    x.lineWidth = 0.13;
+    x.beginPath();
+    x.moveTo(-sw + k, yStamp - sh);
+    x.lineTo(sw - k, yStamp - sh);
+    x.lineTo(sw, yStamp - sh + k);
+    x.lineTo(sw, yStamp + sh - k);
+    x.lineTo(sw - k, yStamp + sh);
+    x.lineTo(-sw + k, yStamp + sh);
+    x.lineTo(-sw, yStamp + sh - k);
+    x.lineTo(-sw, yStamp - sh + k);
+    x.closePath();
+    x.stroke();
+    x.save();
+    x.translate(0, yStamp + 0.04);
+    x.scale(0.86, 1);
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.font = `700 0.98px ${STAMP}`;
+    x.fillText('RWC', 0, 0);
+    x.restore();
+    bottom.forEach((line, i) => text(x, line, y1 + i * lineStep));
+    // BREVET con la cruz de patente suiza al final
+    const yb = y1 + bottom.length * lineStep;
+    text(x, 'BREVET', yb);
+    x.save();
+    x.translate(0, yb);
+    x.scale(0.78, 1);
+    x.font = `600 ${cap * 1.36}px ${STAMP}`;
+    const half = x.measureText('BREVET').width / 2;
+    x.restore();
+    const cx = half * 0.78 + 0.55;
+    x.fillRect(cx - 0.07, yb - 0.32, 0.14, 0.64);
+    x.fillRect(cx - 0.32, yb - 0.07, 0.64, 0.14);
+  }
+
+  const bump = finish(bc, maxAnisotropy);
+  bump.colorSpace = NoColorSpace;
+  return { map: finish(c, maxAnisotropy), bump };
 }
 
 /** Cuero negro con poro y arrugas finas (sirve también como relieve). */

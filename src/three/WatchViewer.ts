@@ -392,6 +392,7 @@ export class WatchViewer {
       const [a, b] = node.range;
       const t = smoothstep(clamp01((e - a) / (b - a)));
       node.object.position.copy(node.base).addScaledVector(node.offset, t);
+      if (node.swingX) node.object.rotation.x = node.swingX * t;
     }
   }
 

@@ -27,6 +27,7 @@ import { makeCotesTexture, makePerlageTexture } from '../textures';
 import type { ExplodeNode, PartAnchor, WatchModel } from '../types';
 import { TANK } from './dimensions';
 import {
+  makeCaseBackInsideTexture,
   makeCaseBackTexture,
   makeEngravedTexture,
   makeEngravingTexture,
@@ -120,25 +121,43 @@ function buildCase(maxAnisotropy: number): Group {
   return g;
 }
 
+/**
+ * Tapa trasera con bisagra a las 12. El grupo tiene el pivote en el eje de la bisagra,
+ * así al despiezar la tapa se abre hacia arriba, como en la pieza real.
+ */
 function buildCaseBack(maxAnisotropy: number): Group {
   const g = new Group();
   g.name = 'fondo';
   const { w, h, zBack, zFront, hingeY } = TANK.back;
-  g.add(extrude(roundRect(new Shape(), 0, 0, w / 2 - 0.2, h / 2 - 0.2, 1.4), zBack, zFront, 0.2, brushedSteel()));
-  const plate = (lines: string[], inside: boolean, z: number) => {
-    const m = new Mesh(
-      new PlaneGeometry(w - 1.6, h - 1.6),
-      new MeshPhysicalMaterial({ map: makeCaseBackTexture(lines, maxAnisotropy, inside), metalness: 1, roughness: 0.42 }),
-    );
-    m.position.z = z;
-    if (!inside) m.rotation.y = Math.PI;
-    g.add(m);
-  };
-  plate(['71808', '1124', 'ROLLED GOLD'], false, zBack - 0.003);
-  plate(['BRITISH PATENT', 'Nº 239149', 'BREVET', 'SWISS MADE'], true, zFront + 0.003);
-  // Bisagra a las 12: tres nudillos
+  const zMid = (zBack + zFront) / 2;
+  g.position.set(0, hingeY, zMid);
+  const lid = new Group();
+  lid.position.set(0, -hingeY, -zMid);
+  g.add(lid);
+  lid.add(extrude(roundRect(new Shape(), 0, 0, w / 2 - 0.2, h / 2 - 0.2, 1.4), zBack, zFront, 0.2, brushedSteel()));
+  const pw = w - 1.6;
+  const ph = h - 1.6;
+  // Afuera: oro cepillado con la numeración
+  const outside = new Mesh(
+    new PlaneGeometry(pw, ph),
+    new MeshPhysicalMaterial({ map: makeCaseBackTexture(['71808', '1124', 'ROLLED GOLD'], maxAnisotropy), metalness: 1, roughness: 0.42 }),
+  );
+  outside.position.z = zBack - 0.003;
+  outside.rotation.y = Math.PI;
+  lid.add(outside);
+  // Adentro: oro envejecido con el grabado de la caja en bajo relieve
+  const inner = makeCaseBackInsideTexture(pw, ph, maxAnisotropy);
+  const inside = new Mesh(
+    new PlaneGeometry(pw, ph),
+    new MeshPhysicalMaterial({ map: inner.map, bumpMap: inner.bump, bumpScale: 1.2, metalness: 0.7, roughness: 0.5 }),
+  );
+  inside.position.z = zFront + 0.003;
+  // Girada 180°: se lee derecha con la tapa abierta hacia arriba, como en la pieza
+  inside.rotation.z = Math.PI;
+  lid.add(inside);
+  // Bisagra superior: tres nudillos
   const hinge = polishedSteel();
-  for (const x of [-6.2, 0, 6.2]) g.add(barX(x - 1.9, x + 1.9, 0.5, hingeY, (zBack + zFront) / 2, hinge));
+  for (const x of [-6.2, 0, 6.2]) lid.add(barX(x - 1.9, x + 1.9, 0.5, hingeY, zMid, hinge));
   return g;
 }
 
@@ -505,10 +524,10 @@ export function buildTankWatch(opts: { brand: string; maxAnisotropy: number; sty
   const nodes: ExplodeNode[] = [];
   const anchors: PartAnchor[] = [];
 
-  const add = (object: Object3D, part: PartId, direction: [number, number, number], distance: number, range: [number, number]) => {
+  const add = (object: Object3D, part: PartId, direction: [number, number, number], distance: number, range: [number, number], swingX?: number) => {
     tagPart(object, part);
     root.add(object);
-    nodes.push({ object, part, base: object.position.clone(), offset: new Vector3(...direction).normalize().multiplyScalar(distance), range });
+    nodes.push({ object, part, base: object.position.clone(), offset: new Vector3(...direction).normalize().multiplyScalar(distance), range, swingX });
   };
   const anchor = (parent: Object3D, part: PartId, x: number, y: number, z: number) => {
     const o = new Object3D();
@@ -520,7 +539,8 @@ export function buildTankWatch(opts: { brand: string; maxAnisotropy: number; sty
   const caseBody = inMetal(() => buildCase(opts.maxAnisotropy));
   add(caseBody, 'caja', [0, 0, 0], 0, [0, 1]);
   anchor(caseBody, 'caja', -TANK.rail.xOut, -12, 0);
-  add(inMetal(() => buildCaseBack(opts.maxAnisotropy)), 'caja', [0, 0.2, -1], 30, [0.18, 0.72]);
+  // La tapa se abre sobre la bisagra de arriba y se aleja un poco hacia atrás: deja ver el grabado interior
+  add(inMetal(() => buildCaseBack(opts.maxAnisotropy)), 'caja', [0, -0.15, -1], 12, [0.18, 0.72], 2.5);
 
   const mv = buildMovement(opts.maxAnisotropy);
   add(mv.movement, 'movimiento', [0, 0, -1], 15, [0.28, 0.84]);

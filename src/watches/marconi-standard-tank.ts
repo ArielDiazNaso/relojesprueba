@@ -114,12 +114,13 @@ export const marconiStandardTank: WatchData = {
       id: 'caja',
       titulo: 'Caja Tank laminada en oro',
       texto:
-        'Rectangular, con laterales grabados y corona estriada. La tapa trasera abre con bisagra: adentro lleva grabada la patente británica 239149 / Brevet y afuera la numeración.',
+        'Rectangular, con laterales grabados y corona estriada. La tapa trasera abre con bisagra arriba: adentro lleva grabado "25 World’s Records · Rolled Gold Case · Guaranteed to wear 10 years", el sello RWC, "Warwick Quality · British Patent 239149 · Brevet", y afuera la numeración.',
       pieza: 'caja',
       datos: [
         { etiqueta: 'Época', valor: 'Ca. 1925–1930' },
         { etiqueta: 'Caja', valor: 'Rolled Gold · Warwick Quality · RWC' },
         { etiqueta: 'Patente', valor: 'Británica 239149 / Brevet' },
+        { etiqueta: 'Garantía grabada', valor: 'Rolled Gold, 10 años de uso' },
         { etiqueta: 'Numeración', valor: '71808 / 1124' },
         { etiqueta: 'Correa', valor: 'Cuero negro, hebilla clásica' },
         { etiqueta: 'Origen', valor: 'Swiss Made' },
