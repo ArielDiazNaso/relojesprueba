@@ -1,0 +1,276 @@
+/* ---------- Servicios en tarjetas ---------- */
+
+.services__block {
+  padding-top: 2.25rem;
+  border-top: 1px solid rgba(201, 164, 97, 0.35);
+}
+.services__block + .services__block {
+  margin-top: 3rem;
+}
+.services__block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.services__block-title {
+  margin: 0;
+  font-size: var(--t-lg);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--oro-claro);
+}
+.services__block-lead {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+  color: var(--acero-tenue);
+}
+.service-grid,
+.service-card__points,
+.store__pillars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+  gap: 1rem;
+}
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(201, 164, 97, 0.07), transparent 60%),
+    var(--grafito);
+  transition:
+    border-color 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+.service-card:hover,
+.service-card:focus-within {
+  border-color: rgba(201, 164, 97, 0.45);
+  transform: translateY(-2px);
+}
+.service-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+.service-card__icon {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.45rem;
+  border: 1px solid rgba(201, 164, 97, 0.4);
+  border-radius: 50%;
+  color: var(--oro);
+}
+.service-card__tag {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgba(214, 160, 74, 0.45);
+  border-radius: 99px;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--ambar);
+  white-space: nowrap;
+}
+.service-card__title {
+  margin: 0 0 0.4rem;
+  font-size: var(--t-md);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.service-card__text {
+  margin: 0 0 0.9rem;
+  color: var(--acero);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.service-card__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--acero-tenue);
+}
+.service-card__points li::before {
+  content: '✓ ';
+  color: var(--oro);
+}
+.service-card__cta {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0.35rem 0;
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+  color: var(--oro-claro);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 164, 97, 0.4);
+}
+.service-card__cta:hover {
+  color: var(--marfil);
+  border-color: var(--oro-claro);
+}
+/* Toda la tarjeta se puede tocar; el foco visible queda en el enlace */
+.service-card__cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Nuestro local ---------- */
+
+.store {
+  border-top: 1px solid var(--linea);
+}
+.store__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem 4rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+.store__lead {
+  max-width: 34em;
+}
+.store__pillars {
+  display: grid;
+  gap: 1.25rem;
+  counter-reset: pilar;
+}
+.store__pillars li {
+  position: relative;
+  padding-left: 2.75rem;
+  counter-increment: pilar;
+}
+.store__pillars li::before {
+  content: '0' counter(pilar);
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--oro);
+}
+.store__pillars h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.store__pillars p {
+  margin: 0;
+  color: var(--acero);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* Fotos reales: con 2 van lado a lado; con 3, la primera (más alta) ocupa dos filas */
+.store__photos {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 2.5rem;
+}
+.store__photos[data-count='1'] {
+  grid-template-columns: 1fr;
+}
+.store__photos[data-count='3'] {
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.store__photos[data-count='3'] .store__photo:first-child {
+  grid-row: span 2;
+}
+.store__photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--linea);
+  background: var(--grafito);
+  aspect-ratio: 16 / 10;
+}
+.store__photos[data-count='3'] .store__photo:first-child {
+  aspect-ratio: auto;
+}
+.store__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Un poco más cálida y contrastada, para que conviva con la laca de la página */
+  filter: saturate(0.92) contrast(1.05) sepia(0.08);
+  transition: transform 0.8s var(--ease-out);
+}
+.store__photo:hover img {
+  transform: scale(1.03);
+}
+.store__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 9, 12, 0.78), transparent 42%);
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 97, 0.12);
+  pointer-events: none;
+}
+.store__photo figcaption {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.85rem;
+  z-index: 1;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--oro-claro);
+}
+.store__visit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+.store__visit .visit__data {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .store__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .store__photos,
+  .store__photos[data-count='3'] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .store__photos[data-count='3'] .store__photo:first-child {
+    grid-row: auto;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .store__photo img {
+    transition: none;
+  }
+  .service-card:hover,
+  .service-card:focus-within {
+    transform: none;
+  }
+  .store__photo:hover img {
+    transform: none;
+  }
+}

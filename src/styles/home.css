@@ -284,95 +284,10 @@ html:has(.home) {
   }
 }
 
-/* ---------- Servicios ---------- */
-
-.services__group {
-  display: grid;
-  grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
-  gap: 1rem 3rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid rgba(201, 164, 97, 0.35);
-}
-.services__group + .services__group {
-  margin-top: 3rem;
-}
-.services__group-title {
-  margin: 0;
-  align-self: start;
-  position: sticky;
-  top: calc(var(--header-h) + 1.5rem);
-  font-size: var(--t-lg);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.15;
-  color: var(--oro-claro);
-}
-.services__list,
-.service__points {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.service {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem 2rem;
-  padding: 1.6rem 0;
-  border-bottom: 1px solid var(--linea);
-}
-.service:first-child {
-  padding-top: 0;
-}
-.service__title {
-  margin: 0 0 0.35rem;
-  font-size: var(--t-md);
-  font-weight: 500;
-  line-height: 1.25;
-}
-.service__text {
-  margin: 0 0 0.6rem;
-  max-width: 34em;
-  color: var(--acero);
-  font-size: 1rem;
-  line-height: 1.55;
-}
-.service__points {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.25rem;
-  font-family: var(--mono);
-  font-size: var(--t-xs);
-  color: var(--acero-tenue);
-}
-.service__points li::before {
-  content: '✓ ';
-  color: var(--oro);
-}
-.service__cta:hover {
-  border-color: var(--oro);
-  color: var(--oro-claro);
-}
-@media (max-width: 760px) {
-  .services__group {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .services__group-title {
-    position: static;
-    margin-bottom: 0.5rem;
-  }
-  .service {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* ---------- Vitrina, local y legal ---------- */
 
 .home .catalog {
   padding-top: clamp(3rem, 2rem + 5vw, 7rem);
-  border-top: 1px solid var(--linea);
-}
-.visit {
   border-top: 1px solid var(--linea);
 }
 .visit__data {

@@ -4,6 +4,8 @@ import { SERVICE_GROUPS } from '../config/services';
 import { site, whatsappUrl } from '../config/site';
 import { Catalog } from './Catalog';
 import { GoldBuying } from './GoldBuying';
+import { Services } from './Services';
+import { StoreSection } from './StoreSection';
 
 const STRIP = SERVICE_GROUPS.flatMap((g) => g.servicios.map((s) => s.titulo));
 
@@ -60,71 +62,13 @@ export function Home() {
         </div>
       </div>
 
-      <section id="servicios" className="section services" aria-labelledby="services-title">
-        <div className="section__intro">
-          <h2 id="services-title" className="section__title">
-            Servicios y <em>antigüedades</em>
-          </h2>
-          <p className="section__lead">Contanos qué tenés entre manos. Cada consulta llega directo al mostrador.</p>
-        </div>
-        {SERVICE_GROUPS.map((group) => (
-          <div key={group.id} className="services__group">
-            <h3 className="services__group-title">{group.titulo}</h3>
-            <ul className="services__list" role="list">
-              {group.servicios.map((s) => (
-                <li key={s.id} className="service">
-                  <div>
-                    <h4 className="service__title">{s.titulo}</h4>
-                    <p className="service__text">{s.texto}</p>
-                    <ul className="service__points" role="list">
-                      {s.puntos.map((p) => (
-                        <li key={p}>{p}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <a
-                    className="btn service__cta"
-                    href={whatsappUrl(s.mensaje)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Consultar por ${s.titulo}`}
-                  >
-                    Consultar
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </section>
+      <Services />
 
       <GoldBuying />
 
       <Catalog />
 
-      <section id="local" className="section visit" aria-labelledby="visit-title">
-        <h2 id="visit-title" className="section__title">
-          Pasá por <em>el local</em>
-        </h2>
-        <dl className="visit__data">
-          <div>
-            <dt>Dirección</dt>
-            <dd>{site.direccion}</dd>
-          </div>
-          <div>
-            <dt>Horario</dt>
-            <dd>{site.horario}</dd>
-          </div>
-        </dl>
-        <div className="visit__actions">
-          <a className="btn btn--gold btn--large" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-            Escribir por WhatsApp
-          </a>
-          <a className="btn btn--large" href={site.mapa} target="_blank" rel="noopener noreferrer">
-            Cómo llegar
-          </a>
-        </div>
-      </section>
+      <StoreSection />
 
       <section id="legal" className="legal" aria-labelledby="legal-title">
         <details>
