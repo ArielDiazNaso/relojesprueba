@@ -207,14 +207,28 @@ function drawEmblem(ctx: CanvasRenderingContext2D, r: number, ink: string) {
   ctx.restore();
 }
 
-/** Cara de la corona con el emblema en relieve. Sirve como color y como relieve. */
-export function makeCrownEmblemTexture(maxAnisotropy: number, size = 512): Texture {
+/** Cara de la corona: con firma, un aro con su inicial; sin firma, el emblema genérico. Color y relieve. */
+export function makeCrownEmblemTexture(maxAnisotropy: number, firma?: string, size = 512): Texture {
   const [c, ctx] = canvas(size);
   const R = size / 2;
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, size, size);
   ctx.translate(R, R);
-  drawEmblem(ctx, R * 0.66, '#7d828b');
+  if (firma) {
+    const ink = '#7d828b';
+    ctx.strokeStyle = ink;
+    ctx.fillStyle = ink;
+    ctx.lineWidth = R * 0.05;
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 0.66, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.font = `700 ${R * 0.8}px ${SERIF}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(firma.charAt(0).toUpperCase(), 0, R * 0.04);
+  } else {
+    drawEmblem(ctx, R * 0.66, '#7d828b');
+  }
   return finish(c, maxAnisotropy, false);
 }
 
@@ -222,7 +236,7 @@ export function makeCrownEmblemTexture(maxAnisotropy: number, size = 512): Textu
  * Tapa roscada: centro satinado en círculos, aro grabado con la leyenda y el emblema en el medio.
  * Blanco deja el acero como está; el gris marca el grabado.
  */
-export function makeCushionBackTexture(legend: string, maxAnisotropy: number, size = 1024): Texture {
+export function makeCushionBackTexture(legend: string, maxAnisotropy: number, firma?: string, size = 1024): Texture {
   const [c, ctx] = canvas(size);
   const R = size / 2;
   ctx.fillStyle = '#ffffff';
@@ -260,7 +274,12 @@ export function makeCushionBackTexture(legend: string, maxAnisotropy: number, si
     ctx.restore();
     a += widths[i] / rText / 2;
   });
-  drawEmblem(ctx, R * 0.2, ink);
+  if (firma) {
+    ctx.font = `700 ${R * 0.13}px ${SERIF}`;
+    ctx.fillText(firma.toUpperCase(), 0, 0);
+  } else {
+    drawEmblem(ctx, R * 0.2, ink);
+  }
   ctx.font = `500 ${R * 0.05}px ${MONO}`;
   ctx.fillText('STAINLESS STEEL', 0, R * 0.36);
   ctx.fillText('SCREW-IN CASE BACK', 0, R * 0.45);

@@ -19,6 +19,7 @@ export const marconiStandardTank: WatchData = {
   categoria: 'Reloj de vestir rectangular de colección',
   modelo3d: {
     forma: 'tank',
+    firma: 'MARCONI STANDARD',
     metal: 'oro',
     // En la silueta Tank estos campos no se usan: esfera, correa y calibre son los propios del Tank
     esfera: 'clara-dos-contadores',

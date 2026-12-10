@@ -124,7 +124,7 @@ export function Hero({ marca, modelo, origen, categoria, partes, modelStyle }: H
       }
       v.setModel(
         model ??
-          buildProceduralWatch({ brand: site.nombre, maxAnisotropy: Math.min(8, v.maxAnisotropy), style: modelStyle }),
+          buildProceduralWatch({ brand: modelStyle?.firma ?? site.nombre, maxAnisotropy: Math.min(8, v.maxAnisotropy), style: modelStyle }),
       );
       setStatus('ready');
       viewerRef.current = v;

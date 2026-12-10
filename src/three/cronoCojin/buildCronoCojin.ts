@@ -660,7 +660,7 @@ function buildRotor(firma: string | undefined, maxAnisotropy: number) {
   const R = 12.9;
   const z0 = -3.95;
   const z1 = -3.75;
-  const tex = makeCojinRotorTexture('17 JEWELS · JAPAN · 6139B', firma, maxAnisotropy);
+  const tex = makeCojinRotorTexture('17 JEWELS · JAPAN 6139B', firma, maxAnisotropy);
   fitTexture(tex, R);
   const plate = new Shape();
   plate.absarc(0, 0, R, Math.PI, TAU, false);

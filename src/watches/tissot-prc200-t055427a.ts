@@ -15,6 +15,7 @@ export const tissotPrc200: WatchData = {
   origen: { pais: 'Suiza · Le Locle', bandera: 'CH' },
   categoria: 'Cronógrafo deportivo automático',
   modelo3d: {
+    firma: 'TISSOT',
     metal: 'acero',
     esfera: 'blanca-tres-contadores',
     bisel: 'liso',

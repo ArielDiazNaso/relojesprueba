@@ -6,9 +6,8 @@ import type { WatchData } from './types';
  *
  * Fotos de la tienda en /public/watches/ (macro de la esfera, frontal con brazalete y tapa trasera).
  *
- * En el 3D no se escribe la marca Seiko ni su emblema (regla del proyecto): la esfera y la tapa llevan
- * la marca de la tienda y las leyendas genéricas de la pieza (NAVIGATOR TIMER, 6117-6410, 071003).
- * Las firmas reales figuran en la ficha.
+ * 3D: esfera, tapa y rotor llevan SEIKO (pedido del dueño, 2026-12-10) junto a las leyendas de la pieza
+ * (AUTOMATIC · NAVIGATOR TIMER · WATER 70m PROOF; tapa 6117-6410 · WATERPROOF · 071003).
  */
 const DIR = '/watches';
 const NOMBRE = 'Seiko Navigator Timer GMT';
@@ -22,6 +21,7 @@ export const seikoNavigator6117: WatchData = {
   categoria: 'GMT automático de colección',
   modelo3d: {
     forma: 'navigator',
+    firma: 'SEIKO',
     metal: 'acero',
     // El resto lo define la variante 'navigator'; estos valores quedan por compatibilidad.
     esfera: 'negra-tres-contadores',

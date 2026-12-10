@@ -18,6 +18,7 @@ export const carreraSportOrange: WatchData = {
   origen: { pais: 'Suiza', bandera: 'CH' },
   categoria: 'Cronógrafo deportivo de cuarzo',
   modelo3d: {
+    firma: 'CARRERA',
     metal: 'acero',
     esfera: 'naranja-tres-contadores',
     bisel: 'oscuro',

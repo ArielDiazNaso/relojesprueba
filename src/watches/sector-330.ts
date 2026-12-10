@@ -8,8 +8,7 @@ import type { WatchData } from './types';
  * Para poner las reales, guardá cada foto en esa carpeta con el mismo nombre y extensión .jpg
  * (estudio-frontal.jpg, estudio-perfil.jpg), cambiá `.svg` por `.jpg` acá abajo y actualizá ancho y alto.
  *
- * En el 3D no se graba la marca Sector (regla del proyecto): la esfera, la tapa y el cierre llevan
- * la marca de la tienda y leyendas genéricas. La firma del cierre figura en la ficha.
+ * 3D: la esfera, la tapa y el cierre llevan la firma SECTOR (pedido del dueño, 2026-12-10).
  */
 const DIR = '/relojes/sector-330';
 
@@ -20,6 +19,7 @@ export const sector330: WatchData = {
   origen: { pais: 'Suiza', bandera: 'CH' },
   categoria: 'Reloj deportivo de cuarzo',
   modelo3d: {
+    firma: 'SECTOR',
     metal: 'acero',
     esfera: 'azul-tres-agujas',
     bisel: 'buceo-metalico',
@@ -30,7 +30,7 @@ export const sector330: WatchData = {
     fondoTexto: 'SAPPHIRE CRYSTAL · WATER RES 100M · STAINLESS STEEL',
     canalesLaterales: true,
     guardacorona: true,
-    cierreGrabado: 'STAINLESS STEEL · 60523',
+    cierreGrabado: 'SECTOR · 60523',
   },
   piezas: {
     cristal: {

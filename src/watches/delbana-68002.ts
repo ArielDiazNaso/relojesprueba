@@ -14,6 +14,7 @@ export const delbana68002: WatchData = {
   origen: { pais: 'Suiza', bandera: 'CH' },
   categoria: 'Cronógrafo de cuerda manual',
   modelo3d: {
+    firma: 'DELBANA',
     metal: 'oro',
     esfera: 'clara-dos-contadores',
     bisel: 'liso',

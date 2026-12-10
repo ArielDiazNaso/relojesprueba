@@ -142,7 +142,7 @@ function buildCase(): Group {
 }
 
 /** Tapa roscada: aro con muescas de llave, escalón pulido y centro satinado grabado. */
-function buildCaseBack(legend: string, maxAnisotropy: number): Group {
+function buildCaseBack(legend: string, maxAnisotropy: number, firma?: string): Group {
   const g = new Group();
   g.name = 'fondo';
   const { r, notchR, notches, zBack, zFront, centerR } = CUSHION.back;
@@ -173,7 +173,7 @@ function buildCaseBack(legend: string, maxAnisotropy: number): Group {
   const center = new Mesh(
     new CircleGeometry(centerR + 0.02, 128),
     (() => {
-      const tex = makeCushionBackTexture(legend, maxAnisotropy);
+      const tex = makeCushionBackTexture(legend, maxAnisotropy, firma);
       return new MeshPhysicalMaterial({ color: '#dfe3e8', map: tex, bumpMap: tex, bumpScale: 1.4, metalness: 1, roughness: 0.3, envMapIntensity: 1.4 });
     })(),
   );
@@ -206,7 +206,7 @@ function buildBezel(): Group {
   return g;
 }
 
-function buildCrown(maxAnisotropy: number): Group {
+function buildCrown(maxAnisotropy: number, firma?: string): Group {
   const g = new Group();
   g.name = 'corona';
   const { z, tubeFrom, tubeTo, from, to, r } = CUSHION.crown;
@@ -229,7 +229,7 @@ function buildCrown(maxAnisotropy: number): Group {
   body.position.set((from + to) / 2, 0, z);
   g.add(body);
   // Cara con el emblema en relieve
-  const tex = makeCrownEmblemTexture(maxAnisotropy);
+  const tex = makeCrownEmblemTexture(maxAnisotropy, firma);
   const face = new Mesh(
     new CircleGeometry(r * 0.84, 64),
     new MeshPhysicalMaterial({ color: '#eef1f5', map: tex, bumpMap: tex, bumpScale: 2.2, metalness: 1, roughness: 0.12, envMapIntensity: 1.6 }),
@@ -515,7 +515,7 @@ export function buildCushionWatch(opts: { brand: string; maxAnisotropy: number; 
   add(caseBody, 'caja', [0, 0, 0], 0, [0, 1]);
   anchor(caseBody, 'caja', -19.4, -10.6, 0.6);
   const legend = opts.style.fondoTexto ?? 'WATER RESISTANT 10 ATM';
-  add(inMetal(() => buildCaseBack(legend, opts.maxAnisotropy)), 'caja', [0, 0, -1], 40, [0.18, 0.72]);
+  add(inMetal(() => buildCaseBack(legend, opts.maxAnisotropy, opts.style.firma)), 'caja', [0, 0, -1], 40, [0.18, 0.72]);
 
   const mv = buildQuartzMovement({ maxAnisotropy: opts.maxAnisotropy });
   add(mv.movement, 'movimiento', [0, 0, -1], 17, [0.28, 0.84]);
@@ -534,7 +534,7 @@ export function buildCushionWatch(opts: { brand: string; maxAnisotropy: number; 
   add(crystal, 'cristal', [0, 0, 1], 50, [0, 0.55]);
   anchor(crystal, 'cristal', 6.5, 8.5, 5.0);
 
-  const crown = inMetal(() => buildCrown(opts.maxAnisotropy));
+  const crown = inMetal(() => buildCrown(opts.maxAnisotropy, opts.style.firma));
   add(crown, 'corona', [1, 0, 0], 11, [0.18, 0.68]);
   anchor(crown, 'corona', CUSHION.crown.to + 0.4, 0, CUSHION.crown.z);
 

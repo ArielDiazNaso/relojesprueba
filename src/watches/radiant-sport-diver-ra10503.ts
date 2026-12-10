@@ -9,9 +9,7 @@ import type { WatchData } from './types';
  * con el mismo nombre y extensión .jpg (estudio-frontal.jpg, estudio-perfil.jpg), cambiá `.svg` por
  * `.jpg` acá abajo y actualizá ancho y alto.
  *
- * En el 3D no se reproduce el logo ni el nombre Radiant (regla del proyecto): la corona y la tapa
- * llevan un emblema genérico propio (un sol de rayos) y la esfera, la marca de la tienda.
- * La firma real de corona y tapa figura en la ficha.
+ * 3D: la esfera y la tapa llevan el nombre RADIANT y la corona su inicial (pedido del dueño, 2026-12-10).
  */
 const DIR = '/relojes/radiant-sport-diver-ra10503';
 
@@ -24,6 +22,7 @@ export const radiantSportDiver: WatchData = {
   categoria: 'Deportivo de cuarzo, caja cojín',
   modelo3d: {
     forma: 'cojin',
+    firma: 'RADIANT',
     metal: 'acero',
     esfera: 'azul-tres-agujas',
     bisel: 'liso',

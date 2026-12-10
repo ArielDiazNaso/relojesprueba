@@ -18,6 +18,7 @@ export const chronometreVintageBicompax: WatchData = {
   categoria: 'Cronógrafo mecánico de cuerda manual',
   modelo3d: {
     forma: 'vintage',
+    firma: 'CHRONOMETRE',
     metal: 'oro',
     // En la variante vintage estos campos no se usan: esfera, correa y calibre son los propios
     esfera: 'clara-dos-contadores',

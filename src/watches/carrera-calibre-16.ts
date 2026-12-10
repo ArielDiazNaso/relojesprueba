@@ -1,3 +1,4 @@
+import { DEFAULT_STYLE } from '../three/style';
 import type { WatchData } from './types';
 
 /**
@@ -12,6 +13,7 @@ export const carreraCalibre16: WatchData = {
   referencia: '',
   origen: { pais: 'Suiza', bandera: 'CH' },
   categoria: 'Cronógrafo automático',
+  modelo3d: { ...DEFAULT_STYLE, firma: 'TAG HEUER' },
   resumen: 'Cronógrafo automático de acero con bisel taquimétrico, día y fecha.',
   historia: [
     'La línea Carrera nació en 1963 como un cronógrafo para pilotos: esfera limpia, contadores grandes y nada que distraiga.',

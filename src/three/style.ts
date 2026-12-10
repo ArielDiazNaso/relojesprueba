@@ -1,7 +1,7 @@
 /**
- * Variantes del reloj modelado en código. Con estas cinco elecciones el mismo despiece sirve para
- * cronógrafos distintos sin reproducir el diseño de ninguna marca: la esfera siempre lleva la marca
- * de la tienda.
+ * Variantes del reloj modelado en código. Con estas elecciones el mismo despiece sirve para
+ * cronógrafos distintos. La esfera, el rotor y la tapa llevan la `firma` del reloj (su marca real,
+ * por pedido del dueño); si falta, la marca de la tienda.
  */
 export interface ModelStyle {
   /**
@@ -43,8 +43,8 @@ export interface ModelStyle {
   /** Leyenda personalizada para la tapa cerrada grabada. */
   fondoTexto?: string;
   /**
-   * Solo 'crono-cojin' (cronógrafo automático japonés de caja cojín, src/three/cronoCojin/): firma de esfera,
-   * rotor y tapa. Si falta, la esfera lleva la marca de la tienda y el rotor y la tapa van sin firma.
+   * Marca real de la pieza, tal como figura en su ficha: va en la esfera y, según la forma, en rotor,
+   * tapa y corona. Si falta, la esfera lleva la marca de la tienda.
    */
   firma?: string;
   /** Pernos estriados a la vista en las asas del lado izquierdo. */

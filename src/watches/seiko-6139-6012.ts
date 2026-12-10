@@ -4,9 +4,8 @@ import type { WatchData } from './types';
  * Seiko Chronograph Automatic, Ref. 6139-6012, marzo de 1974 (serial 433257).
  * Ficha e historia según lo que pasó la tienda. Diámetro, estado y service: confirmalos con la pieza.
  *
- * 3D: `forma: 'crono-cojin'` (src/three/cronoCojin/). Por la regla del proyecto, la esfera lleva la marca
- * de la tienda y el rotor y la tapa van sin firma. Si el dueño confirma que quiere la firma original,
- * agregá `firma: 'SEIKO'` en `modelo3d` y aparece en esfera, rotor y tapa.
+ * 3D: `forma: 'crono-cojin'` (src/three/cronoCojin/). Con `firma: 'SEIKO'` (pedido del dueño, 2026-12-10)
+ * la marca aparece en esfera, rotor y tapa, como en la pieza.
  */
 const DIR = '/watches';
 
@@ -19,6 +18,7 @@ export const seiko61396012: WatchData = {
   categoria: 'Cronógrafo automático de colección',
   modelo3d: {
     forma: 'crono-cojin',
+    firma: 'SEIKO',
     metal: 'acero',
     esfera: 'clara-dos-contadores',
     bisel: 'liso',
