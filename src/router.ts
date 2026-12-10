@@ -36,3 +36,10 @@ export function onNavClick(e: MouseEvent<HTMLAnchorElement>) {
   e.preventDefault();
   navigate(e.currentTarget.getAttribute('href') ?? '/');
 }
+
+/** Colección de Militaria y Antigüedades: "/?coleccion=militaria-antiguedades", aparte de la relojería. */
+export const MILITARIA = 'militaria-antiguedades';
+export function useCollection(): string | null {
+  return useSyncExternalStore(subscribe, () => new URLSearchParams(window.location.search).get('coleccion'));
+}
+export const militariaHref = () => `?coleccion=${MILITARIA}`;

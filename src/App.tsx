@@ -1,7 +1,8 @@
 import { Home } from './components/Home';
+import { MilitariaPage } from './components/MilitariaPage';
 import { SiteFooter, SiteHeader } from './components/SiteChrome';
 import { WatchPage } from './components/WatchPage';
-import { useWatchSlug } from './router';
+import { MILITARIA, militariaHref, useCollection, useWatchSlug } from './router';
 import { findWatch } from './watches';
 
 const WATCH_NAV = [
@@ -14,25 +15,38 @@ const HOME_NAV = [
   { href: '#servicios', label: 'Servicios' },
   { href: '#compra-oro', label: 'Compra de oro' },
   { href: '#relojes', label: 'Relojes' },
+  { href: militariaHref(), label: 'Militaria y Antigüedades' },
   { href: '#local', label: 'El local' },
+];
+
+const MILITARIA_NAV = [
+  { href: '#piezas', label: 'Piezas' },
+  { href: '/#relojes', label: 'Relojería' },
+  { href: '/#servicios', label: 'Servicios' },
 ];
 
 export function App() {
   // Si el slug no existe (enlace viejo o mal copiado) se muestra la vitrina
   const watch = findWatch(useWatchSlug());
+  const coleccion = useCollection();
+  const militaria = !watch && coleccion === MILITARIA;
+
+  const page = watch ? watch.slug : militaria ? MILITARIA : 'inicio';
 
   return (
     <>
-      <a className="skip-link" href={watch ? '#consulta' : '#contenido'}>
+      <a className="skip-link" href={watch ? '#consulta' : militaria ? '#piezas' : '#contenido'}>
         {watch ? 'Ir a la consulta' : 'Ir al contenido'}
       </a>
       <SiteHeader
-        key={`header-${watch?.slug ?? 'inicio'}`}
-        nav={watch ? WATCH_NAV : HOME_NAV}
+        key={`header-${page}`}
+        nav={watch ? WATCH_NAV : militaria ? MILITARIA_NAV : HOME_NAV}
         mensajeWhatsapp={watch?.mensajeWhatsapp}
-        back={Boolean(watch)}
+        back={Boolean(watch) || militaria}
+        backHref={militaria ? '/' : undefined}
+        backLabel={militaria ? 'Inicio' : undefined}
       />
-      {watch ? <WatchPage key={watch.slug} watch={watch} /> : <Home />}
+      {watch ? <WatchPage key={watch.slug} watch={watch} /> : militaria ? <MilitariaPage /> : <Home />}
       <SiteFooter />
     </>
   );

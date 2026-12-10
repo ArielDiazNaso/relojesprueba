@@ -8,9 +8,12 @@ interface HeaderProps {
   mensajeWhatsapp?: string;
   /** Muestra "‹ Vitrina" para volver al catálogo. */
   back?: boolean;
+  /** Destino y texto del enlace de vuelta (por defecto, la vitrina de relojes). */
+  backHref?: string;
+  backLabel?: string;
 }
 
-export function SiteHeader({ nav = [], mensajeWhatsapp, back = false }: HeaderProps) {
+export function SiteHeader({ nav = [], mensajeWhatsapp, back = false, backHref, backLabel = 'Vitrina' }: HeaderProps) {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -29,9 +32,14 @@ export function SiteHeader({ nav = [], mensajeWhatsapp, back = false }: HeaderPr
   return (
     <header className={`site-header${solid || open ? ' site-header--solid' : ''}`}>
       {back && (
-        <a href={`${catalogHref()}#relojes`} className="site-header__back" onClick={onNavClick} aria-label="Volver a la vitrina">
+        <a
+          href={backHref ?? `${catalogHref()}#relojes`}
+          className="site-header__back"
+          onClick={onNavClick}
+          aria-label={`Volver a ${backLabel === 'Vitrina' ? 'la vitrina' : backLabel.toLowerCase()}`}
+        >
           <span aria-hidden="true">‹</span>
-          <span className="site-header__back-text">Vitrina</span>
+          <span className="site-header__back-text">{backLabel}</span>
         </a>
       )}
       <a href={catalogHref()} className="wordmark" onClick={onNavClick}>
@@ -40,7 +48,15 @@ export function SiteHeader({ nav = [], mensajeWhatsapp, back = false }: HeaderPr
       {nav.length > 0 && (
         <nav id="site-nav" className={`site-nav${open ? ' site-nav--open' : ''}`} aria-label="Secciones">
           {nav.map((n) => (
-            <a key={n.href} href={n.href} onClick={() => setOpen(false)}>
+            <a
+              key={n.href}
+              href={n.href}
+              onClick={(e) => {
+                setOpen(false);
+                // Un enlace a otra página (no a un anclaje de esta) navega sin recargar
+                if (!n.href.startsWith('#')) onNavClick(e);
+              }}
+            >
               {n.label}
             </a>
           ))}
