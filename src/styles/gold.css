@@ -1,0 +1,162 @@
+/* ---------- Compra de oro: banda destacada con acentos dorados ---------- */
+
+.gold {
+  position: relative;
+  padding: clamp(5rem, 3rem + 7vw, 9rem) var(--gutter);
+  border-block: 1px solid rgba(201, 164, 97, 0.35);
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 0%, rgba(201, 164, 97, 0.14), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(201, 164, 97, 0.07), transparent 70%),
+    #0d0b08;
+  scroll-margin-top: var(--header-h);
+}
+.gold__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.gold__intro {
+  max-width: 42rem;
+  margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+}
+.gold__eyebrow {
+  margin: 0 0 1rem;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--oro);
+}
+.gold__subtitle {
+  margin: 0 0 1.25rem;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acero-tenue);
+}
+
+.gold__cards,
+.gold__steps {
+  margin: 0 0 clamp(3rem, 2rem + 3vw, 4.5rem);
+  padding: 0;
+  list-style: none;
+}
+.gold__cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+.gold__card {
+  padding: 1.5rem 1.35rem 1.6rem;
+  border: 1px solid rgba(201, 164, 97, 0.28);
+  border-top: 2px solid var(--oro);
+  background: linear-gradient(180deg, rgba(201, 164, 97, 0.08), rgba(201, 164, 97, 0.015));
+  transition: border-color 0.25s, transform 0.25s var(--ease-out);
+}
+.gold__card:hover {
+  border-color: rgba(228, 200, 142, 0.55);
+  transform: translateY(-3px);
+}
+.gold__card-title {
+  margin: 0 0 0.5rem;
+  font-size: var(--t-md);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--oro-claro);
+}
+.gold__card-text {
+  margin: 0;
+  color: var(--acero);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.gold__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  counter-reset: none;
+}
+.gold__step {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linea);
+}
+.gold__step-num {
+  font-family: var(--serif);
+  font-size: var(--t-lg);
+  font-style: italic;
+  line-height: 1;
+  color: var(--oro);
+}
+.gold__step-title {
+  margin: 0 0 0.35rem;
+  font-size: var(--t-md);
+  font-weight: 500;
+}
+.gold__step-text {
+  margin: 0;
+  color: var(--acero);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.gold__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 3rem;
+  padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid rgba(201, 164, 97, 0.35);
+  background: rgba(201, 164, 97, 0.05);
+}
+.gold__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin: 0;
+}
+.gold__info dt {
+  margin-bottom: 0.25rem;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oro);
+}
+.gold__info dd {
+  margin: 0;
+  max-width: 28em;
+  color: var(--marfil);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .gold__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gold__steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+@media (max-width: 520px) {
+  .gold__cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gold__cta .btn {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gold__card {
+    transition: none;
+  }
+  .gold__card:hover {
+    transform: none;
+  }
+}

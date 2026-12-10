@@ -12,6 +12,7 @@ const WATCH_NAV = [
 
 const HOME_NAV = [
   { href: '#servicios', label: 'Servicios' },
+  { href: '#compra-oro', label: 'Compra de oro' },
   { href: '#relojes', label: 'Relojes' },
   { href: '#local', label: 'El local' },
 ];

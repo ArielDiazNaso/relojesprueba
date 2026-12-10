@@ -3,6 +3,7 @@ import { LEGAL_ACTUALIZADO, LEGAL_SECTIONS } from '../config/legal';
 import { SERVICE_GROUPS } from '../config/services';
 import { site, whatsappUrl } from '../config/site';
 import { Catalog } from './Catalog';
+import { GoldBuying } from './GoldBuying';
 
 const STRIP = SERVICE_GROUPS.flatMap((g) => g.servicios.map((s) => s.titulo));
 
@@ -96,6 +97,8 @@ export function Home() {
           </div>
         ))}
       </section>
+
+      <GoldBuying />
 
       <Catalog />
 
