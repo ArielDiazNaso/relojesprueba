@@ -7,13 +7,14 @@ import { sector330 } from './sector-330';
 import { seikoNavigator6117 } from './seiko-navigator-6117';
 import { seiko61396012 } from './seiko-6139-6012';
 import { seiko61388020Panda } from './seiko-6138-8020-panda';
+import { citizenBullhead679038 } from './citizen-bullhead-67-9038';
 import { marconiStandardTank } from './marconi-standard-tank';
 import { radiantSportDiver } from './radiant-sport-diver-ra10503';
 import { tissotPrc200 } from './tissot-prc200-t055427a';
 import type { WatchData } from './types';
 
 /** Relojes de la vitrina, en el orden en que se muestran. El primero es el destacado. */
-export const WATCHES: WatchData[] = [carreraCalibre16, delbana68002, tissotPrc200, carreraSportOrange, marconiStandardTank, sector330, chronometreVintageBicompax, radiantSportDiver, seikoNavigator6117, seiko61396012, seiko61388020Panda];
+export const WATCHES: WatchData[] = [carreraCalibre16, delbana68002, tissotPrc200, carreraSportOrange, marconiStandardTank, sector330, chronometreVintageBicompax, radiantSportDiver, seikoNavigator6117, seiko61396012, seiko61388020Panda, citizenBullhead679038];
 
 export function findWatch(slug: string | null): WatchData | undefined {
   return slug ? WATCHES.find((w) => w.slug === slug) : undefined;
