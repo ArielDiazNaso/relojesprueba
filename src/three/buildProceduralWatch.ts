@@ -15,6 +15,7 @@ import { buildVintageChrono } from './vintage/buildVintageChrono';
 import { buildNavigatorWatch } from './navigator/buildNavigatorWatch';
 import { buildCushionWatch } from './cojin/buildCushionWatch';
 import { buildCronoCojinWatch } from './cronoCojin/buildCronoCojin';
+import { buildPandaChrono } from './panda/buildPandaChrono';
 import type { ExplodeNode, PartAnchor, WatchModel } from './types';
 
 /**
@@ -33,6 +34,7 @@ export function buildProceduralWatch(opts: {
   if (style.forma === 'navigator') return buildNavigatorWatch({ ...opts, style });
   if (style.forma === 'cojin') return buildCushionWatch({ ...opts, style });
   if (style.forma === 'crono-cojin') return buildCronoCojinWatch({ ...opts, style });
+  if (style.forma === 'panda') return buildPandaChrono({ ...opts, style });
   const inMetal = <T,>(build: () => T) => withMetal(style.metal, build);
   const root = new Group();
   root.name = 'reloj';

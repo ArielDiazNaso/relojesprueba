@@ -13,7 +13,8 @@ export interface ModelStyle {
    * Si falta, redonda.
    */
   // 'navigator': GMT de caja cojín con bisel interno de 24 h y brazalete H (src/three/navigator/); usa `metal`.
-  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator' | 'crono-cojin';
+  // 'panda': cronógrafo automático bicompax vertical con brazalete de tres eslabones (src/three/panda/); usa `metal` y `firma`.
+  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator' | 'crono-cojin' | 'panda';
   /** Caja, bisel, corona, pulsadores, índices y agujas. */
   metal: 'acero' | 'oro';
   /**
