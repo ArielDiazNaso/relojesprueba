@@ -14,26 +14,52 @@ export interface GoldStep {
 }
 
 export const gold = {
-  etiqueta: 'Compra de oro',
-  titulo: 'Compramos tu oro,',
+  etiqueta: 'Compro oro · Local 8',
+  titulo: 'Compra de Oro y Alhajas —',
   /** Segunda parte del título, en cursiva dorada. */
-  tituloDestacado: 'al mejor valor del día.',
+  tituloDestacado: 'Tasación en el Acto',
   bajada:
-    'Tasamos en el momento y con la balanza a la vista. Pagamos según la cotización del día, la ley y el peso de cada pieza, sin compromiso.',
+    'Compramos oro en todas sus formas con pesaje a la vista, total discreción y pago inmediato en nuestro Local 8 de Mar del Plata.',
 
   queCompramos: [
-    { id: 'joyas', titulo: 'Joyas y alhajas', texto: 'Anillos, cadenas, pulseras, aros y dijes, enteros o rotos.' },
-    { id: 'relojes', titulo: 'Relojes de oro', texto: 'Cajas, malla y relojes completos, funcionen o no.' },
-    { id: 'monedas', titulo: 'Monedas y medallas', texto: 'Monedas de oro, medallas y lingotes pequeños.' },
-    { id: 'rotos', titulo: 'Oro roto o desparejo', texto: 'Piezas sueltas, eslabones, aros sin par y restos de taller.' },
+    {
+      id: 'joyas',
+      titulo: 'Alhajas y Joyería',
+      texto: 'Anillos, cadenas, pulseras, aros, medallas y piezas de oro 18k, 14k o 24k (enteras, rotas o en desuso).',
+    },
+    {
+      id: 'relojes',
+      titulo: 'Relojes de Oro y Antiguos',
+      texto: 'Relojes de bolsillo y pulsera con caja o malla de oro, funcionamiento activo o para restaurar.',
+    },
+    {
+      id: 'monedas',
+      titulo: 'Monedas y Lingotes',
+      texto: 'Argentinos de oro, libras esterlinas, mexicanos, chilenos y lingotes certificados.',
+    },
+    {
+      id: 'piedras',
+      titulo: 'Piedras Preciosas y Antigüedades',
+      texto: 'Evaluación integral de brillantes, alhajas antiguas y piezas de colección.',
+    },
   ] satisfies GoldItem[],
 
   pasos: [
-    { titulo: 'Traé tus piezas', texto: 'Pasá por el local en horario de atención, sin turno.' },
-    { titulo: 'Tasación a la vista', texto: 'Probamos la ley y pesamos delante tuyo. Te explicamos el valor.' },
-    { titulo: 'Cobrás en el momento', texto: 'Si te conviene la oferta, pagamos ahí mismo.' },
+    {
+      titulo: 'Acercate al Local 8',
+      texto: 'Atención personalizada y reservada en nuestra galería de Mar del Plata.',
+    },
+    {
+      titulo: 'Tasación sin cargo a la vista',
+      texto:
+        'Verificación de quilates y pesaje en balanza de precisión frente al cliente, cotizando al mejor valor del día.',
+    },
+    {
+      titulo: 'Pago inmediato',
+      texto: 'Liquidación en el acto, sin demoras ni intermediarios.',
+    },
   ] satisfies GoldStep[],
 
-  cta: 'Cotizar por WhatsApp',
-  mensajeWhatsapp: 'Hola Gustavo, quería consultar por la compra de oro. Tengo para mostrar: ',
+  cta: 'Consultar cotización o coordinar tasación',
+  mensajeWhatsapp: 'Hola, quiero consultar por tasación y compra de oro en La Máquina del Tiempo',
 };
