@@ -14,7 +14,7 @@ export const seiko61388020Panda: WatchData = {
   slug: 'seiko-6138-8020-panda',
   marca: 'Seiko',
   modelo: "Chronograph Automatic 'Panda'",
-  referencia: 'Ref. 6138-8020 · Años 70',
+  referencia: '6138-8020 · Años 70',
   origen: { pais: 'Japón · Suwa Seikosha', bandera: 'JP' },
   categoria: 'Cronógrafo automático de colección',
   modelo3d: {
