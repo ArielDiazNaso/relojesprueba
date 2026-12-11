@@ -21,8 +21,38 @@ export const carreraCalibre16: WatchData = {
     'El Calibre 16 mantiene esa idea con un movimiento automático suizo de cronógrafo y la ventana de día y fecha a las 3.',
   ],
   estado: '',
-  // Fotos que no son de la pieza real (render / estudio): no se muestran en "La pieza real"
-  realPhotos: [],
+  banner: {
+    src: '/watches/carrera-calibre-16-banner.jpg',
+    alt: 'TAG Heuer Carrera Calibre 16 sobre piedra oscura, junto a su fondo transparente con el calibre a la vista',
+    ancho: 1344,
+    alto: 756,
+  },
+  realPhotos: [
+    {
+      src: '/watches/carrera-calibre-16-back.jpg',
+      alt: 'Fondo transparente del Carrera Calibre 16 con el calibre automático y el rotor grabado a la vista',
+      ancho: 768,
+      alto: 1024,
+    },
+    {
+      src: '/watches/carrera-calibre-16-front.jpg',
+      alt: 'El Carrera Calibre 16 acostado sobre tela oscura, con el brazalete de acero extendido',
+      ancho: 576,
+      alto: 1024,
+    },
+    {
+      src: '/watches/carrera-calibre-16-macro.jpg',
+      alt: 'Esfera negra del Carrera Calibre 16 en primer plano: tres contadores, ventana de día y fecha y bisel taquimétrico',
+      ancho: 768,
+      alto: 1024,
+    },
+    {
+      src: '/watches/carrera-calibre-16-side.jpg',
+      alt: 'Perfil del Carrera Calibre 16 con la corona y los pulsadores del cronógrafo',
+      ancho: 576,
+      alto: 1024,
+    },
+  ],
   fotos: [
     {
       src: '/relojes/carrera-calibre-16/frontal.jpg',
