@@ -15,7 +15,8 @@ export interface ModelStyle {
   // 'navigator': GMT de caja cojín con bisel interno de 24 h y brazalete H (src/three/navigator/); usa `metal`.
   // 'panda': cronógrafo automático bicompax vertical con brazalete de tres eslabones (src/three/panda/); usa `metal` y `firma`.
   // 'bullhead': cronógrafo tonneau con corona y pulsadores a las 12 y brazalete de 5 eslabones (src/three/bullhead/); usa `metal` y `firma`.
-  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator' | 'crono-cojin' | 'panda' | 'bullhead';
+  // 'baikal': cronógrafo manual con fase lunar a las 6, esfera guilloché, fondo transparente y correa de cuero (src/three/baikal/); usa `firma` y `fondoTexto`.
+  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator' | 'crono-cojin' | 'panda' | 'bullhead' | 'baikal';
   /** Caja, bisel, corona, pulsadores, índices y agujas. */
   metal: 'acero' | 'oro';
   /**
