@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { site, whatsappUrl } from '../config/site';
 import { viewerStore } from '../state/viewerStore';
-import { catalogImageOf, consultaWhatsapp, partsFor, realPhotosOf, watchFullName, watchName } from '../watches';
+import { consultaWhatsapp, partsFor, realPhotosOf, watchFullName, watchName } from '../watches';
 import type { WatchData } from '../watches/types';
 import { Contact, WhatsAppIcon } from './Contact';
 import { Hero } from './Hero';
@@ -19,12 +19,11 @@ const resumenSpecs = (w: WatchData, max = 8) =>
 
 /**
  * Página de un reloj, de arriba hacia abajo:
- * 1. imagen de catálogo · 2. banner con la ficha (título, historia, datos, WhatsApp) ·
- * 3. fotos reales · 4. modelo 3D desarmable. Después, el detalle de piezas y la consulta.
+ * 1. banner con la ficha (título, historia, datos, WhatsApp) · 2. fotos reales · 3. modelo 3D desarmable.
+ * Después, el detalle de piezas y la consulta. La foto de catálogo solo se usa en la vitrina.
  */
 export function WatchPage({ watch }: { watch: WatchData }) {
   const mainRef = useRef<HTMLElement>(null);
-  const catalogo = catalogImageOf(watch);
   const reales = realPhotosOf(watch);
   const datos = resumenSpecs(watch);
 
@@ -56,15 +55,8 @@ export function WatchPage({ watch }: { watch: WatchData }) {
 
   return (
     <main id="contenido" ref={mainRef}>
-      {/* 1º Imagen de catálogo */}
-      <section id="catalogo" className="wp-cover" aria-label={`Foto de catálogo del ${watchName(watch)}`}>
-        <figure className="wp-cover__frame">
-          <img src={catalogo.src} alt={catalogo.alt} width={catalogo.ancho} height={catalogo.alto} fetchPriority="high" />
-        </figure>
-      </section>
-
-      {/* 2º Banner con la ficha */}
-      <section id="ficha" className="wp-banner" aria-labelledby="watch-title">
+      {/* 1º Banner con la ficha: es lo primero que se ve, la foto de catálogo queda solo en la vitrina */}
+      <section id="ficha" className={`wp-banner${watch.banner ? '' : ' wp-banner--sin-imagen'}`} aria-labelledby="watch-title">
         {watch.banner && (
           <figure className="wp-banner__media">
             <img src={watch.banner.src} alt={watch.banner.alt} width={watch.banner.ancho} height={watch.banner.alto} loading="lazy" />
@@ -113,7 +105,7 @@ export function WatchPage({ watch }: { watch: WatchData }) {
         </div>
       </section>
 
-      {/* 3º Fotos reales */}
+      {/* 2º Fotos reales */}
       {reales.length > 0 && (
         <section id="pieza-real" className="section real" aria-labelledby="real-title">
           <div className="section__intro">
@@ -135,7 +127,7 @@ export function WatchPage({ watch }: { watch: WatchData }) {
         </section>
       )}
 
-      {/* 4º Modelo 3D desarmable: se arma recién cuando está cerca de la pantalla */}
+      {/* 3º Modelo 3D desarmable: se arma recién cuando está cerca de la pantalla */}
       <LazyMount id="pieza">
         <Hero
           marca={watch.marca}

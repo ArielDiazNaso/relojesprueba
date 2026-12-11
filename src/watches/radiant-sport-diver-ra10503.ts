@@ -77,6 +77,8 @@ export const radiantSportDiver: WatchData = {
     'Lo completa una correa de caucho integrada a la caja.',
   ],
   estado: '',
+  catalogImage: { src: '/relojes/radiant-sport-diver-ra10503/catalogo.jpg', alt: 'Radiant RA10503 de frente: caja cojín de acero cepillado, esfera azul con arco amarillo y correa de caucho negra', ancho: 864, alto: 1152 },
+  banner: { src: '/relojes/radiant-sport-diver-ra10503/banner.jpg', alt: 'Radiant RA10503 Automatic sobre pizarra junto a su tapa trasera', ancho: 1344, alto: 756 },
   fotos: [
     {
       src: `${DIR}/estudio-frontal.svg`,

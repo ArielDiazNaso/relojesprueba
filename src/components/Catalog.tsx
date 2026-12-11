@@ -18,10 +18,14 @@ export function Catalog() {
           const img = catalogImageOf(w);
           return (
             <li key={w.slug}>
-              <a className="tile" href={watchHref(w.slug)} onClick={onNavClick} aria-label={`Ver el ${watchName(w)}`}>
+              <a className="tile" href={watchHref(w.slug)} onClick={onNavClick} title={`Ver el ${watchName(w)}`}>
                 <img src={img.src} alt={img.alt} width={img.ancho} height={img.alto} loading="lazy" />
-                <span className="tile__name" aria-hidden="true">
-                  {watchName(w)}
+                <span className="tile__caption">
+                  <span className="tile__brand">{w.marca}</span>
+                  <span className="tile__name">{w.modelo}</span>
+                  <span className="tile__more" aria-hidden="true">
+                    {w.referencia ? w.referencia : 'Ver la pieza'}
+                  </span>
                 </span>
               </a>
             </li>
