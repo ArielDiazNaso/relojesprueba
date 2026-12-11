@@ -153,5 +153,4 @@ export const seiko61396012: WatchData = {
       ],
     },
   ],
-  mensajeWhatsapp: 'Hola, vi el Seiko Chronograph Automatic 6139-6012 de 1974 en la web y quería hacer una consulta.',
 };

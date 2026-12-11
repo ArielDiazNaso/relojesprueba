@@ -162,5 +162,4 @@ export const citizenBullhead679038: WatchData = {
       ],
     },
   ],
-  mensajeWhatsapp: "Hola, vi el Citizen Chronograph Automatic 'Bullhead' 67-9038 en la web y quería hacer una consulta.",
 };

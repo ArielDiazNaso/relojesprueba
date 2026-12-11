@@ -150,5 +150,4 @@ export const chronometreVintageBicompax: WatchData = {
       ],
     },
   ],
-  mensajeWhatsapp: 'Hola, vi el cronógrafo Chronometre Vintage Bicompax (ca. 1945–1950) en la web y quería hacer una consulta.',
 };

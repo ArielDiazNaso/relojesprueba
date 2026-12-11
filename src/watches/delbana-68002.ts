@@ -120,5 +120,4 @@ export const delbana68002: WatchData = {
       ],
     },
   ],
-  mensajeWhatsapp: 'Hola, vi el cronógrafo Delbana Ref. 68002 en la web y quería hacer una consulta.',
 };

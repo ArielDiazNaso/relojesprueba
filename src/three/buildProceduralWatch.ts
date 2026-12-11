@@ -17,6 +17,7 @@ import { buildCushionWatch } from './cojin/buildCushionWatch';
 import { buildCronoCojinWatch } from './cronoCojin/buildCronoCojin';
 import { buildPandaChrono } from './panda/buildPandaChrono';
 import { buildBullheadChrono } from './bullhead/buildBullheadChrono';
+import { buildOrisDress } from './oris/buildOrisDress';
 import { buildBaikalChrono } from './baikal/buildBaikalChrono';
 import type { ExplodeNode, PartAnchor, WatchModel } from './types';
 
@@ -38,6 +39,7 @@ export function buildProceduralWatch(opts: {
   if (style.forma === 'crono-cojin') return buildCronoCojinWatch({ ...opts, style });
   if (style.forma === 'panda') return buildPandaChrono({ ...opts, style });
   if (style.forma === 'bullhead') return buildBullheadChrono({ ...opts, style });
+  if (style.forma === 'oris') return buildOrisDress({ ...opts, style });
   if (style.forma === 'baikal') return buildBaikalChrono({ maxAnisotropy: opts.maxAnisotropy, style });
   const inMetal = <T,>(build: () => T) => withMetal(style.metal, build);
   const root = new Group();

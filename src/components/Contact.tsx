@@ -1,58 +1,26 @@
-import { useState, type FormEvent } from 'react';
 import { site, whatsappUrl } from '../config/site';
 
-const MOTIVOS = ['Quiero este reloj', 'Reparación o service', 'Tasación', 'Otra consulta'] as const;
-
 interface Props {
-  /** Nombre del reloj de la página, para que el mensaje llegue con contexto. */
+  /** Nombre y referencia del reloj de la página, tal como llegan en el mensaje. */
   pieza: string;
-  mensajeWhatsapp: string;
+  /** Mensaje prearmado con el que se abre WhatsApp. */
+  mensaje: string;
 }
 
-interface Errors {
-  nombre?: string;
-  mensaje?: string;
+/** Ícono de WhatsApp en trazo simple, toma el color del texto del botón. */
+export function WhatsAppIcon() {
+  return (
+    <svg className="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3Z"
+      />
+    </svg>
+  );
 }
 
-/**
- * Consulta rápida: el formulario arma el mensaje y abre WhatsApp con el texto listo para enviar.
- * No necesita servidor.
- */
-export function Contact({ pieza, mensajeWhatsapp }: Props) {
-  const [errors, setErrors] = useState<Errors>({});
-  const [sentUrl, setSentUrl] = useState<string | null>(null);
-
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const nombre = String(data.get('nombre') ?? '').trim();
-    const motivo = String(data.get('motivo') ?? MOTIVOS[0]);
-    const reloj = String(data.get('reloj') ?? '').trim();
-    const mensaje = String(data.get('mensaje') ?? '').trim();
-
-    const next: Errors = {};
-    if (!nombre) next.nombre = 'Escribí tu nombre para saber cómo llamarte.';
-    if (mensaje.length < 5) next.mensaje = 'Contanos en una línea qué necesitás.';
-    setErrors(next);
-    if (Object.keys(next).length > 0) {
-      const first = e.currentTarget.querySelector<HTMLElement>(`[name="${Object.keys(next)[0]}"]`);
-      first?.focus();
-      return;
-    }
-
-    const texto = [
-      `Hola, soy ${nombre}.`,
-      `Motivo: ${motivo === MOTIVOS[0] ? `${motivo} (${pieza})` : motivo}.`,
-      reloj ? `Reloj: ${reloj}.` : '',
-      mensaje,
-    ]
-      .filter(Boolean)
-      .join('\n');
-    const url = whatsappUrl(texto);
-    setSentUrl(url);
-    window.open(url, '_blank', 'noopener');
-  };
-
+/** Consulta directa: un solo botón que abre WhatsApp con el reloj ya nombrado en el mensaje. */
+export function Contact({ pieza, mensaje }: Props) {
   return (
     <section id="consulta" className="section contact" aria-labelledby="contact-title">
       <div className="contact__intro">
@@ -60,13 +28,9 @@ export function Contact({ pieza, mensajeWhatsapp }: Props) {
           Consultanos por esta pieza
         </h2>
         <p className="section__lead">
-          Respondemos por WhatsApp. Podés preguntar por el estado, coordinar para verlo en el local o consultar por tu
-          propio reloj.
+          Respondemos por WhatsApp. Podés preguntar por el estado, el precio o coordinar para verlo en el local.
         </p>
-        <a className="btn btn--accent btn--large" href={whatsappUrl(mensajeWhatsapp)} target="_blank" rel="noopener noreferrer">
-          Escribir por WhatsApp
-        </a>
-        {(site.direccion || site.horario || site.email) && (
+        {(site.direccion || site.horario) && (
           <dl className="contact__info">
             {site.direccion && (
               <div>
@@ -80,76 +44,19 @@ export function Contact({ pieza, mensajeWhatsapp }: Props) {
                 <dd>{site.horario}</dd>
               </div>
             )}
-            {site.email && (
-              <div>
-                <dt>Correo</dt>
-                <dd>
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
-                </dd>
-              </div>
-            )}
           </dl>
         )}
       </div>
 
-      <form className="form" onSubmit={onSubmit} noValidate>
-        <div className="field">
-          <label htmlFor="f-nombre">Nombre</label>
-          <input
-            id="f-nombre"
-            name="nombre"
-            autoComplete="name"
-            aria-invalid={Boolean(errors.nombre)}
-            aria-describedby={errors.nombre ? 'e-nombre' : undefined}
-          />
-          {errors.nombre && (
-            <p id="e-nombre" className="field__error">
-              {errors.nombre}
-            </p>
-          )}
-        </div>
-        <div className="field">
-          <label htmlFor="f-motivo">Motivo</label>
-          <select id="f-motivo" name="motivo" defaultValue={MOTIVOS[0]}>
-            {MOTIVOS.map((m) => (
-              <option key={m}>{m}</option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor="f-reloj">
-            Tu reloj <span className="field__optional">(opcional)</span>
-          </label>
-          <input id="f-reloj" name="reloj" placeholder="Marca y modelo, si lo sabés" />
-        </div>
-        <div className="field">
-          <label htmlFor="f-mensaje">Mensaje</label>
-          <textarea
-            id="f-mensaje"
-            name="mensaje"
-            rows={4}
-            aria-invalid={Boolean(errors.mensaje)}
-            aria-describedby={errors.mensaje ? 'e-mensaje' : undefined}
-          />
-          {errors.mensaje && (
-            <p id="e-mensaje" className="field__error">
-              {errors.mensaje}
-            </p>
-          )}
-        </div>
-        <button type="submit" className="btn btn--accent">
-          Enviar por WhatsApp
-        </button>
-        {sentUrl && (
-          <p className="form__status" role="status">
-            Abrimos WhatsApp con tu consulta.{' '}
-            <a href={sentUrl} target="_blank" rel="noopener noreferrer">
-              Si no se abrió, tocá acá
-            </a>
-            .
-          </p>
-        )}
-      </form>
+      <div className="contact__card">
+        <p className="contact__label">Consulta directa</p>
+        <p className="contact__piece">{pieza}</p>
+        <a className="btn btn--wa btn--large" href={whatsappUrl(mensaje)} target="_blank" rel="noopener noreferrer">
+          <WhatsAppIcon />
+          Consultar por WhatsApp
+        </a>
+        <p className="contact__note">Se abre WhatsApp con este mensaje listo para enviar: «{mensaje}»</p>
+      </div>
     </section>
   );
 }

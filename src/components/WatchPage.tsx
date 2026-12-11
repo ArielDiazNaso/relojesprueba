@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { site, whatsappUrl } from '../config/site';
 import { viewerStore } from '../state/viewerStore';
-import { partsFor, watchName } from '../watches';
+import { consultaWhatsapp, partsFor, watchFullName, watchName } from '../watches';
 import type { WatchData } from '../watches/types';
-import { Contact } from './Contact';
+import { Contact, WhatsAppIcon } from './Contact';
 import { Hero } from './Hero';
 import { Specs } from './Specs';
 
@@ -75,11 +75,12 @@ export function WatchPage({ watch }: { watch: WatchData }) {
           {watch.referencia && <p className="watch-meta">Ref. {watch.referencia}</p>}
           <div className="watch__actions">
             <a
-              className="btn btn--accent btn--large"
-              href={whatsappUrl(watch.mensajeWhatsapp)}
+              className="btn btn--wa btn--large"
+              href={whatsappUrl(consultaWhatsapp(watch))}
               target="_blank"
               rel="noopener noreferrer"
             >
+              <WhatsAppIcon />
               Consultar por WhatsApp
             </a>
           </div>
@@ -108,7 +109,7 @@ export function WatchPage({ watch }: { watch: WatchData }) {
       )}
 
       <Specs specs={watch.specs} />
-      <Contact pieza={watchName(watch)} mensajeWhatsapp={watch.mensajeWhatsapp} />
+      <Contact pieza={watchFullName(watch)} mensaje={consultaWhatsapp(watch)} />
     </main>
   );
 }

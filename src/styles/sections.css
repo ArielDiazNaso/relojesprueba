@@ -376,9 +376,6 @@
   gap: 3rem clamp(2rem, 6vw, 6rem);
   align-items: start;
 }
-.contact__intro .btn {
-  margin-top: 2rem;
-}
 .contact__info {
   margin: 2.5rem 0 0;
   display: grid;
@@ -393,83 +390,61 @@
   margin: 0;
 }
 
-.form {
+.contact__card {
   display: grid;
-  gap: 1.15rem;
-  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  gap: 1rem;
+  justify-items: start;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
   border: 1px solid var(--linea-fuerte);
   border-radius: 10px;
-  background: var(--grafito);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(214, 160, 74, 0.09), transparent 60%),
+    var(--grafito);
 }
-.field {
-  display: grid;
-  gap: 0.4rem;
-}
-.field label {
-  font-family: var(--mono);
-  font-size: var(--t-sm);
-  color: var(--acero);
-}
-.field__optional {
-  color: var(--acero-tenue);
-}
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  min-height: 2.9rem;
-  padding: 0.6rem 0.8rem;
-  border: 1px solid var(--linea-fuerte);
-  border-radius: 6px;
-  background: var(--laca);
-  font-size: 1rem;
-  line-height: 1.4;
-}
-.field select {
-  appearance: none;
-  background-image:
-    linear-gradient(45deg, transparent 50%, var(--acero) 50%),
-    linear-gradient(135deg, var(--acero) 50%, transparent 50%);
-  background-position:
-    calc(100% - 18px) 55%,
-    calc(100% - 13px) 55%;
-  background-size: 5px 5px;
-  background-repeat: no-repeat;
-  padding-right: 2rem;
-}
-.field textarea {
-  resize: vertical;
-}
-.field input::placeholder,
-.field textarea::placeholder {
-  color: var(--acero-tenue);
-}
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  border-color: var(--acero);
-}
-.field [aria-invalid='true'] {
-  border-color: var(--rojo);
-}
-.field__error {
+.contact__label {
   margin: 0;
   font-family: var(--mono);
   font-size: var(--t-xs);
-  color: #f0857f;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ambar, #d6a04a);
 }
-.form .btn {
-  justify-self: start;
+.contact__piece {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif, 'Bodoni Moda', serif);
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
+  line-height: 1.2;
+  color: var(--marfil);
 }
-.form__status {
+.contact__note {
   margin: 0;
   font-family: var(--mono);
-  font-size: var(--t-sm);
-  color: var(--acero);
+  font-size: var(--t-xs);
+  line-height: 1.6;
+  color: var(--acero-tenue);
+}
+.btn--wa {
+  border-color: #1f9d55;
+  background: linear-gradient(180deg, #25b864, #1c8f4d);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 10px 30px -14px rgba(37, 184, 100, 0.7);
+}
+.btn--wa:hover {
+  border-color: #2fd37a;
+  background: linear-gradient(180deg, #2bc970, #1f9d55);
+}
+.wa-icon {
+  width: 1.35em;
+  height: 1.35em;
+  flex: none;
 }
 
 @media (max-width: 860px) {
   .contact {
     grid-template-columns: 1fr;
   }
+}
+.contact__card .btn--wa {
+  width: 100%;
 }

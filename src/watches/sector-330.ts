@@ -127,5 +127,4 @@ export const sector330: WatchData = {
       ],
     },
   ],
-  mensajeWhatsapp: 'Hola, vi el Sector 330 Diver / Sport en la web y quería hacer una consulta.',
 };

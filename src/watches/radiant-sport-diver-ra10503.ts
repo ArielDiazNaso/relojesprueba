@@ -129,5 +129,4 @@ export const radiantSportDiver: WatchData = {
       ],
     },
   ],
-  mensajeWhatsapp: 'Hola, vi el Radiant Sport Diver (RA10503) en la web y quería hacer una consulta.',
 };

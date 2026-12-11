@@ -154,5 +154,4 @@ export const seiko61388020Panda: WatchData = {
       ],
     },
   ],
-  mensajeWhatsapp: "Hola, vi el Seiko Chronograph Automatic 'Panda' 6138-8020 en la web y quería hacer una consulta.",
 };

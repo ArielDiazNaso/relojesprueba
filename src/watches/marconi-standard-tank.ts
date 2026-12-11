@@ -128,5 +128,4 @@ export const marconiStandardTank: WatchData = {
       ],
     },
   ],
-  mensajeWhatsapp: 'Hola, vi el Marconi Standard Tank Vintage (ca. 1925–1930) en la web y quería hacer una consulta.',
 };

@@ -39,7 +39,7 @@ type XY = readonly [number, number];
 
 /* ---------- Utilidades de forma ---------- */
 
-function extrude(shapes: Shape | Shape[], z0: number, z1: number, b: number, material: Material | Material[], segments = 2): Mesh {
+export function extrude(shapes: Shape | Shape[], z0: number, z1: number, b: number, material: Material | Material[], segments = 2): Mesh {
   const geo = new ExtrudeGeometry(shapes, {
     depth: Math.max(0.01, z1 - z0 - 2 * b),
     bevelEnabled: b > 0,
@@ -52,7 +52,7 @@ function extrude(shapes: Shape | Shape[], z0: number, z1: number, b: number, mat
   return new Mesh(geo, material);
 }
 
-function capsule(a: XY, b: XY, r: number): Shape {
+export function capsule(a: XY, b: XY, r: number): Shape {
   const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
   const s = new Shape();
   s.absarc(b[0], b[1], r, ang - Math.PI / 2, ang + Math.PI / 2, false);
@@ -61,7 +61,7 @@ function capsule(a: XY, b: XY, r: number): Shape {
   return s;
 }
 
-function roundRect<T extends Path>(p: T, hw: number, hh: number, r: number): T {
+export function roundRect<T extends Path>(p: T, hw: number, hh: number, r: number): T {
   p.moveTo(-hw + r, -hh);
   p.lineTo(hw - r, -hh);
   p.quadraticCurveTo(hw, -hh, hw, -hh + r);
@@ -75,7 +75,7 @@ function roundRect<T extends Path>(p: T, hw: number, hh: number, r: number): T {
 }
 
 /** Cilindro a lo largo de X. */
-function barX(x0: number, x1: number, r: number, y: number, z: number, material: Material, segments = 32): Mesh {
+export function barX(x0: number, x1: number, r: number, y: number, z: number, material: Material, segments = 32): Mesh {
   const m = new Mesh(new CylinderGeometry(r, r, x1 - x0, segments), material);
   m.rotation.z = -Math.PI / 2;
   m.position.set((x0 + x1) / 2, y, z);
@@ -83,7 +83,7 @@ function barX(x0: number, x1: number, r: number, y: number, z: number, material:
 }
 
 /** Disco plano (eje Z) entre z0 y z1. */
-function disc(r: number, x: number, y: number, z0: number, z1: number, material: Material | Material[], segments = 48): Mesh {
+export function disc(r: number, x: number, y: number, z0: number, z1: number, material: Material | Material[], segments = 48): Mesh {
   const m = new Mesh(new CylinderGeometry(r, r, Math.abs(z1 - z0), segments), material);
   m.rotation.x = Math.PI / 2;
   m.position.set(x, y, (z0 + z1) / 2);
@@ -99,7 +99,7 @@ function planarUV(geo: BufferGeometry, ox: number, oy: number, R: number) {
 }
 
 /** Contorno de una palanca: sigue un eje con anchos por punto y termina redondeada. */
-function leverShape(spine: XY[], widths: number[]): Shape {
+export function leverShape(spine: XY[], widths: number[]): Shape {
   const n = spine.length;
   const normals = spine.map((_, i) => {
     const a = spine[Math.max(0, i - 1)];
@@ -153,7 +153,7 @@ function yBridgeShape(c: XY, arms: { to: XY; hw: number }[]): Shape {
 
 /* ---------- Materiales propios ---------- */
 
-const plexi = () =>
+export const plexi = () =>
   new MeshPhysicalMaterial({
     color: '#fff7e8',
     metalness: 0,
@@ -172,14 +172,19 @@ const plexi = () =>
 const blued = () =>
   new MeshPhysicalMaterial({ color: '#1f3a86', metalness: 0.7, roughness: 0.24, clearcoat: 0.6, emissive: '#0b1a4d', emissiveIntensity: 0.55 });
 
-const movementSteel = (rough = 0.08) =>
+export const movementSteel = (rough = 0.08) =>
   new MeshPhysicalMaterial({ color: '#e4e7eb', metalness: 1, roughness: rough, clearcoat: 0.3, clearcoatRoughness: 0.05, envMapIntensity: 1.5 });
 
 /* ---------- Caja, asas, tapa ---------- */
 
 /** Asa facetada: prisma con lomo en punta y ranura lateral, barrido a lo largo de una curva que baja hacia la muñeca. */
-function lugGeometry(): BufferGeometry {
-  const { path, width, height } = VC.lug;
+export interface LugSpec {
+  path: readonly (readonly [number, number])[];
+  width: readonly [number, number];
+  height: readonly [number, number];
+}
+export function lugGeometry(spec: LugSpec = VC.lug): BufferGeometry {
+  const { path, width, height } = spec;
   const curve = new CatmullRomCurve3(path.map(([y, z]) => new Vector3(0, y, z)));
   const N = 36;
   const profile = (w: number, h: number): [number, number][] => [
@@ -780,8 +785,13 @@ function buildMovement(maxAnisotropy: number) {
 
 /* ---------- Correa de cuero ---------- */
 
-function strapGeometry(path: readonly XY[], sign: 1 | -1, n = 90): { geo: BufferGeometry; curve: CatmullRomCurve3 } {
-  const { width, endWidth, thickness, tile } = VC.strap;
+export function strapGeometry(
+  path: readonly XY[],
+  sign: 1 | -1,
+  n = 90,
+  dims: { width: number; endWidth: number; thickness: number; tile: number } = VC.strap,
+): { geo: BufferGeometry; curve: CatmullRomCurve3 } {
+  const { width, endWidth, thickness, tile } = dims;
   const curve = new CatmullRomCurve3(path.map(([y, z]) => new Vector3(0, y * sign, z)));
   const len = curve.getLength();
   const pos: number[] = [];

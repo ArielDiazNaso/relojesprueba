@@ -122,5 +122,4 @@ export const carreraSportOrange: WatchData = {
       ],
     },
   ],
-  mensajeWhatsapp: 'Hola, vi el Carrera Sport Chronograph Orange Dial en la web y quería hacer una consulta.',
 };

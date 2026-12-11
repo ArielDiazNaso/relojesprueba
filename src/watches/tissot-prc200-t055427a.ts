@@ -129,5 +129,4 @@ export const tissotPrc200: WatchData = {
       ],
     },
   ],
-  mensajeWhatsapp: 'Hola, vi el Tissot PRC 200 Automatic Chronograph (Ref. T055.427.A) en la web y quería hacer una consulta.',
 };

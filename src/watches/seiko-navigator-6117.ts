@@ -153,5 +153,4 @@ export const seikoNavigator6117: WatchData = {
       ],
     },
   ],
-  mensajeWhatsapp: 'Hola, vi el Seiko Navigator Timer GMT 6117-6410 de 1970 en la web y quería hacer una consulta.',
 };

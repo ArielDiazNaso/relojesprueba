@@ -90,5 +90,4 @@ export const carreraCalibre16: WatchData = {
       ],
     },
   ],
-  mensajeWhatsapp: 'Hola, vi el TAG Heuer Carrera Calibre 16 en la web y quería hacer una consulta.',
 };

@@ -3,7 +3,7 @@ import { MilitariaPage } from './components/MilitariaPage';
 import { SiteFooter, SiteHeader } from './components/SiteChrome';
 import { WatchPage } from './components/WatchPage';
 import { MILITARIA, militariaHref, useCollection, useWatchSlug } from './router';
-import { findWatch } from './watches';
+import { consultaWhatsapp, findWatch } from './watches';
 
 const WATCH_NAV = [
   { href: '#fotos', label: 'Fotos e historia' },
@@ -41,7 +41,7 @@ export function App() {
       <SiteHeader
         key={`header-${page}`}
         nav={watch ? WATCH_NAV : militaria ? MILITARIA_NAV : HOME_NAV}
-        mensajeWhatsapp={watch?.mensajeWhatsapp}
+        mensajeWhatsapp={watch ? consultaWhatsapp(watch) : undefined}
         back={Boolean(watch) || militaria}
         backHref={militaria ? '/' : undefined}
         backLabel={militaria ? 'Inicio' : undefined}

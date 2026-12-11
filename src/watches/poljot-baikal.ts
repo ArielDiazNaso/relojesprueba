@@ -162,5 +162,4 @@ export const poljotBaikal: WatchData = {
       ],
     },
   ],
-  mensajeWhatsapp: 'Hola, quiero consultar por el Poljot International Baikal Cronógrafo & Fase Lunar (Made in Germany) que vi en la web de La Máquina del Tiempo.',
 };
