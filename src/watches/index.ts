@@ -13,10 +13,11 @@ import { radiantSportDiver } from './radiant-sport-diver-ra10503';
 import { tissotPrc200 } from './tissot-prc200-t055427a';
 import { orisCal641 } from './oris-cal641';
 import { poljotBaikal } from './poljot-baikal';
+import { tagHeuer1500Professional } from './tag-heuer-1500-professional';
 import type { WatchData, WatchPhoto } from './types';
 
 /** Relojes de la vitrina, en el orden en que se muestran. El primero es el destacado. */
-export const WATCHES: WatchData[] = [carreraCalibre16, delbana68002, tissotPrc200, carreraSportOrange, marconiStandardTank, sector330, chronometreVintageBicompax, radiantSportDiver, seikoNavigator6117, seiko61396012, seiko61388020Panda, citizenBullhead679038, orisCal641, poljotBaikal];
+export const WATCHES: WatchData[] = [carreraCalibre16, delbana68002, tissotPrc200, carreraSportOrange, marconiStandardTank, sector330, chronometreVintageBicompax, radiantSportDiver, seikoNavigator6117, seiko61396012, seiko61388020Panda, citizenBullhead679038, orisCal641, poljotBaikal, tagHeuer1500Professional];
 
 export function findWatch(slug: string | null): WatchData | undefined {
   return slug ? WATCHES.find((w) => w.slug === slug) : undefined;

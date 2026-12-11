@@ -17,7 +17,8 @@ export interface ModelStyle {
   // 'bullhead': cronógrafo tonneau con corona y pulsadores a las 12 y brazalete de 5 eslabones (src/three/bullhead/); usa `metal` y `firma`.
   // 'oris': reloj de vestir de tres agujas con segundero a las 6, esfera bitono y calibre manual en capas (src/three/oris/); usa `firma`.
   // 'baikal': cronógrafo manual con fase lunar a las 6, esfera guilloché, fondo transparente y correa de cuero (src/three/baikal/); usa `firma` y `fondoTexto`.
-  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator' | 'crono-cojin' | 'panda' | 'bullhead' | 'oris' | 'baikal';
+  // 'tag1500': buzo de cuarzo de los noventa con bisel de seis pestañas, esfera crema, agujas Mercedes, calibre en cinco capas y brazalete (src/three/tag1500/); usa `firma`.
+  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator' | 'crono-cojin' | 'panda' | 'bullhead' | 'oris' | 'baikal' | 'tag1500';
   /** Caja, bisel, corona, pulsadores, índices y agujas. */
   metal: 'acero' | 'oro';
   /**

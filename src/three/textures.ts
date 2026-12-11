@@ -19,7 +19,7 @@ const INK = '#e9e6de';
 const INK_SOFT = 'rgba(233, 230, 222, 0.55)';
 const RED = '#c2362f';
 
-function canvas(size: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
+export function canvas(size: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const ctx = c.getContext('2d');
@@ -27,7 +27,7 @@ function canvas(size: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
   return [c, ctx];
 }
 
-function finish(c: HTMLCanvasElement, maxAnisotropy: number, color = true, repeat = false): Texture {
+export function finish(c: HTMLCanvasElement, maxAnisotropy: number, color = true, repeat = false): Texture {
   const t = new CanvasTexture(c);
   if (color) t.colorSpace = SRGBColorSpace;
   t.anisotropy = maxAnisotropy;
@@ -37,7 +37,7 @@ function finish(c: HTMLCanvasElement, maxAnisotropy: number, color = true, repea
 }
 
 /** Escribe texto siguiendo un arco, centrado en `angle` (radianes desde las 12, horario). */
-function arcText(
+export function arcText(
   ctx: CanvasRenderingContext2D,
   text: string,
   radius: number,
