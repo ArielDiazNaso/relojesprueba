@@ -71,6 +71,8 @@ export const orisCal641: WatchData = {
     'Lo impulsa el histórico calibre mecánico de cuerda manual Oris Cal. 641.',
   ],
   estado: '',
+  catalogImage: { src: '/relojes/oris-cal641/catalogo.jpg', alt: 'Oris Vintage Dress Watch de frente: esfera crema con rombos dorados y correa de cuero marrón', ancho: 864, alto: 1152 },
+  banner: { src: '/relojes/oris-cal641/banner.jpg', alt: 'Oris 17 Jewels Swiss Made con el calibre a la vista', ancho: 1344, alto: 756 },
   fotos: [
     {
       src: `${DIR}/oris-cal641-macro.jpg`,
@@ -87,14 +89,6 @@ export const orisCal641: WatchData = {
     {
       src: `${DIR}/oris-cal641-movement.jpg`,
       alt: 'Calibre Oris 641 con la tapa abierta: puentes cepillados grabados ORIS WATCH Co SWISS, volante con rubí y aro de latón',
-      ancho: 900,
-      alto: 1600,
-    },
-  ],
-  fotosReales: [
-    {
-      src: `${DIR}/oris-cal641-movement.jpg`,
-      alt: 'La máquina abierta: calibre Oris 641 de cuerda manual, 7 rubíes, con su tren dorado entre los puentes',
       ancho: 900,
       alto: 1600,
     },

@@ -21,6 +21,8 @@ export const carreraCalibre16: WatchData = {
     'El Calibre 16 mantiene esa idea con un movimiento automático suizo de cronógrafo y la ventana de día y fecha a las 3.',
   ],
   estado: '',
+  // Fotos que no son de la pieza real (render / estudio): no se muestran en "La pieza real"
+  realPhotos: [],
   fotos: [
     {
       src: '/relojes/carrera-calibre-16/frontal.jpg',

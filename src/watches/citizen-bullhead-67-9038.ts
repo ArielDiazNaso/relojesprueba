@@ -73,6 +73,7 @@ export const citizenBullhead679038: WatchData = {
     'Lo mueve el calibre Citizen 8110A de alta frecuencia (28.800 alt/h), con 23 rubíes, rueda de pilares y función flyback. Combina una esfera plateada de alto contraste con detalles en naranja y día y fecha apilados.',
   ],
   estado: '',
+  catalogImage: { src: '/relojes/citizen-bullhead-67-9038/catalogo.jpg', alt: 'Citizen Bullhead 67-9038 de frente: caja tonneau de acero con pulsadores arriba, esfera plateada y brazalete', ancho: 864, alto: 1152 },
   fotos: [
     {
       src: `${DIR}/citizen-bullhead-67-9038-front.jpg`,

@@ -6,7 +6,9 @@ import { MILITARIA, militariaHref, useCollection, useWatchSlug } from './router'
 import { consultaWhatsapp, findWatch } from './watches';
 
 const WATCH_NAV = [
-  { href: '#fotos', label: 'Fotos e historia' },
+  { href: '#ficha', label: 'La pieza' },
+  { href: '#pieza-real', label: 'Fotos reales' },
+  { href: '#pieza', label: 'Modelo 3D' },
   { href: '#especificaciones', label: 'Especificaciones' },
   { href: '#consulta', label: 'Consulta' },
 ];

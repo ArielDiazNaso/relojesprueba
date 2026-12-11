@@ -7,7 +7,7 @@ import type { WatchData } from './types';
  * FOTOS PENDIENTES: hoy `fotos` apunta a placeholders oscuros (.svg) en /public/relojes/carrera-sport-orange/.
  * Para poner las reales, guardá cada foto en esa carpeta con el mismo nombre y extensión .jpg
  * (estudio-frontal.jpg, estudio-perfil.jpg), cambiá `.svg` por `.jpg` acá abajo y actualizá ancho y alto.
- * Las tomas sin retocar van en `fotosReales` (ver tissot-prc200-t055427a.ts).
+ * Las tomas sin retocar van en `realPhotos` (ver tissot-prc200-t055427a.ts).
  */
 const DIR = '/relojes/carrera-sport-orange';
 
@@ -67,6 +67,8 @@ export const carreraSportOrange: WatchData = {
     'Adentro late un movimiento de cuarzo suizo con cronógrafo, día de la semana y fecha.',
   ],
   estado: '',
+  catalogImage: { src: '/relojes/carrera-sport-orange/catalogo.jpg', alt: 'Carrera Sport Chronograph con esfera naranja, caja de acero y correa de caucho gris', ancho: 864, alto: 1152 },
+  banner: { src: '/relojes/carrera-sport-orange/banner.jpg', alt: 'Carrera Sport Chronograph sobre pizarra junto a su tapa grabada', ancho: 1344, alto: 756 },
   fotos: [
     {
       src: `${DIR}/estudio-frontal.svg`,

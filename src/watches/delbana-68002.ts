@@ -64,6 +64,8 @@ export const delbana68002: WatchData = {
     'Adentro late un calibre mecánico de cuerda manual con rubíes y sistema antigolpes Incabloc.',
   ],
   estado: '',
+  // Fotos que no son de la pieza real (render / estudio): no se muestran en "La pieza real"
+  realPhotos: [],
   fotos: [
     {
       src: '/relojes/delbana-68002/frontal.jpg',

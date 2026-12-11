@@ -13,7 +13,7 @@ import { radiantSportDiver } from './radiant-sport-diver-ra10503';
 import { tissotPrc200 } from './tissot-prc200-t055427a';
 import { orisCal641 } from './oris-cal641';
 import { poljotBaikal } from './poljot-baikal';
-import type { WatchData } from './types';
+import type { WatchData, WatchPhoto } from './types';
 
 /** Relojes de la vitrina, en el orden en que se muestran. El primero es el destacado. */
 export const WATCHES: WatchData[] = [carreraCalibre16, delbana68002, tissotPrc200, carreraSportOrange, marconiStandardTank, sector330, chronometreVintageBicompax, radiantSportDiver, seikoNavigator6117, seiko61396012, seiko61388020Panda, citizenBullhead679038, orisCal641, poljotBaikal];
@@ -26,6 +26,13 @@ export const watchName = (w: WatchData) => `${w.marca} ${w.modelo}`;
 
 /** Nombre con la referencia entre paréntesis, tal como se nombra en la consulta. */
 export const watchFullName = (w: WatchData) => (w.referencia && !w.modelo.includes(w.referencia) ? `${watchName(w)} (${w.referencia})` : watchName(w));
+
+/** Imagen de la grilla de la vitrina: la de catálogo o, mientras no esté, la primera foto de la ficha. */
+export const catalogImageOf = (w: WatchData): WatchPhoto => w.catalogImage ?? w.fotos[0];
+
+/** Fotos para "La pieza real": las cargadas en `realPhotos` o, si no hay, las reales que ya estaban en `fotos`. */
+export const realPhotosOf = (w: WatchData): WatchPhoto[] =>
+  w.realPhotos ?? w.fotos.filter((f) => !f.src.endsWith('.svg') && f.src !== w.catalogImage?.src);
 
 /** Mensaje prearmado de WhatsApp: el mismo formato para todos los relojes. */
 export const consultaWhatsapp = (w: WatchData) =>

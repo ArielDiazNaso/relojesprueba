@@ -76,6 +76,8 @@ export const poljotBaikal: WatchData = {
     'Su esfera guilloché plateada, con numerales romanos, subesferas simétricas y fase lunar a las 6, se complementa con un fondo transparente que exhibe la maquinaria dorada con tornillos azulados y rueda de pilares.',
   ],
   estado: '',
+  catalogImage: { src: '/relojes/poljot-baikal/catalogo.jpg', alt: 'Poljot International Baikal de frente: esfera blanca con números romanos, fase lunar y correa marrón', ancho: 864, alto: 1152 },
+  banner: { src: '/relojes/poljot-baikal/banner.jpg', alt: 'Poljot International Baikal Chronograph junto a su fondo con calibre a la vista', ancho: 1344, alto: 756 },
   fotos: [
     {
       src: `${DIR}/poljot-baikal-front.jpg`,

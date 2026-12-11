@@ -12,7 +12,7 @@ export interface WatchPhoto {
 /**
  * Todo lo que define la página de un reloj. Para sumar otro reloj:
  * 1. Copiá `carrera-calibre-16.ts` con otro nombre y cambiá los datos.
- * 2. Poné sus fotos en /public/relojes/<slug>/.
+ * 2. Poné sus fotos en /public/relojes/<slug>/: catalogo.jpg (grilla), banner.jpg (cabecera) y las reales.
  * 3. Agregalo a la lista de `index.ts`.
  */
 export interface WatchData {
@@ -36,9 +36,16 @@ export interface WatchData {
   historia: string[];
   /** Estado y trabajo de taller. Si está vacío no se muestra. */
   estado?: string;
-  /** La primera es la principal (tarjeta del catálogo y primera vista). */
+  /** Foto limpia de catálogo (vertical 3:4 recomendado): es lo único que se ve en la grilla de la vitrina. Si falta, se usa `fotos[0]`. */
+  catalogImage?: WatchPhoto;
+  /** Banner horizontal (16:9 recomendado) que abre la ficha del reloj. Si falta, la ficha arranca con el texto. */
+  banner?: WatchPhoto;
+  /** Fotos de estudio o de archivo. La primera es el respaldo de `catalogImage`. */
   fotos: WatchPhoto[];
-  /** Tomas reales sin editar (fondo, corona, esfera en ángulo). Se muestran en "La pieza real". */
-  fotosReales?: WatchPhoto[];
+  /**
+   * Fotos reales de la pieza (galería "La pieza real"). Si falta, se usan las de `fotos` que no sean
+   * la imagen de catálogo ni un .svg de relleno. Con `[]` la sección no se muestra.
+   */
+  realPhotos?: WatchPhoto[];
   specs: SpecGroup[];
 }

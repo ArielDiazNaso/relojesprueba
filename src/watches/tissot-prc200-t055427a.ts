@@ -67,6 +67,8 @@ export const tissotPrc200: WatchData = {
     'Por el fondo transparente se ve el rotor negro firmado, y adelante lo protege un cristal de zafiro.',
   ],
   estado: '',
+  catalogImage: { src: '/relojes/tissot-prc200-t055427a/catalogo.jpg', alt: 'Tissot PRC 200 Automatic Chronograph de frente: esfera blanca con tres contadores y correa de cuero marrón', ancho: 864, alto: 1152 },
+  banner: { src: '/relojes/tissot-prc200-t055427a/banner.jpg', alt: 'Tissot PRC 200 sobre pizarra oscura con la leyenda 1853 Automatic', ancho: 1344, alto: 756 },
   fotos: [
     {
       src: `${DIR}/estudio-frontal.jpg`,
@@ -81,7 +83,7 @@ export const tissotPrc200: WatchData = {
       alto: 1312,
     },
   ],
-  fotosReales: [
+  realPhotos: [
     { src: `${DIR}/real-fondo-rotor.jpg`, alt: 'Fondo visto con el rotor negro firmado', ancho: 900, alto: 1600 },
     { src: `${DIR}/real-fondo-caja.jpg`, alt: 'Detalle del fondo transparente y la caja de acero', ancho: 900, alto: 1600 },
     { src: `${DIR}/real-corona.jpg`, alt: 'Corona roscada firmada con la T y pulsadores', ancho: 1600, alto: 900 },

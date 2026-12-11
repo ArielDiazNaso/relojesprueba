@@ -71,6 +71,8 @@ export const marconiStandardTank: WatchData = {
     'Adentro trabaja un calibre mecánico suizo de cuerda manual y 15 rubíes.',
   ],
   estado: '',
+  catalogImage: { src: '/relojes/marconi-standard-tank/catalogo.jpg', alt: 'Marconi Standard de frente: caja tank dorada, esfera crema con números art déco y correa negra', ancho: 864, alto: 1152 },
+  banner: { src: '/relojes/marconi-standard-tank/banner.jpg', alt: 'Marconi Standard Swiss Made con la tapa abierta mostrando el calibre', ancho: 1344, alto: 756 },
   fotos: [
     {
       src: `${DIR}/estudio-frontal.svg`,

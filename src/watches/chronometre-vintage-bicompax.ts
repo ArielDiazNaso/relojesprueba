@@ -74,6 +74,8 @@ export const chronometreVintageBicompax: WatchData = {
     'Todo queda cerrado bajo una tapa de acero (Fond Acier) con su grabado original.',
   ],
   estado: '',
+  catalogImage: { src: '/relojes/chronometre-vintage-bicompax/catalogo.jpg', alt: 'Chronometre Vintage Bicompax: caja de oro con asas facetadas, esfera crema con dos contadores y correa de cocodrilo marrón', ancho: 864, alto: 1152 },
+  banner: { src: '/relojes/chronometre-vintage-bicompax/banner.jpg', alt: 'Chronometre Vintage Bicompax sobre pizarra junto al calibre abierto y la tapa de acero', ancho: 1344, alto: 756 },
   fotos: [
     {
       src: `${DIR}/chronometre-vintage-front.jpg`,
@@ -84,14 +86,6 @@ export const chronometreVintageBicompax: WatchData = {
     {
       src: `${DIR}/chronometre-vintage-movement.jpg`,
       alt: 'Calibre del Chronometre Vintage Bicompax a la vista: puente en Y cepillado, rubíes, volante con regulador F/S y palancas de acero del cronógrafo',
-      ancho: 900,
-      alto: 1600,
-    },
-  ],
-  fotosReales: [
-    {
-      src: `${DIR}/chronometre-vintage-movement.jpg`,
-      alt: 'El calibre de rueda de pilares con la caja abierta: tren dorado, puente en Y y palancas pulidas',
       ancho: 900,
       alto: 1600,
     },

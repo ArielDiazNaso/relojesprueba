@@ -69,6 +69,8 @@ export const seiko61396012: WatchData = {
     'Su caja tipo cojín de acero cepillado enmarca una esfera champagne radial con taquímetro negro, contador de 30 minutos a las 6 y doble calendario bilingüe.',
   ],
   estado: '',
+  catalogImage: { src: '/relojes/seiko-6139-6012/catalogo.jpg', alt: 'Seiko Chronograph Automatic 6139 de frente: esfera champagne, contadores azules y correa NATO amarilla y negra', ancho: 864, alto: 1152 },
+  banner: { src: '/relojes/seiko-6139-6012/banner.jpg', alt: 'Seiko Chronograph Automatic 6139 sobre pizarra con correa NATO', ancho: 1344, alto: 756 },
   fotos: [
     {
       src: `${DIR}/seiko-6139-6012-front.jpg`,

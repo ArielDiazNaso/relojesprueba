@@ -73,6 +73,7 @@ export const seikoNavigator6117: WatchData = {
     'El bisel interno giratorio, bicolor rojo y azul, permite seguir una segunda zona horaria de un vistazo.',
   ],
   estado: '',
+  banner: { src: '/relojes/seiko-navigator-6117/banner.jpg', alt: 'Seiko Navigator Timer sobre pizarra con su tapa trasera', ancho: 1344, alto: 756 },
   fotos: [
     {
       src: `${DIR}/seiko-navigator-6117-front.jpg`,

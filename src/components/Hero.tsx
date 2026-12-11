@@ -287,9 +287,9 @@ export function Hero({ marca, modelo, origen, categoria, partes, modelStyle }: H
 
         <div className="hero__copy">
           <p className="hero__brand">{marca}</p>
-          <h1 id="hero-title" className="hero__title">
+          <h2 id="hero-title" className="hero__title">
             {modelo}
-          </h1>
+          </h2>
           <p className="hero__meta">
             <OriginMark origen={origen} />
             <span>{categoria}</span>

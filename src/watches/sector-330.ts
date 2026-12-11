@@ -76,6 +76,8 @@ export const sector330: WatchData = {
     'Lo completa un brazalete metálico articulado con cierre desplegable firmado.',
   ],
   estado: '',
+  catalogImage: { src: '/relojes/sector-330/catalogo.jpg', alt: 'Sector 330 de frente: esfera azul, bisel de acero numerado y brazalete', ancho: 864, alto: 1152 },
+  banner: { src: '/relojes/sector-330/banner.jpg', alt: 'Sector 330 Swiss Made sobre pizarra oscura', ancho: 1344, alto: 756 },
   fotos: [
     {
       src: `${DIR}/estudio-frontal.svg`,

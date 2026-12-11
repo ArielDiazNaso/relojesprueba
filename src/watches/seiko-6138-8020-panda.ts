@@ -71,6 +71,8 @@ export const seiko61388020Panda: WatchData = {
     'Impulsado por el calibre automático Seiko 6138B de 21 rubíes con rueda de pilares, embrague vertical y remonte manual, combina precisión mecánica con elegancia deportiva.',
   ],
   estado: '',
+  catalogImage: { src: '/relojes/seiko-6138-8020-panda/catalogo.jpg', alt: 'Seiko Chronograph Automatic Panda de frente: esfera plateada, contadores azules y brazalete de acero', ancho: 864, alto: 1152 },
+  banner: { src: '/relojes/seiko-6138-8020-panda/banner.jpg', alt: 'Seiko Automatic Chronograph Panda sobre pizarra', ancho: 1536, alto: 1024 },
   fotos: [
     {
       src: `${DIR}/seiko-6138-8020-panda-front.jpg`,
