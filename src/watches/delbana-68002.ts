@@ -64,8 +64,12 @@ export const delbana68002: WatchData = {
     'Adentro late un calibre mecánico de cuerda manual con rubíes y sistema antigolpes Incabloc.',
   ],
   estado: '',
-  // Fotos que no son de la pieza real (render / estudio): no se muestran en "La pieza real"
-  realPhotos: [],
+  banner: { src: '/relojes/delbana-68002/banner.jpg', alt: 'Delbana 17 Jewels Swiss Made sobre pizarra, con caja dorada y correa tejida oscura', ancho: 1344, alto: 756 },
+  realPhotos: [
+    { src: '/relojes/delbana-68002/real-esfera.jpg', alt: 'Esfera crema con dos contadores, escalas taquimétricas y caja dorada', ancho: 756, alto: 1344 },
+    { src: '/relojes/delbana-68002/real-hebilla.jpg', alt: 'Correa tejida de cuero oscuro con hebilla dorada', ancho: 756, alto: 1344 },
+    { src: '/relojes/delbana-68002/real-correa-reverso.jpg', alt: 'Reverso de la correa, con la marca de cuero de Italia', ancho: 864, alto: 1152 },
+  ],
   fotos: [
     {
       src: '/relojes/delbana-68002/frontal.jpg',
