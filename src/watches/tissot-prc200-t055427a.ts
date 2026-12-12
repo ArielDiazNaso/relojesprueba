@@ -68,7 +68,7 @@ export const tissotPrc200: WatchData = {
   ],
   estado: '',
   catalogImage: { src: '/relojes/tissot-prc200-t055427a/catalogo.jpg', alt: 'Tissot PRC 200 Automatic Chronograph de frente: esfera blanca con tres contadores y correa de cuero marrón', ancho: 864, alto: 1152 },
-  banner: { src: '/relojes/tissot-prc200-t055427a/banner.jpg', alt: 'Tissot PRC 200 sobre pizarra oscura con la leyenda 1853 Automatic', ancho: 1344, alto: 756 },
+  banner: { src: '/relojes/tissot-prc200-t055427a/banner.jpg', alt: 'Tissot Couturier Automatic Chronograph con la tapa de fondo transparente a la vista, sobre pizarra oscura', ancho: 1493, alto: 640 },
   fotos: [
     {
       src: `${DIR}/estudio-frontal.jpg`,

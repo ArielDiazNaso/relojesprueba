@@ -83,6 +83,11 @@ export const carreraSportOrange: WatchData = {
       alto: 1320,
     },
   ],
+  realPhotos: [
+    { src: `${DIR}/real-frontal.jpg`, alt: 'Carrera Sport Chronograph sobre su almohadilla: esfera naranja, bisel de acero y correa de caucho gris con costura roja', ancho: 756, alto: 1344 },
+    { src: `${DIR}/real-esfera.jpg`, alt: 'Esfera naranja en detalle: contadores dorados, día de la semana y fechador', ancho: 756, alto: 1344 },
+    { src: `${DIR}/real-perfil.jpg`, alt: 'Perfil de la caja: corona y pulsadores de acero con la correa de caucho', ancho: 1344, alto: 756 },
+  ],
   specs: [
     {
       id: 'movimiento',

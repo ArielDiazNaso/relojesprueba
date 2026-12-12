@@ -92,6 +92,12 @@ export const sector330: WatchData = {
       alto: 1320,
     },
   ],
+  realPhotos: [
+    { src: `${DIR}/real-estudio.jpg`, alt: 'Sector en foto de estudio sobre pizarra: bisel de acero con números, esfera azul y brazalete', ancho: 864, alto: 1152 },
+    { src: `${DIR}/real-esfera.jpg`, alt: 'Esfera azul en detalle: índices aplicados, agujas con lumen y segundero naranja, fechador', ancho: 756, alto: 1344 },
+    { src: `${DIR}/real-cierre.jpg`, alt: 'Cierre desplegable grabado SECTOR y eslabones del brazalete', ancho: 757, alto: 1344 },
+    { src: `${DIR}/real-corona.jpg`, alt: 'Corona con el logo de Sector vista de cerca, sobre la caja de acero', ancho: 756, alto: 1344 },
+  ],
   specs: [
     {
       id: 'movimiento',

@@ -87,6 +87,12 @@ export const marconiStandardTank: WatchData = {
       alto: 1312,
     },
   ],
+  realPhotos: [
+    { src: `${DIR}/real-angulo.jpg`, alt: 'Marconi Standard en diagonal: caja dorada rectangular, esfera con numerales arábigos y correa de cuero negro', ancho: 756, alto: 1344 },
+    { src: `${DIR}/real-esfera.jpg`, alt: 'Esfera plateada con numerales arábigos, segundero chico a las 6 y leyenda Swiss Made', ancho: 756, alto: 1344 },
+    { src: `${DIR}/real-tapa-interior.jpg`, alt: 'Tapa trasera abierta con las leyendas Rolled Gold Case, Warwick Quality y British Patent', ancho: 756, alto: 1344 },
+    { src: `${DIR}/real-calibre.jpg`, alt: 'Calibre a la vista con puentes, rubíes y la inscripción Marconi Standard', ancho: 756, alto: 1344 },
+  ],
   specs: [
     {
       id: 'movimiento',

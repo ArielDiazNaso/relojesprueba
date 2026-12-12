@@ -93,6 +93,11 @@ export const radiantSportDiver: WatchData = {
       alto: 1320,
     },
   ],
+  realPhotos: [
+    { src: `${DIR}/real-estudio.jpg`, alt: 'Radiant Sport Diver sobre pizarra: caja de acero cepillado, esfera azul con sector amarillo y correa de caucho negra', ancho: 756, alto: 1344 },
+    { src: `${DIR}/real-esfera.jpg`, alt: 'Esfera azul en detalle: índices aplicados, bisel azul con sector amarillo, fechador y segundero naranja', ancho: 756, alto: 1344 },
+    { src: `${DIR}/real-corona.jpg`, alt: 'Corona grabada con el logo de Radiant sobre el lateral de la caja', ancho: 756, alto: 1344 },
+  ],
   specs: [
     {
       id: 'movimiento',
