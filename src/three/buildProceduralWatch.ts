@@ -20,6 +20,7 @@ import { buildBullheadChrono } from './bullhead/buildBullheadChrono';
 import { buildOrisDress } from './oris/buildOrisDress';
 import { buildBaikalChrono } from './baikal/buildBaikalChrono';
 import { buildTag1500 } from './tag1500/buildTag1500';
+import { buildHilfigerWatch } from './hilfiger/buildHilfigerWatch';
 import type { ExplodeNode, PartAnchor, WatchModel } from './types';
 
 /**
@@ -43,6 +44,7 @@ export function buildProceduralWatch(opts: {
   if (style.forma === 'oris') return buildOrisDress({ ...opts, style });
   if (style.forma === 'baikal') return buildBaikalChrono({ maxAnisotropy: opts.maxAnisotropy, style });
   if (style.forma === 'tag1500') return buildTag1500({ ...opts, style });
+  if (style.forma === 'hilfiger') return buildHilfigerWatch({ ...opts, style });
   const inMetal = <T,>(build: () => T) => withMetal(style.metal, build);
   const root = new Group();
   root.name = 'reloj';
