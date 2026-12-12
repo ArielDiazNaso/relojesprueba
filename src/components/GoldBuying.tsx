@@ -13,29 +13,31 @@ export function GoldBuying() {
             {gold.titulo} <em>{gold.tituloDestacado}</em>
           </h2>
           <p className="section__lead">{gold.bajada}</p>
+          <ul className="gold__chips" role="list">
+            {gold.chips.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
         </header>
 
-        <h3 className="gold__subtitle">Qué compramos</h3>
-        <ul className="gold__cards" role="list">
-          {gold.queCompramos.map((item) => (
-            <li key={item.id} className="gold__card">
-              <h4 className="gold__card-title">{item.titulo}</h4>
-              <p className="gold__card-text">{item.texto}</p>
+        <ul className="gold__gallery" role="list">
+          {gold.fotos.map((f) => (
+            <li key={f.src}>
+              <figure className="gold__photo">
+                <img src={f.src} alt={f.alt} width={f.ancho} height={f.alto} loading="lazy" decoding="async" />
+                <figcaption>{f.pie}</figcaption>
+              </figure>
             </li>
           ))}
         </ul>
 
-        <h3 className="gold__subtitle">Cómo es el proceso</h3>
         <ol className="gold__steps">
           {gold.pasos.map((paso, i) => (
-            <li key={paso.titulo} className="gold__step">
+            <li key={paso} className="gold__step">
               <span className="gold__step-num" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <div>
-                <h4 className="gold__step-title">{paso.titulo}</h4>
-                <p className="gold__step-text">{paso.texto}</p>
-              </div>
+              <span className="gold__step-title">{paso}</span>
             </li>
           ))}
         </ol>

@@ -10,23 +10,22 @@ export interface StorePhoto {
 }
 
 export const STORE_INTRO = {
-  bajada:
-    'Atendemos en el Local 8 de la Galería Luro, en Mar del Plata, con taller propio y respaldo directo de un taller de alta relojería en CABA. Así resolvemos acá trabajos de restauración que en la zona no se hacen.',
+  bajada: 'Local 8 de la Galería Luro, con taller propio y respaldo de un taller de alta relojería en CABA.',
 };
 
 /** Pilares del negocio, de un vistazo. */
 export const STORE_PILLARS: { titulo: string; texto: string }[] = [
   {
     titulo: 'Mostrador en Mar del Plata',
-    texto: 'Recibís, consultás y retirás en el local, con el trabajo explicado a la vista.',
+    texto: 'Recibís, consultás y retirás en el local.',
   },
   {
     titulo: 'Taller de respaldo en CABA',
-    texto: 'Las restauraciones complejas y los cuadrantes viajan a un taller de alta relojería con el que trabajamos en forma directa.',
+    texto: 'Restauraciones complejas y cuadrantes, con alta relojería.',
   },
   {
     titulo: 'Piezas que no se consiguen',
-    texto: 'Buscamos repuestos originales y fornituras específicas para relojes antiguos y modernos.',
+    texto: 'Buscamos repuestos originales para relojes antiguos y modernos.',
   },
 ];
 

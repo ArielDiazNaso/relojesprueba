@@ -32,8 +32,7 @@ export function Home() {
             El tiempo se cuida <em>pieza por pieza.</em>
           </h1>
           <p className="home-hero__lead" data-enter>
-            Relojería con taller propio, antigüedades y piezas seleccionadas. Reparamos, tasamos, compramos y vendemos,
-            con el trabajo a la vista.
+            Relojería con taller propio y antigüedades. Reparamos, tasamos, compramos y vendemos.
           </p>
           <div className="home-hero__actions" data-enter>
             <a className="btn btn--gold btn--large" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">

@@ -26,57 +26,69 @@
   text-transform: uppercase;
   color: var(--oro);
 }
-.gold__subtitle {
-  margin: 0 0 1.25rem;
-  font-family: var(--mono);
-  font-size: var(--t-xs);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--acero-tenue);
-}
-
-.gold__cards,
-.gold__steps {
-  margin: 0 0 clamp(3rem, 2rem + 3vw, 4.5rem);
+.gold__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
 }
-.gold__cards {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-}
-.gold__card {
-  padding: 1.5rem 1.35rem 1.6rem;
-  border: 1px solid rgba(201, 164, 97, 0.28);
-  border-top: 2px solid var(--oro);
-  background: linear-gradient(180deg, rgba(201, 164, 97, 0.08), rgba(201, 164, 97, 0.015));
-  transition: border-color 0.25s, transform 0.25s var(--ease-out);
-}
-.gold__card:hover {
-  border-color: rgba(228, 200, 142, 0.55);
-  transform: translateY(-3px);
-}
-.gold__card-title {
-  margin: 0 0 0.5rem;
-  font-size: var(--t-md);
-  font-weight: 500;
-  line-height: 1.2;
+.gold__chips li {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(201, 164, 97, 0.4);
+  border-radius: 999px;
+  background: rgba(201, 164, 97, 0.07);
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.06em;
   color: var(--oro-claro);
 }
-.gold__card-text {
+
+.gold__gallery {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  padding: 0;
+  list-style: none;
+}
+.gold__photo {
+  position: relative;
   margin: 0;
-  color: var(--acero);
-  font-size: 1rem;
-  line-height: 1.5;
+  overflow: hidden;
+  border: 1px solid rgba(201, 164, 97, 0.28);
+  background: #050403;
+  aspect-ratio: 3 / 4;
+}
+.gold__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+.gold__photo:hover img {
+  transform: scale(1.04);
+}
+.gold__photo figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.6rem 0.8rem 0.65rem;
+  background: linear-gradient(0deg, rgba(7, 6, 4, 0.9), transparent);
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.06em;
+  color: var(--oro-claro);
 }
 
 .gold__steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem;
-  counter-reset: none;
+  margin: 0 0 clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  padding: 0;
+  list-style: none;
 }
 .gold__step {
   display: flex;
@@ -93,15 +105,8 @@
   color: var(--oro);
 }
 .gold__step-title {
-  margin: 0 0 0.35rem;
   font-size: var(--t-md);
   font-weight: 500;
-}
-.gold__step-text {
-  margin: 0;
-  color: var(--acero);
-  font-size: 1rem;
-  line-height: 1.5;
 }
 
 .gold__cta {
@@ -136,7 +141,7 @@
 }
 
 @media (max-width: 960px) {
-  .gold__cards {
+  .gold__gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .gold__steps {
@@ -145,18 +150,15 @@
   }
 }
 @media (max-width: 520px) {
-  .gold__cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .gold__cta .btn {
     width: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gold__card {
+  .gold__photo img {
     transition: none;
   }
-  .gold__card:hover {
+  .gold__photo:hover img {
     transform: none;
   }
 }
