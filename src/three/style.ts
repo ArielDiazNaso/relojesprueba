@@ -20,7 +20,10 @@ export interface ModelStyle {
   // 'tag1500': buzo de cuarzo de los noventa con bisel de seis pestañas, esfera crema, agujas Mercedes, calibre en cinco capas y brazalete (src/three/tag1500/); usa `firma`.
   // 'hilfiger': multifunción de cuarzo con esfera azul sunray, tres subesferas, bisel fijo y correa de cuero (src/three/hilfiger/); usa `firma`.
   // 'tagsel': TAG Heuer S/el bitono, bisel dorado dentado y brazalete de eslabones en S (src/three/tagsel/).
-  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator' | 'crono-cojin' | 'panda' | 'bullhead' | 'oris' | 'baikal' | 'tag1500' | 'hilfiger' | 'tagsel';
+  // 'atomik': reloj de vestir de cuerda manual con esfera bordó sunburst, segundero en cruz a las 6, tapa con monorriel y correa escamada (src/three/atomik/); usa `firma`.
+  // 'festina': cronógrafo de cuarzo de caja maciza, bisel 05-55, pulsadores negros acanalados y brazalete con rodillos de malla (src/three/festina/); usa `firma` y `cierreGrabado`.
+  // 'citizenTonneau': cronógrafo de cuarzo de caja barril con esfera grafito y dorada, indicador de días y brazalete integrado (src/three/citizenTonneau/); usa `firma` y `cierreGrabado`.
+  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator' | 'crono-cojin' | 'panda' | 'bullhead' | 'oris' | 'baikal' | 'tag1500' | 'hilfiger' | 'tagsel' | 'atomik' | 'festina' | 'citizenTonneau';
   /** Caja, bisel, corona, pulsadores, índices y agujas. */
   metal: 'acero' | 'oro';
   /**
