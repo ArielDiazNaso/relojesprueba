@@ -19,7 +19,8 @@ export interface ModelStyle {
   // 'baikal': cronógrafo manual con fase lunar a las 6, esfera guilloché, fondo transparente y correa de cuero (src/three/baikal/); usa `firma` y `fondoTexto`.
   // 'tag1500': buzo de cuarzo de los noventa con bisel de seis pestañas, esfera crema, agujas Mercedes, calibre en cinco capas y brazalete (src/three/tag1500/); usa `firma`.
   // 'hilfiger': multifunción de cuarzo con esfera azul sunray, tres subesferas, bisel fijo y correa de cuero (src/three/hilfiger/); usa `firma`.
-  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator' | 'crono-cojin' | 'panda' | 'bullhead' | 'oris' | 'baikal' | 'tag1500' | 'hilfiger';
+  // 'tagsel': TAG Heuer S/el bitono, bisel dorado dentado y brazalete de eslabones en S (src/three/tagsel/).
+  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator' | 'crono-cojin' | 'panda' | 'bullhead' | 'oris' | 'baikal' | 'tag1500' | 'hilfiger' | 'tagsel';
   /** Caja, bisel, corona, pulsadores, índices y agujas. */
   metal: 'acero' | 'oro';
   /**
