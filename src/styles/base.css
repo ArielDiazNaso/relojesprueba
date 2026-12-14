@@ -16,12 +16,31 @@ body {
   min-height: 100svh;
   background: var(--laca);
   color: var(--marfil);
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: var(--t-base);
+  font-weight: 350;
   font-optical-sizing: auto;
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Títulos y firmas en Bodoni; el texto corrido en Jost */
+h1,
+h2,
+h3,
+h4,
+.watch-brand,
+.hero__brand,
+.editorial__caption,
+.services__block-title {
+  font-family: var(--serif);
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 1.0625rem;
+  }
 }
 
 img {
@@ -48,7 +67,7 @@ textarea {
 }
 
 code {
-  font-family: var(--mono);
+  font-family: var(--mono-tech);
   font-size: 0.85em;
   padding: 0.1em 0.35em;
   border: 1px solid var(--linea);

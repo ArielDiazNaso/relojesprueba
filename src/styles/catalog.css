@@ -171,9 +171,34 @@
   background: #040506;
 }
 .real__item figcaption {
-  font-family: var(--mono);
-  font-size: var(--t-xs);
-  color: var(--acero-tenue);
+  font-size: var(--t-sm);
+  line-height: 1.45;
+  color: var(--acero);
+}
+/* En celular: tira horizontal con la siguiente foto asomando, en vez de cuadros a pantalla completa */
+@media (max-width: 600px) {
+  .real__grid {
+    display: flex;
+    gap: 0.85rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .real__grid::-webkit-scrollbar {
+    display: none;
+  }
+  .real__grid > li {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+  .real__item img {
+    aspect-ratio: 4 / 5;
+    max-height: 60svh;
+  }
 }
 
 /* ---------- Vitrina: solo la foto de catálogo ---------- */

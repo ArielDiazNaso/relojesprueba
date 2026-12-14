@@ -51,11 +51,15 @@
   --linea-fuerte: rgba(200, 205, 212, 0.3);
 
   --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
-  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Cuerpo, etiquetas y datos: Jost (sans geométrica, OFL, via @fontsource-variable/jost).
+   * --mono quedó como alias de etiqueta para no tocar cada hoja; la monoespaciada real es --mono-tech. */
+  --sans: 'Jost Variable', 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --mono: var(--sans);
+  --mono-tech: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   /* Escala tipográfica (razón 1.25, base 18 px) */
-  --t-xs: 0.75rem;
-  --t-sm: 0.8125rem;
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
   --t-base: 1.125rem;
   --t-md: 1.3125rem;
   --t-lg: clamp(1.6rem, 1.1rem + 1.6vw, 2.1rem);
