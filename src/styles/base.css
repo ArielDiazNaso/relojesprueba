@@ -16,16 +16,16 @@ body {
   min-height: 100svh;
   background: var(--laca);
   color: var(--marfil);
-  font-family: var(--sans);
-  font-size: var(--t-base);
-  font-weight: 350;
+  font-family: var(--texto);
+  font-size: 1.1875rem;
+  font-weight: 400;
   font-optical-sizing: auto;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Títulos y firmas en Bodoni; el texto corrido en Jost */
+/* Títulos y firmas en Bodoni; el texto corrido en EB Garamond */
 h1,
 h2,
 h3,
@@ -39,7 +39,7 @@ h4,
 
 @media (max-width: 600px) {
   body {
-    font-size: 1.0625rem;
+    font-size: 1.1875rem;
   }
 }
 
@@ -157,7 +157,7 @@ code {
 .btn--large {
   min-height: 3.25rem;
   padding: 0.8rem 1.6rem;
-  font-size: var(--t-base);
+  font-size: 1.1875rem;
 }
 
 .link {
@@ -264,7 +264,7 @@ code {
   padding: 2.5rem var(--gutter) 3rem;
   border-top: 1px solid var(--linea);
   color: var(--acero-tenue);
-  font-size: var(--t-base);
+  font-size: 1.1875rem;
 }
 .site-footer p {
   margin: 0;

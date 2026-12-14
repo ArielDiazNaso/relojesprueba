@@ -29,7 +29,7 @@ export const gold = {
     { src: `${D}/lingote-certificado.jpg`, alt: 'Lingote de 10 gramos oro fino 999 junto a su certificado', pie: 'Con certificado', ancho: 675, alto: 1200 },
     { src: `${D}/libra-1979-frente.jpg`, alt: 'Libra esterlina de oro, frente con el perfil de Isabel II', pie: 'Libra esterlina', ancho: 675, alto: 1200 },
     { src: `${D}/libra-1979-dorso.jpg`, alt: 'Libra esterlina de oro de 1979, dorso con San Jorge y el dragón', pie: 'Libra 1979, dorso', ancho: 675, alto: 1200 },
-    { src: `${D}/libra-1979-angulo.jpg`, alt: 'Libra esterlina de 1979 vista en ángulo sobre fondo negro', pie: 'Libra 1979', ancho: 675, alto: 1200 },
+    { src: `${D}/libras-capsulas.jpg`, alt: 'Pila de libras esterlinas de oro en cápsulas, con San Jorge y el perfil de Isabel II', pie: 'Libras en cápsulas', ancho: 675, alto: 1200 },
     { src: `${D}/monedas-engarzadas.jpg`, alt: 'Pulsera de eslabones con tres monedas mexicanas de oro engarzadas, una de Dos Pesos de 1945', pie: 'Monedas engarzadas', ancho: 864, alto: 1155 },
     { src: `${D}/pesaje-44g.jpg`, alt: 'Balanza de precisión marcando 44,2 gramos de cadenas, aros y una medalla de oro', pie: 'Pesaje · 44,2 g', ancho: 864, alto: 1168 },
     { src: `${D}/pesaje-42g.jpg`, alt: 'Balanza de precisión marcando 42,8 gramos de alhajas rotas, cadenas y una cruz', pie: 'Pesaje · 42,8 g', ancho: 864, alto: 1155 },
