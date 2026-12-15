@@ -394,6 +394,33 @@
   }
 }
 
+/* Imagen de catálogo como primer bloque (fichas con `catalogoEnFicha`) */
+.wp-catalogo {
+  margin: 0;
+  padding: calc(var(--header-h) + 1rem) var(--gutter) clamp(1.25rem, 3vw, 2.5rem);
+}
+.wp-catalogo img {
+  display: block;
+  width: auto;
+  height: min(72svh, 46rem);
+  max-width: 100%;
+  aspect-ratio: 3 / 4;
+  margin-inline: auto;
+  object-fit: cover;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background: #040506;
+}
+.wp-catalogo + .wp-banner .wp-banner__media {
+  padding-top: 0;
+}
+/* Foto vertical usada como banner provisorio */
+.wp-banner--recorte .wp-banner__media img {
+  aspect-ratio: 16 / 9;
+  max-height: 70svh;
+  object-fit: cover;
+}
+
 /* Reserva de lugar del visor 3D hasta que se acerca a la pantalla */
 .lazy-slot {
   min-height: 100svh;

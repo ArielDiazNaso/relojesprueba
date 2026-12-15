@@ -19,10 +19,13 @@ import { atomikSuperMonorail } from './atomik-super-monorail';
 import { tagHeuer1500Professional } from './tag-heuer-1500-professional';
 import { tagHeuerSelProfessional200 } from './tag-heuer-sel-professional-200';
 import { tommyHilfigerMultifuncion } from './tommy-hilfiger-multifuncion';
+import { dieselDz4412 } from './diesel-dz4412';
+import { jaguarJ628 } from './jaguar-j628-dual-time';
+import { longinesConquestAutomatic } from './longines-conquest-automatic';
 import type { WatchData, WatchPhoto } from './types';
 
 /** Relojes de la vitrina, en el orden en que se muestran. El primero es el destacado. */
-export const WATCHES: WatchData[] = [carreraCalibre16, delbana68002, tissotPrc200, carreraSportOrange, marconiStandardTank, sector330, chronometreVintageBicompax, radiantSportDiver, seikoNavigator6117, seiko61396012, seiko61388020Panda, citizenBullhead679038, orisCal641, poljotBaikal, tagHeuer1500Professional, tagHeuerSelProfessional200, tommyHilfigerMultifuncion, atomikSuperMonorail, festinaChronoBike, citizenChronographTonneau];
+export const WATCHES: WatchData[] = [carreraCalibre16, delbana68002, tissotPrc200, carreraSportOrange, marconiStandardTank, sector330, chronometreVintageBicompax, radiantSportDiver, seikoNavigator6117, seiko61396012, seiko61388020Panda, citizenBullhead679038, orisCal641, poljotBaikal, tagHeuer1500Professional, tagHeuerSelProfessional200, tommyHilfigerMultifuncion, atomikSuperMonorail, festinaChronoBike, citizenChronographTonneau, dieselDz4412, jaguarJ628, longinesConquestAutomatic];
 
 export function findWatch(slug: string | null): WatchData | undefined {
   return slug ? WATCHES.find((w) => w.slug === slug) : undefined;

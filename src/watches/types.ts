@@ -7,6 +7,8 @@ export interface WatchPhoto {
   alt: string;
   ancho: number;
   alto: number;
+  /** Encuadre al recortar (object-position), por ejemplo '50% 75%'. Si falta, el centro. */
+  foco?: string;
 }
 
 /**
@@ -22,8 +24,8 @@ export interface WatchData {
   modelo: string;
   /** Referencia del fabricante, si se conoce. */
   referencia?: string;
-  /** País de origen. `bandera` se dibuja chiquita junto al nombre: Suiza, España, Japón o Alemania. */
-  origen: { pais: string; bandera: 'CH' | 'ES' | 'JP' | 'DE' | null };
+  /** País de origen. `bandera` se dibuja chiquita junto al nombre: Suiza, España, Japón, Alemania o Italia. */
+  origen: { pais: string; bandera: 'CH' | 'ES' | 'JP' | 'DE' | 'IT' | null };
   /** Tipo de reloj en pocas palabras, por ejemplo "Cronógrafo automático". */
   categoria: string;
   /** Variante del modelo 3D. Si falta, se usa el cronógrafo de acero. */
@@ -40,6 +42,8 @@ export interface WatchData {
   catalogImage?: WatchPhoto;
   /** Banner horizontal (16:9 recomendado) que abre la ficha del reloj. Si falta, la ficha arranca con el texto. */
   banner?: WatchPhoto;
+  /** Muestra la imagen de catálogo como primer bloque de la ficha, arriba del banner. */
+  catalogoEnFicha?: boolean;
   /** Fotos de estudio o de archivo. La primera es el respaldo de `catalogImage`. */
   fotos: WatchPhoto[];
   /**

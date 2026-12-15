@@ -25,6 +25,9 @@ import { buildFestina } from './festina/buildFestina';
 import { buildAtomik } from './atomik/buildAtomik';
 import { buildTagSel } from './tagsel/buildTagSel';
 import { buildHilfigerWatch } from './hilfiger/buildHilfigerWatch';
+import { buildDiesel } from './diesel/buildDiesel';
+import { buildJaguar } from './jaguar/buildJaguar';
+import { buildLongines } from './longines/buildLongines';
 import type { ExplodeNode, PartAnchor, WatchModel } from './types';
 
 /**
@@ -53,6 +56,9 @@ export function buildProceduralWatch(opts: {
   if (style.forma === 'atomik') return buildAtomik({ ...opts, style });
   if (style.forma === 'tagsel') return buildTagSel({ ...opts, style });
   if (style.forma === 'hilfiger') return buildHilfigerWatch({ ...opts, style });
+  if (style.forma === 'diesel') return buildDiesel({ ...opts, style });
+  if (style.forma === 'jaguar') return buildJaguar({ ...opts, style });
+  if (style.forma === 'longines') return buildLongines({ ...opts, style });
   const inMetal = <T,>(build: () => T) => withMetal(style.metal, build);
   const root = new Group();
   root.name = 'reloj';
