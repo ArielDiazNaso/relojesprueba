@@ -5,7 +5,7 @@
 .site-header__cta {
   margin-left: auto;
 }
-@media (min-width: 861px) {
+@media (min-width: 1141px) {
   .site-nav ~ .site-header__cta {
     margin-left: 0;
   }

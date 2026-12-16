@@ -5,6 +5,7 @@ import { site, whatsappUrl } from '../config/site';
 import { Catalog } from './Catalog';
 import { GoldBuying } from './GoldBuying';
 import { MilitariaTeaser } from './MilitariaPage';
+import { PocketSection } from './PocketSection';
 import { Services } from './Services';
 import { StoreSection } from './StoreSection';
 
@@ -70,6 +71,8 @@ export function Home() {
       <GoldBuying />
 
       <Catalog />
+
+      <PocketSection />
 
       <MilitariaTeaser />
 

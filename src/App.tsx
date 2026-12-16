@@ -17,6 +17,7 @@ const HOME_NAV = [
   { href: '#servicios', label: 'Servicios' },
   { href: '#compra-oro', label: 'Compra de oro' },
   { href: '#relojes', label: 'Relojes' },
+  { href: '#bolsillo', label: 'Bolsillo y ampolletas' },
   { href: militariaHref(), label: 'Militaria y Antigüedades' },
   { href: '#local', label: 'El local' },
 ];

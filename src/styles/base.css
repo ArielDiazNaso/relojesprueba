@@ -217,7 +217,7 @@ code {
 .site-nav a:hover {
   color: var(--marfil);
 }
-@media (max-width: 860px) {
+@media (max-width: 1140px) {
   .site-nav {
     display: none;
   }

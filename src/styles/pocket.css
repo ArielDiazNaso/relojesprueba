@@ -1,0 +1,73 @@
+/* Relojes de bolsillo y ampolletas: reutiliza filtros, tarjetas y visor de militaria.css */
+
+.pocket {
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: clamp(3rem, 2rem + 4vw, 6rem) var(--gutter);
+  border-top: 1px solid var(--linea);
+}
+.pocket .mil-filters {
+  position: static;
+  background: none;
+}
+.pocket__note {
+  margin: 0.35rem 0 1.25rem;
+  color: var(--acero-tenue);
+  font-size: var(--t-sm);
+}
+.pocket__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 0.4rem + 1.5vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 359px) {
+  .pocket__grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 760px) {
+  .pocket__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.pocket__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.pocket__item .mil-card {
+  flex: 1;
+  height: auto;
+}
+.pocket__cta {
+  gap: 0.3em;
+  justify-content: center;
+  width: 100%;
+}
+.pocket__empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  width: 100%;
+  height: 100%;
+  color: var(--acero-tenue);
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+}
+.pocket__empty svg {
+  width: 3.5rem;
+  color: var(--oro);
+}
+.mil-stage--empty {
+  display: grid;
+  cursor: default;
+}
+@media (max-width: 759px) {
+  .pocket__cta-extra {
+    display: none;
+  }
+}

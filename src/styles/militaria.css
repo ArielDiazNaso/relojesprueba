@@ -575,7 +575,7 @@ html.mil-lock body {
 }
 
 /* Con el enlace a esta colección el menú de la portada suma un ítem: se compacta en pantallas medianas */
-@media (min-width: 861px) and (max-width: 1180px) {
+@media (min-width: 1141px) and (max-width: 1300px) {
   .site-nav {
     gap: 1.1rem;
     font-size: var(--t-xs);
