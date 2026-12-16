@@ -10,7 +10,7 @@ export function Catalog() {
         <h2 id="catalog-title" className="section__title">
           Relojes en <em>vitrina</em>
         </h2>
-        <p className="section__lead">Piezas que pasaron por nuestro taller, para verlas de cerca y en 3D.</p>
+        <p className="section__lead">Lo publicado es una pequeña parte de nuestra colección: para verlas de cerca y en 3D.</p>
       </header>
 
       <ul className="catalog__grid" role="list">
@@ -34,7 +34,7 @@ export function Catalog() {
       </ul>
 
       <p className="catalog__more">
-        Sumamos piezas a medida que salen del taller. Si buscás algo puntual,{' '}
+        Si buscás algo puntual,{' '}
         <a className="link" href={whatsappUrl(`Hola, estoy buscando un reloj y quería consultar en ${site.nombre}.`)} target="_blank" rel="noopener noreferrer">
           contanos por WhatsApp
         </a>

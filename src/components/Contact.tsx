@@ -1,4 +1,4 @@
-import { site, whatsappUrl } from '../config/site';
+import { site, telefonoUrl, whatsappUrl } from '../config/site';
 
 interface Props {
   /** Nombre y referencia del reloj de la página, tal como llegan en el mensaje. */
@@ -44,6 +44,12 @@ export function Contact({ pieza, mensaje }: Props) {
                 <dd>{site.horario}</dd>
               </div>
             )}
+            <div>
+              <dt>Celular</dt>
+              <dd>
+                <a href={telefonoUrl}>{site.telefono}</a>
+              </dd>
+            </div>
           </dl>
         )}
       </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { site, whatsappUrl } from '../config/site';
+import { site, telefonoUrl, whatsappUrl } from '../config/site';
 import { catalogHref, onNavClick } from '../router';
 
 interface HeaderProps {
@@ -89,9 +89,14 @@ export function SiteHeader({ nav = [], mensajeWhatsapp, back = false, backHref, 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <p className="wordmark">{site.nombre}</p>
-      <p>{site.bajada}</p>
+      <p className="wordmark">
+        {site.nombre}: {site.bajada}.
+      </p>
       {site.direccion && <p>{site.direccion}</p>}
+      <p>{site.horario}</p>
+      <p>
+        <a href={telefonoUrl}>{site.telefono}</a>
+      </p>
       <p>
         <a href={`${catalogHref()}#legal`} onClick={onNavClick}>
           Términos y aviso legal

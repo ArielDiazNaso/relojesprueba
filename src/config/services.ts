@@ -22,8 +22,6 @@ export interface Service {
   puntos: string[];
   /** Mensaje con el que se abre WhatsApp. */
   mensaje: string;
-  /** Lo resuelve el taller de respaldo en CABA: se marca en la tarjeta. */
-  caba?: boolean;
 }
 
 export interface ServiceGroup {
@@ -37,7 +35,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   {
     id: 'restauracion',
     titulo: 'Taller y restauración',
-    bajada: 'Lo complejo, con respaldo de alta relojería.',
+    bajada: 'Restauramos solo relojes de alta y media gama: se envían a CABA para su evaluación y presupuesto.',
     servicios: [
       {
         id: 'service',
@@ -54,7 +52,6 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         icono: 'cuadrante',
         puntos: ['Tipografía original', 'Acabado de época', 'Piezas vintage'],
         mensaje: 'Hola Gustavo, quisiera consultar por la restauración o el repintado de un cuadrante.',
-        caba: true,
       },
       {
         id: 'repuestos',
@@ -63,7 +60,6 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         icono: 'repuesto',
         puntos: ['Repuestos originales', 'Fornituras específicas', 'Antiguos y modernos'],
         mensaje: 'Hola Gustavo, estoy buscando un repuesto para mi reloj.',
-        caba: true,
       },
     ],
   },
@@ -83,17 +79,17 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
       {
         id: 'mallas',
         titulo: 'Mallas y correas',
-        texto: 'Colocación y ajuste de eslabones sin marcar la pieza. Correas de cuero, acero o caucho.',
+        texto: 'Colocación y ajuste de eslabones sin marcar la pieza. Caucho siliconado, cuero de lonja, NATO (OTAN) y acero.',
         icono: 'malla',
-        puntos: ['Ajuste en minutos', 'Pernos reforzados', 'Cuero, acero y caucho'],
+        puntos: ['Caucho siliconado', 'Cuero de lonja', 'NATO (OTAN)', 'Acero'],
         mensaje: 'Hola Gustavo, necesito ajustar o cambiar la malla de mi reloj.',
       },
       {
         id: 'cristales',
-        titulo: 'Reemplazo de cristales',
-        texto: 'Cristales acrílicos abombados para piezas de época y minerales para relojes actuales.',
+        titulo: 'Reemplazo de cristales y acrílicos',
+        texto: 'Cristales acrílicos bombé para piezas de época y minerales para relojes actuales.',
         icono: 'cristal',
-        puntos: ['Acrílicos abombados', 'Minerales', 'Medida exacta'],
+        puntos: ['Acrílicos bombé', 'Minerales', 'Medida exacta'],
         mensaje: 'Hola Gustavo, necesito cambiar el cristal de mi reloj.',
       },
     ],
@@ -114,18 +110,18 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
       {
         id: 'compra-venta',
         titulo: 'Relojes y antigüedades',
-        texto: 'Compra y venta de relojes de colección, platería y curiosidades, varias traídas de Suiza y Ámsterdam.',
+        texto: 'Compra y venta de relojes de colección, platería y curiosidades.',
         icono: 'reloj-bolsillo',
         puntos: ['Piezas revisadas', 'Asesoramiento', 'Búsquedas a pedido'],
         mensaje: 'Hola Gustavo, quisiera consultar por la compra o venta de una pieza.',
       },
       {
         id: 'pulido',
-        titulo: 'Pulido y restauración',
-        texto: 'Recuperamos el brillo de plata y oro, y arreglamos objetos con valor sentimental.',
+        titulo: 'Pulido y limpieza',
+        texto: 'Recuperamos el brillo de plata, oro y brillantería.',
         icono: 'brillo',
-        puntos: ['Plata 925 y oro', 'Relojes de pared', 'Cajitas musicales'],
-        mensaje: 'Hola Gustavo, quisiera consultar por el pulido o la restauración de una pieza.',
+        puntos: ['Plata 925', 'Oro', 'Brillantería'],
+        mensaje: 'Hola Gustavo, quisiera consultar por el pulido y la limpieza de una pieza.',
       },
     ],
   },

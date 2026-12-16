@@ -45,10 +45,8 @@ export const longinesConquestAutomatic: WatchData = {
     'Conserva el cierre con el emblema alado y su estuche rojo original.',
   ],
   estado: '',
-  // TODO: reemplazar por la imagen de catálogo definitiva (vertical 3:4) → public/watches/longines-conquest-automatic/catalogo.jpg
-  catalogImage: { ...principal, foco: '50% 75%' },
-  // TODO: reemplazar por el banner definitivo (horizontal 16:9) → public/watches/longines-conquest-automatic/banner.jpg
-  banner: { ...principal, foco: '50% 75%' },
+  catalogImage: { src: `${DIR}/catalogo.jpg`, alt: 'Longines Conquest Automatic de frente sobre fondo negro: caja tonneau y esfera plateada', ancho: 864, alto: 1152 },
+  banner: { src: `${DIR}/banner.jpg`, alt: 'Longines Conquest Automatic de frente y de dorso, con su estuche rojo y la boleta', ancho: 1344, alto: 756 },
   catalogoEnFicha: true,
   fotos: [principal],
   realPhotos: [

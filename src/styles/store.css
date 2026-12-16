@@ -75,15 +75,6 @@
   border-radius: 50%;
   color: var(--oro);
 }
-.service-card__tag {
-  padding: 0.2rem 0.55rem;
-  border: 1px solid rgba(214, 160, 74, 0.45);
-  border-radius: 99px;
-  font-family: var(--mono);
-  font-size: var(--t-xs);
-  color: var(--ambar);
-  white-space: nowrap;
-}
 .service-card__title {
   margin: 0 0 0.4rem;
   font-size: var(--t-md);

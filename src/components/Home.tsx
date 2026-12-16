@@ -29,10 +29,10 @@ export function Home() {
             Galería Luro, Local 8, Mar del Plata
           </p>
           <h1 id="home-title" className="home-hero__title" data-enter>
-            El tiempo se cuida <em>pieza por pieza.</em>
+            El Tiempo <em>se cuida.</em>
           </h1>
           <p className="home-hero__lead" data-enter>
-            Relojería con taller propio y antigüedades. Reparamos, tasamos, compramos y vendemos.
+            Relojería y Antigüedades. Tasamos, compramos y vendemos.
           </p>
           <div className="home-hero__actions" data-enter>
             <a className="btn btn--gold btn--large" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
@@ -50,6 +50,9 @@ export function Home() {
               <span aria-hidden="true">★</span> {site.reputacion}
             </p>
           )}
+          <p className="home-hero__note" data-enter>
+            Todas las fotos publicadas pertenecen al artículo disponible, sin edición digital, tal cual se encuentran en el local.
+          </p>
         </div>
       </section>
 

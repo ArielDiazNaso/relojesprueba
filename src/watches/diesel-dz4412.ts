@@ -47,10 +47,8 @@ export const dieselDz4412: WatchData = {
     'En la tapa, el lema de la marca: «Only The Brave».',
   ],
   estado: '',
-  // TODO: reemplazar por la imagen de catálogo definitiva (vertical 3:4) → public/watches/diesel-dz4412/catalogo.jpg
-  catalogImage: principal,
-  // TODO: reemplazar por el banner definitivo (horizontal 16:9) → public/watches/diesel-dz4412/banner.jpg
-  banner: { ...principal, foco: '50% 50%' },
+  catalogImage: { src: `${DIR}/catalogo.jpg`, alt: 'Diesel DZ-4412 de frente sobre fondo negro: esfera azul y brazalete de acero', ancho: 864, alto: 1152 },
+  banner: { src: `${DIR}/banner.jpg`, alt: 'Diesel DZ-4412 de frente y de dorso, con su estuche, manual y correa negra', ancho: 1344, alto: 756 },
   catalogoEnFicha: true,
   fotos: [principal],
   realPhotos: [

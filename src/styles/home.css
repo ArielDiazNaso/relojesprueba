@@ -200,6 +200,14 @@ html:has(.home) {
   font-size: var(--t-xs);
   color: var(--acero-tenue);
 }
+.home-hero__note {
+  margin: 0;
+  max-width: 36em;
+  color: var(--acero);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  text-wrap: balance;
+}
 .home-hero__proof span {
   color: var(--oro);
 }

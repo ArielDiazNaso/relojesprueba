@@ -9,6 +9,8 @@ export interface SiteConfig {
   mensajeWhatsapp: string;
   direccion: string;
   horario: string;
+  /** Celular como se lee en la página. El enlace para llamar usa el número de `whatsapp`. */
+  telefono: string;
   email: string;
   /** Usuario sin @ o con @, por ejemplo 'lamaquinadeltiempo'. */
   instagram: string;
@@ -20,7 +22,7 @@ export interface SiteConfig {
 
 export const site: SiteConfig = {
   nombre: 'La Máquina del Tiempo',
-  bajada: 'Relojería, reparación y antigüedades',
+  bajada: 'Relojería y Antigüedades',
 
   /** Número de WhatsApp en formato internacional, solo dígitos (ej. Argentina: 549 + área + número). */
   // Datos tomados del sitio publicado (la-maquina-del-tiempo.vercel.app)
@@ -29,7 +31,8 @@ export const site: SiteConfig = {
   mensajeWhatsapp: 'Hola Gustavo, vi la página de La Máquina del Tiempo y quería hacerte una consulta.',
 
   direccion: 'Galería Luro, Local 8, Mar del Plata',
-  horario: 'Lunes a viernes de 10 a 13:30 y de 16:30 a 19:30. Sábados de 10 a 14.',
+  horario: 'Lunes a Viernes de 9.30 a 18 hs. Sábados: de 9.30 a 13 hs.',
+  telefono: '(223) 599-7500',
   email: '',
   instagram: 'lamaquinadeltiempo_mdp',
   mapa: 'https://www.google.com/maps/search/?api=1&query=La+M%C3%A1quina+del+Tiempo+Galer%C3%ADa+Luro+Mar+del+Plata',
@@ -49,6 +52,9 @@ export const studioPhoto: { original: string | null; editada: string | null; alt
   editada: null,
   alt: 'Cronógrafo de acero con bisel taquimétrico negro, esfera negra y brazalete metálico',
 };
+
+/** Enlace para llamar al celular del local. */
+export const telefonoUrl = `tel:+${site.whatsapp}`;
 
 export function whatsappUrl(texto: string = site.mensajeWhatsapp): string {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(texto)}`;

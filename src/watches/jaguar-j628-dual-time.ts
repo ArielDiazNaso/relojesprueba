@@ -43,10 +43,8 @@ export const jaguarJ628: WatchData = {
     'Viene con correa de cuero de pespunte blanco y su estuche original.',
   ],
   estado: '',
-  // TODO: reemplazar por la imagen de catálogo definitiva (vertical 3:4) → public/watches/jaguar-j628/catalogo.jpg
-  catalogImage: { ...principal, foco: '50% 78%' },
-  // TODO: reemplazar por el banner definitivo (horizontal 16:9) → public/watches/jaguar-j628/banner.jpg
-  banner: { ...principal, foco: '50% 78%' },
+  catalogImage: { src: `${DIR}/catalogo.jpg`, alt: 'Jaguar J628 Dual Time de frente sobre fondo negro: esfera negra y correa de cuero', ancho: 864, alto: 1152 },
+  banner: { src: `${DIR}/banner.jpg`, alt: 'Jaguar J628 de frente y de dorso, con su estuche original y los manuales', ancho: 1344, alto: 756 },
   catalogoEnFicha: true,
   fotos: [principal],
   realPhotos: [

@@ -1,4 +1,4 @@
-import { site, whatsappUrl } from '../config/site';
+import { site, telefonoUrl, whatsappUrl } from '../config/site';
 import { STORE_INTRO, STORE_PHOTOS, STORE_PILLARS } from '../config/store';
 import '../styles/store.css';
 
@@ -50,6 +50,12 @@ export function StoreSection() {
           <div>
             <dt>Horario</dt>
             <dd>{site.horario}</dd>
+          </div>
+          <div>
+            <dt>Celular</dt>
+            <dd>
+              <a href={telefonoUrl}>{site.telefono}</a>
+            </dd>
           </div>
         </dl>
         <div className="visit__actions">

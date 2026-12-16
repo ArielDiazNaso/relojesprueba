@@ -1,5 +1,5 @@
 import { gold } from '../config/gold';
-import { site, whatsappUrl } from '../config/site';
+import { site, telefonoUrl, whatsappUrl } from '../config/site';
 import '../styles/gold.css';
 
 /** Sección destacada de compra de oro (#compra-oro) en la página principal. */
@@ -59,6 +59,12 @@ export function GoldBuying() {
             <div>
               <dt>Horario</dt>
               <dd>{site.horario || 'A confirmar'}</dd>
+            </div>
+            <div>
+              <dt>Celular</dt>
+              <dd>
+                <a href={telefonoUrl}>{site.telefono}</a>
+              </dd>
             </div>
           </dl>
         </div>

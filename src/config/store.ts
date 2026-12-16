@@ -10,7 +10,7 @@ export interface StorePhoto {
 }
 
 export const STORE_INTRO = {
-  bajada: 'Local 8 de la Galería Luro, con taller propio y respaldo de un taller de alta relojería en CABA.',
+  bajada: 'Local 8 de Galería Luro y un respaldo de profesionales abocados netamente a la Alta Relojería en CABA.',
 };
 
 /** Pilares del negocio, de un vistazo. */
@@ -20,8 +20,8 @@ export const STORE_PILLARS: { titulo: string; texto: string }[] = [
     texto: 'Recibís, consultás y retirás en el local.',
   },
   {
-    titulo: 'Taller de respaldo en CABA',
-    texto: 'Restauraciones complejas y cuadrantes, con alta relojería.',
+    titulo: 'Respaldo en CABA',
+    texto: 'Restauración de relojes de alta y media gama, con evaluación y presupuesto.',
   },
   {
     titulo: 'Piezas que no se consiguen',

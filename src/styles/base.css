@@ -270,6 +270,7 @@ code {
   margin: 0;
 }
 .site-footer .wordmark {
+  white-space: normal;
   color: var(--marfil);
 }
 

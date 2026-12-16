@@ -498,15 +498,18 @@ export const PIEZAS: Pieza[] = [
   {
     slug: 'timon-madera-bronce',
     categoria: 'nautica',
-    titulo: 'Timón de barco de madera con maza de bronce',
+    titulo: 'Rueda de Cabillas con rulemán central',
     epoca: 'Siglo XX',
     origen: 'A confirmar',
-    resumen: 'Rueda de madera con cabillas torneadas y maza central de bronce.',
+    resumen: 'Original, no réplica. Madera maciza, maza de bronce y rulemán central.',
     descripcion:
-      'Rueda de timón de madera maciza con cabillas torneadas que sobresalen del aro y maza central de bronce. Las uniones y la pátina de la madera muestran uso real a bordo. Una pieza de fuerte presencia para un ambiente náutico.',
+      'Rueda de Cabillas de barco, original, no réplica. Madera maciza con cabillas torneadas, maza de bronce y rulemán central.',
     detalles: [
       { label: 'Materiales', valor: 'Madera maciza y bronce' },
       { label: 'Cabillas', valor: 'Torneadas' },
+      { label: 'Centro', valor: 'Rulemán central' },
+      { label: 'Autenticidad', valor: 'Original, no réplica' },
+      // COMPLETAR: reemplazar CONFIRMAR por la medida, por ejemplo '80 cm'
       { label: 'Diámetro', valor: CONFIRMAR },
     ],
     fotos: 4,
@@ -623,6 +626,7 @@ export const PIEZAS: Pieza[] = [
     detalles: [
       { label: 'Materiales', valor: 'Bronce dorado, plumas, mecanismo interior' },
       { label: 'Base', valor: 'Cilíndrica, cincelada con guirnaldas' },
+      // COMPLETAR: reemplazar CONFIRMAR por el dato, por ejemplo 'A cuerda, funcionando' y '30 cm'
       { label: 'Mecanismo', valor: CONFIRMAR },
       { label: 'Altura', valor: CONFIRMAR },
     ],

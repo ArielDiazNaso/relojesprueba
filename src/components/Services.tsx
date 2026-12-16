@@ -12,8 +12,9 @@ export function Services() {
           Del cambio de pila <em>al cuadrante restaurado</em>
         </h2>
         <p className="section__lead">
-          No solo vendemos piezas de colección: resolvemos desde una pila o un cristal hasta un repintado de cuadrante o
-          un repuesto difícil, con nuestro taller de respaldo en CABA.
+          No solo vendemos piezas de colección, también todo tipo de relojes: quartz, cuerda manual y automáticos, vintage
+          y modernos. Resolvemos desde una pila o un plexiglass hasta un repintado de cuadrante o un repuesto difícil.
+          Consultá por restauraciones.
         </p>
       </div>
       {SERVICE_GROUPS.map((group) => (
@@ -27,7 +28,6 @@ export function Services() {
               <li key={s.id} className="service-card">
                 <div className="service-card__top">
                   <ServiceIcon name={s.icono} />
-                  {s.caba && <span className="service-card__tag">Taller CABA</span>}
                 </div>
                 <h4 className="service-card__title">{s.titulo}</h4>
                 <p className="service-card__text">{s.texto}</p>
