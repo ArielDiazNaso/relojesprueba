@@ -3,6 +3,7 @@ import { LEGAL_ACTUALIZADO, LEGAL_SECTIONS } from '../config/legal';
 import { SERVICE_GROUPS } from '../config/services';
 import { site, whatsappUrl } from '../config/site';
 import { Catalog } from './Catalog';
+import { Diamonds } from './Diamonds';
 import { GoldBuying } from './GoldBuying';
 import { MilitariaTeaser } from './MilitariaPage';
 import { PocketSection } from './PocketSection';
@@ -69,6 +70,8 @@ export function Home() {
       <Services />
 
       <GoldBuying />
+
+      <Diamonds />
 
       <Catalog />
 
