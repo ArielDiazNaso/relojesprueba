@@ -30,6 +30,13 @@ export function OriginMark({ origen }: { origen: WatchData['origen'] }) {
           <path d="M21.3 0H29a3 3 0 0 1 3 3v26a3 3 0 0 1-3 3h-7.7z" fill="#a8322c" />
         </svg>
       )}
+      {origen.bandera === 'US' && (
+        <svg className="origin__flag" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="3" fill="#ece9e1" />
+          <path d="M0 4h32v4H0zM0 12h32v4H0zM0 20h32v4H0zM0 28h32v4H0z" fill="#a8322c" />
+          <path d="M3 0h14v17H0V3a3 3 0 0 1 3-3z" fill="#34456b" />
+        </svg>
+      )}
       {origen.bandera === 'JP' && (
         <svg className="origin__flag" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <rect width="32" height="32" rx="3" fill="#d8d4ca" />

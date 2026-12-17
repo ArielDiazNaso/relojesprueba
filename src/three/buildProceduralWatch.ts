@@ -21,6 +21,7 @@ import { buildOrisDress } from './oris/buildOrisDress';
 import { buildBaikalChrono } from './baikal/buildBaikalChrono';
 import { buildTag1500 } from './tag1500/buildTag1500';
 import { buildCitizenTonneau } from './citizenTonneau/buildCitizenTonneau';
+import { buildBulova } from './bulova/buildBulova';
 import { buildFestina } from './festina/buildFestina';
 import { buildAtomik } from './atomik/buildAtomik';
 import { buildTagSel } from './tagsel/buildTagSel';
@@ -52,6 +53,7 @@ export function buildProceduralWatch(opts: {
   if (style.forma === 'baikal') return buildBaikalChrono({ maxAnisotropy: opts.maxAnisotropy, style });
   if (style.forma === 'tag1500') return buildTag1500({ ...opts, style });
   if (style.forma === 'citizenTonneau') return buildCitizenTonneau({ ...opts, style });
+  if (style.forma === 'bulova') return buildBulova({ ...opts, style });
   if (style.forma === 'festina') return buildFestina({ ...opts, style });
   if (style.forma === 'atomik') return buildAtomik({ ...opts, style });
   if (style.forma === 'tagsel') return buildTagSel({ ...opts, style });

@@ -25,8 +25,9 @@ export interface ModelStyle {
   // 'citizenTonneau': cronógrafo de cuarzo de caja barril con esfera grafito y dorada, indicador de días y brazalete integrado (src/three/citizenTonneau/); usa `firma` y `cierreGrabado`.
   // 'diesel': cronógrafo de cuarzo con guarda lateral azul, placas atornilladas y brazalete (src/three/diesel/); usa `firma`.
   // 'jaguar': Dual Time de cuarzo con disco de 24 h que funciona, numerales luminosos y correa de cuero (src/three/jaguar/).
+  // 'bulova': cronógrafo de cuarzo de alta frecuencia con bisel TACHYMETER, tres subesferas, pulsadores anchos y correa de cuero con pespunte (src/three/bulova/); usa `firma`.
   // 'longines': automático de caja tonneau, brazalete integrado con cierre alado y calibre en cinco capas (src/three/longines/).
-  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator' | 'crono-cojin' | 'panda' | 'bullhead' | 'oris' | 'baikal' | 'tag1500' | 'hilfiger' | 'tagsel' | 'atomik' | 'festina' | 'citizenTonneau' | 'diesel' | 'jaguar' | 'longines';
+  forma?: 'redonda' | 'tank' | 'vintage' | 'cojin' | 'navigator' | 'crono-cojin' | 'panda' | 'bullhead' | 'oris' | 'baikal' | 'tag1500' | 'hilfiger' | 'tagsel' | 'atomik' | 'festina' | 'citizenTonneau' | 'diesel' | 'jaguar' | 'longines' | 'bulova';
   /** Caja, bisel, corona, pulsadores, índices y agujas. */
   metal: 'acero' | 'oro';
   /**
