@@ -8,6 +8,7 @@ import { GoldBuying } from './GoldBuying';
 import { MilitariaTeaser } from './MilitariaPage';
 import { PocketSection } from './PocketSection';
 import { Services } from './Services';
+import { Straps } from './Straps';
 import { StoreSection } from './StoreSection';
 
 const STRIP = SERVICE_GROUPS.flatMap((g) => g.servicios.map((s) => s.titulo));
@@ -68,6 +69,8 @@ export function Home() {
       </div>
 
       <Services />
+
+      <Straps />
 
       <GoldBuying />
 

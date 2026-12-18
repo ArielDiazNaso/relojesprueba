@@ -89,7 +89,7 @@ export const PIEZAS_BOLSILLO: PiezaBolsillo[] = [
       { label: 'Estado', valor: CONFIRMAR },
     ],
     marcas: ['Slava', '20 jewels', 'Made in USSR'],
-    fotos: 6,
+    fotos: 7,
   },
   {
     slug: 'aureole-cronometro',
@@ -105,7 +105,7 @@ export const PIEZAS_BOLSILLO: PiezaBolsillo[] = [
       { label: 'Estado', valor: CONFIRMAR },
     ],
     marcas: ['Aureole', 'Swiss Made'],
-    fotos: 4,
+    fotos: 5,
   },
   {
     slug: 'longines-cronometro-medical',
