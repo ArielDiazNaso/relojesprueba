@@ -45,7 +45,6 @@ export const jaguarJ628: WatchData = {
   estado: '',
   catalogImage: { src: `${DIR}/catalogo.jpg`, alt: 'Jaguar J628 Dual Time de frente sobre fondo negro: esfera negra y correa de cuero', ancho: 864, alto: 1152 },
   banner: { src: `${DIR}/banner.jpg`, alt: 'Jaguar J628 de frente y de dorso, con su estuche original y los manuales', ancho: 1344, alto: 756 },
-  catalogoEnFicha: true,
   fotos: [principal],
   realPhotos: [
     { ...principal, foco: '50% 78%' },

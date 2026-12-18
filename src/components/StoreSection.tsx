@@ -1,4 +1,5 @@
 import { site, telefonoUrl, whatsappUrl } from '../config/site';
+import { ZoomPhoto } from './Lightbox';
 import { STORE_INTRO, STORE_PHOTOS, STORE_PILLARS } from '../config/store';
 import '../styles/store.css';
 
@@ -24,17 +25,17 @@ export function StoreSection() {
       </div>
 
       {STORE_PHOTOS.length > 0 && (
-        <div className="store__photos" data-count={STORE_PHOTOS.length}>
+        <div className="store__photos" data-zoom-group data-count={STORE_PHOTOS.length}>
           {STORE_PHOTOS.map((f, i) => (
             <figure key={f.src} className="store__photo">
-              <img
+              <ZoomPhoto src={f.src} alt={f.alt}><img
                 src={f.src}
                 alt={f.alt}
                 width={1280}
                 height={720}
                 loading={i === 0 ? 'eager' : 'lazy'}
                 decoding="async"
-              />
+              /></ZoomPhoto>
               <figcaption>{f.pie}</figcaption>
             </figure>
           ))}

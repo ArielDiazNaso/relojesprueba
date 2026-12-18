@@ -42,8 +42,6 @@ export interface WatchData {
   catalogImage?: WatchPhoto;
   /** Banner horizontal (16:9 recomendado) que abre la ficha del reloj. Si falta, la ficha arranca con el texto. */
   banner?: WatchPhoto;
-  /** Muestra la imagen de catálogo como primer bloque de la ficha, arriba del banner. */
-  catalogoEnFicha?: boolean;
   /** Fotos de estudio o de archivo. La primera es el respaldo de `catalogImage`. */
   fotos: WatchPhoto[];
   /**

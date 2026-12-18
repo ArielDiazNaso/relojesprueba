@@ -1,4 +1,5 @@
 import { Home } from './components/Home';
+import { LightboxHost } from './components/Lightbox';
 import { MilitariaPage } from './components/MilitariaPage';
 import { SiteFooter, SiteHeader } from './components/SiteChrome';
 import { WatchPage } from './components/WatchPage';
@@ -52,6 +53,7 @@ export function App() {
       />
       {watch ? <WatchPage key={watch.slug} watch={watch} /> : militaria ? <MilitariaPage /> : <Home />}
       <SiteFooter />
+      <LightboxHost />
     </>
   );
 }

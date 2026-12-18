@@ -2,7 +2,7 @@
  * Catálogo de Militaria y Antigüedades. Separado de la relojería: no comparte datos con src/watches.
  *
  * Fotos: public/images/militaria-antiguedades/<slug>/<n>.jpg (original) y <n>-min.jpg (miniatura de 640 px).
- * La primera foto es la portada de la tarjeta. Para sumar una pieza: crear la carpeta con las fotos
+ * La primera foto es la portada de la tarjeta (o la primera de «orden», si la pieza lo define). Para sumar una pieza: crear la carpeta con las fotos
  * numeradas desde 1 y agregar una entrada acá con `fotos` = cantidad de imágenes.
  *
  * Las épocas, medidas y atribuciones son estimaciones a partir de las fotos. Lo que dice
@@ -41,11 +41,14 @@ export interface Pieza {
   marcas?: string[];
   /** Cantidad de fotos en la carpeta (1.jpg … n.jpg). */
   fotos: number;
+  /** Orden de las fotos si la portada no es la 1.jpg: el primero es la portada. Ej.: [2, 3, 1]. */
+  orden?: number[];
 }
 
 const BASE = '/images/militaria-antiguedades';
-export const fotoSrc = (p: Pieza, n: number) => `${BASE}/${p.slug}/${n}.jpg`;
-export const fotoMin = (p: Pieza, n: number) => `${BASE}/${p.slug}/${n}-min.jpg`;
+const nro = (p: Pieza, n: number) => p.orden?.[n - 1] ?? n;
+export const fotoSrc = (p: Pieza, n: number) => `${BASE}/${p.slug}/${nro(p, n)}.jpg`;
+export const fotoMin = (p: Pieza, n: number) => `${BASE}/${p.slug}/${nro(p, n)}-min.jpg`;
 export const categoriaDe = (id: CategoriaId) => CATEGORIAS.find((c) => c.id === id)!;
 export const mensajePieza = (p: Pieza) =>
   `Hola, vi en la página de La Máquina del Tiempo la pieza «${p.titulo}» y quería consultar por ella.`;
@@ -212,6 +215,7 @@ export const PIEZAS: Pieza[] = [
     ],
     marcas: ['Ejército Argentino', 'Arsenal Esteban de Luca'],
     fotos: 2,
+    orden: [2, 1],
   },
   {
     slug: 'banderin-de-honor-dgef',
@@ -229,6 +233,7 @@ export const PIEZAS: Pieza[] = [
     ],
     marcas: ['Banderín de Honor', 'D.G.E.F.', 'Prov. de Bs. Aires'],
     fotos: 2,
+    orden: [2, 1],
   },
   {
     slug: 'jinetas-palas-armada',
@@ -335,6 +340,7 @@ export const PIEZAS: Pieza[] = [
       { label: 'Largo total', valor: CONFIRMAR },
     ],
     fotos: 4,
+    orden: [2, 3, 4, 1],
   },
   {
     slug: 'daga-gala-empunadura-acanalada',
@@ -530,6 +536,7 @@ export const PIEZAS: Pieza[] = [
     ],
     marcas: ['Armada Argentina', 'Para funcionar invertir el matafuego'],
     fotos: 4,
+    orden: [2, 3, 4, 1],
   },
   {
     slug: 'binoculares-militares-estuche-negro',
@@ -631,6 +638,7 @@ export const PIEZAS: Pieza[] = [
       { label: 'Altura', valor: CONFIRMAR },
     ],
     fotos: 4,
+    orden: [2, 3, 4, 1],
   },
   {
     slug: 'licorera-cristal-garzas-esmaltadas',
@@ -648,6 +656,7 @@ export const PIEZAS: Pieza[] = [
       { label: 'Altura', valor: CONFIRMAR },
     ],
     fotos: 4,
+    orden: [2, 3, 4, 1],
   },
   {
     slug: 'cafetera-porcelana-azul-y-blanca',
@@ -664,6 +673,7 @@ export const PIEZAS: Pieza[] = [
       { label: 'Sello de fábrica', valor: CONFIRMAR },
     ],
     fotos: 5,
+    orden: [2, 3, 4, 5, 1],
   },
   {
     slug: 'jarron-porcelana-canton-rosa',
@@ -681,6 +691,7 @@ export const PIEZAS: Pieza[] = [
       { label: 'Altura', valor: CONFIRMAR },
     ],
     fotos: 3,
+    orden: [3, 1, 2],
   },
   {
     slug: 'juego-cristaleria-filete-dorado',
@@ -697,6 +708,7 @@ export const PIEZAS: Pieza[] = [
       { label: 'Decoración', valor: 'Flores esmaltadas y filete dorado' },
     ],
     fotos: 4,
+    orden: [2, 3, 4, 1],
   },
   {
     slug: 'cigarrera-mapa-argentina',

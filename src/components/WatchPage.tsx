@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { ZoomPhoto } from './Lightbox';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { site, whatsappUrl } from '../config/site';
 import { viewerStore } from '../state/viewerStore';
-import { catalogImageOf, consultaWhatsapp, partsFor, realPhotosOf, watchFullName, watchName } from '../watches';
+import { consultaWhatsapp, partsFor, realPhotosOf, watchFullName, watchName } from '../watches';
 import type { WatchData } from '../watches/types';
 import { Contact, WhatsAppIcon } from './Contact';
 import { Hero } from './Hero';
@@ -20,14 +21,12 @@ const resumenSpecs = (w: WatchData, max = 8) =>
 /**
  * Página de un reloj, de arriba hacia abajo:
  * 1. banner con la ficha (título, historia, datos, WhatsApp) · 2. fotos reales · 3. modelo 3D desarmable.
- * Después, el detalle de piezas y la consulta. La foto de catálogo queda en la vitrina, salvo en las
- * fichas con `catalogoEnFicha`, que abren con ella arriba del banner.
+ * Después, el detalle de piezas y la consulta. La foto de catálogo queda solo en la vitrina.
  */
 export function WatchPage({ watch }: { watch: WatchData }) {
   const mainRef = useRef<HTMLElement>(null);
   const reales = realPhotosOf(watch);
   const datos = resumenSpecs(watch);
-  const catalogo = watch.catalogoEnFicha ? catalogImageOf(watch) : undefined;
   // Foto vertical puesta como banner provisorio: se recorta a 16:9 hasta que llegue el definitivo
   const bannerVertical = !!watch.banner && watch.banner.ancho < watch.banner.alto;
 
@@ -59,13 +58,7 @@ export function WatchPage({ watch }: { watch: WatchData }) {
 
   return (
     <main id="contenido" ref={mainRef}>
-      {catalogo && (
-        <figure className="wp-catalogo">
-          <img src={catalogo.src} alt={catalogo.alt} width={catalogo.ancho} height={catalogo.alto} style={{ objectPosition: catalogo.foco }} />
-        </figure>
-      )}
-
-      {/* 1º Banner con la ficha (2º si la ficha abre con la imagen de catálogo) */}
+      {/* 1º Banner con la ficha */}
       <section
         id="ficha"
         className={`wp-banner${watch.banner ? '' : ' wp-banner--sin-imagen'}${bannerVertical ? ' wp-banner--recorte' : ''}`}
@@ -128,11 +121,11 @@ export function WatchPage({ watch }: { watch: WatchData }) {
             </h2>
             <p className="section__lead">Tomas del reloj que tenemos en el local, tal como está.</p>
           </div>
-          <ul className="real__grid">
+          <ul className="real__grid" data-zoom-group>
             {reales.map((f) => (
               <li key={f.src}>
                 <figure className="real__item">
-                  <img src={f.src} alt={f.alt} width={f.ancho} height={f.alto} loading="lazy" style={{ objectPosition: f.foco }} />
+                  <ZoomPhoto src={f.src} alt={f.alt}><img src={f.src} alt={f.alt} width={f.ancho} height={f.alto} loading="lazy" style={{ objectPosition: f.foco }} /></ZoomPhoto>
                   <figcaption>{f.alt}</figcaption>
                 </figure>
               </li>

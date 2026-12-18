@@ -1,4 +1,5 @@
 import { gold } from '../config/gold';
+import { ZoomPhoto } from './Lightbox';
 import { site, telefonoUrl, whatsappUrl } from '../config/site';
 import '../styles/gold.css';
 
@@ -20,11 +21,11 @@ export function GoldBuying() {
           </ul>
         </header>
 
-        <ul className="gold__gallery" role="list">
+        <ul className="gold__gallery" role="list" data-zoom-group>
           {gold.fotos.map((f) => (
             <li key={f.src}>
               <figure className="gold__photo">
-                <img src={f.src} alt={f.alt} width={f.ancho} height={f.alto} loading="lazy" decoding="async" />
+                <ZoomPhoto src={f.src} alt={f.alt}><img src={f.src} alt={f.alt} width={f.ancho} height={f.alto} loading="lazy" decoding="async" /></ZoomPhoto>
                 <figcaption>{f.pie}</figcaption>
               </figure>
             </li>

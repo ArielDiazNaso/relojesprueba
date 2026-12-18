@@ -49,7 +49,6 @@ export const dieselDz4412: WatchData = {
   estado: '',
   catalogImage: { src: `${DIR}/catalogo.jpg`, alt: 'Diesel DZ-4412 de frente sobre fondo negro: esfera azul y brazalete de acero', ancho: 864, alto: 1152 },
   banner: { src: `${DIR}/banner.jpg`, alt: 'Diesel DZ-4412 de frente y de dorso, con su estuche, manual y correa negra', ancho: 1344, alto: 756 },
-  catalogoEnFicha: true,
   fotos: [principal],
   realPhotos: [
     principal,

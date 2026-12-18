@@ -47,7 +47,6 @@ export const longinesConquestAutomatic: WatchData = {
   estado: '',
   catalogImage: { src: `${DIR}/catalogo.jpg`, alt: 'Longines Conquest Automatic de frente sobre fondo negro: caja tonneau y esfera plateada', ancho: 864, alto: 1152 },
   banner: { src: `${DIR}/banner.jpg`, alt: 'Longines Conquest Automatic de frente y de dorso, con su estuche rojo y la boleta', ancho: 1344, alto: 756 },
-  catalogoEnFicha: true,
   fotos: [principal],
   realPhotos: [
     { ...principal, foco: '50% 75%' },
