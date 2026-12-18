@@ -153,7 +153,7 @@ export const PIEZAS_BOLSILLO: PiezaBolsillo[] = [
       { label: 'Estado', valor: CONFIRMAR },
     ],
     marcas: ['Breitling Genève', '1/5', 'Swiss'],
-    fotos: 5,
+    fotos: 8,
   },
   {
     slug: 'heuer-cronometro-regularidad',
