@@ -131,7 +131,7 @@ html:has(.home) {
   inset: 0;
   z-index: -2;
   background: url('/relojes/delbana-68002/frontal.jpg') center 40% / cover no-repeat;
-  filter: blur(1px) saturate(1);
+  filter: brightness(1.2) contrast(1.12) saturate(1.08);
 }
 .home-hero::after {
   content: '';
@@ -139,10 +139,11 @@ html:has(.home) {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse 70% 55% at 50% 45%, rgba(10, 9, 8, 0.36), rgba(10, 9, 8, 0.66) 75%),
-    linear-gradient(180deg, rgba(10, 9, 8, 0.4), transparent 40%, #0a0908 98%);
+    radial-gradient(ellipse 70% 55% at 50% 45%, rgba(10, 9, 8, 0.52), rgba(10, 9, 8, 0.2) 80%),
+    linear-gradient(180deg, rgba(10, 9, 8, 0.45), transparent 30%, transparent 62%, #0a0908 98%);
 }
 .home-hero__inner {
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.85), 0 0 3px rgba(0, 0, 0, 0.6);
   display: grid;
   justify-items: center;
   gap: clamp(1rem, 2.4vh, 1.6rem);
