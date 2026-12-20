@@ -4,7 +4,7 @@
  * Fotos: public/pocket-hourglasses/<slug>/<n>.jpg (original) y <n>-min.jpg (miniatura de 640 px).
  * La primera es la portada de la tarjeta. Para sumar una pieza: crear la carpeta con las fotos numeradas
  * desde 1 y agregar una entrada acá con `fotos` = cantidad de imágenes.
- * Con `fotos: 0` la tarjeta es un ejemplo a completar: muestra un dibujo y "Foto próximamente".
+ * Tipos: `bolsillo` = marca la hora; `ampolleta` = cronómetros con pulsadores. La grilla los muestra por separado.
  *
  * Lo que dice "a confirmar" hay que validarlo con el dueño antes de publicarlo como dato firme.
  */
@@ -24,13 +24,13 @@ export const TIPOS: Tipo[] = [
     id: 'bolsillo',
     nombre: 'Relojes de bolsillo',
     singular: 'Reloj de bolsillo',
-    texto: 'Piezas vintage y antiguas: cuerda manual, cajas labradas o lisas, distintos calibres y épocas.',
+    texto: 'Relojes que marcan la hora: cuerda manual, cajas labradas o lisas, distintos calibres y épocas.',
   },
   {
     id: 'ampolleta',
     nombre: 'Ampolletas',
     singular: 'Ampolleta',
-    texto: 'Relojes de arena e instrumentos clásicos de medición en vidrio, bronce y madera.',
+    texto: 'Cronómetros de bolsillo con pulsadores, para medir y cronometrar el tiempo.',
   },
 ];
 
@@ -58,7 +58,39 @@ export const mensajePieza = (p: PiezaBolsillo) =>
 
 const CONFIRMAR = 'A confirmar en el local';
 
-export const PIEZAS_BOLSILLO: PiezaBolsillo[] = [
+const TODAS: PiezaBolsillo[] = [
+  {
+    slug: 'zenith-plata-savonette',
+    tipo: 'bolsillo',
+    titulo: 'Zenith de plata con tapa labrada',
+    epoca: 'Época a confirmar',
+    origen: 'Suiza',
+    descripcion: 'Esfera blanca con números arábigos y escala de 24 horas en rojo. Tapa de plata con grabados florales.',
+    detalles: [
+      { label: 'Cuerda', valor: 'Manual' },
+      { label: 'Caja', valor: 'Plata 0,900, con tapa' },
+      { label: 'Diámetro', valor: CONFIRMAR },
+      { label: 'Estado', valor: 'Marcas de uso en la caja y la tapa interior. Funcionamiento a confirmar' },
+    ],
+    marcas: ['Zenith (esfera)', '0,900', 'Swiss Made'],
+    fotos: 6,
+  },
+  {
+    slug: 'omega-plata-savonette',
+    tipo: 'bolsillo',
+    titulo: 'Omega de plata con tapa',
+    epoca: 'Época a confirmar',
+    origen: 'Suiza',
+    descripcion: 'Esfera color crema con números romanos y segundero a las 6. Caja de plata con escudete para grabar.',
+    detalles: [
+      { label: 'Cuerda', valor: 'Manual' },
+      { label: 'Caja', valor: 'Plata, con tapa. Ley a confirmar' },
+      { label: 'Diámetro', valor: CONFIRMAR },
+      { label: 'Estado', valor: 'Pátina en la tapa y vidrio con marcas. Funcionamiento a confirmar' },
+    ],
+    marcas: ['Omega (esfera y tapa interior)'],
+    fotos: 4,
+  },
   {
     slug: 'howard-savonette-17-rubies',
     tipo: 'bolsillo',
@@ -77,7 +109,7 @@ export const PIEZAS_BOLSILLO: PiezaBolsillo[] = [
   },
   {
     slug: 'slava-cronometro-estuche',
-    tipo: 'bolsillo',
+    tipo: 'ampolleta',
     titulo: 'Cronómetro Slava con estuche de madera',
     epoca: 'Período soviético',
     origen: 'URSS',
@@ -93,7 +125,7 @@ export const PIEZAS_BOLSILLO: PiezaBolsillo[] = [
   },
   {
     slug: 'aureole-cronometro',
-    tipo: 'bolsillo',
+    tipo: 'ampolleta',
     titulo: 'Cronómetro Aureole de dos pulsadores',
     epoca: 'Época a confirmar',
     origen: 'Suiza',
@@ -109,7 +141,7 @@ export const PIEZAS_BOLSILLO: PiezaBolsillo[] = [
   },
   {
     slug: 'longines-cronometro-medical',
-    tipo: 'bolsillo',
+    tipo: 'ampolleta',
     titulo: 'Longines Cronómetro-Médical de plata',
     epoca: 'Época a confirmar',
     origen: 'Suiza',
@@ -141,7 +173,7 @@ export const PIEZAS_BOLSILLO: PiezaBolsillo[] = [
   },
   {
     slug: 'breitling-cronometro',
-    tipo: 'bolsillo',
+    tipo: 'ampolleta',
     titulo: 'Cronómetro Breitling con estuche',
     epoca: 'Época a confirmar',
     origen: 'Suiza',
@@ -157,7 +189,7 @@ export const PIEZAS_BOLSILLO: PiezaBolsillo[] = [
   },
   {
     slug: 'heuer-cronometro-regularidad',
-    tipo: 'bolsillo',
+    tipo: 'ampolleta',
     titulo: 'Cronómetro Heuer «Regularidad N.º 2»',
     epoca: 'Época a confirmar',
     origen: 'Suiza',
@@ -172,50 +204,7 @@ export const PIEZAS_BOLSILLO: PiezaBolsillo[] = [
     fotos: 4,
   },
 
-  /* COMPLETAR: ejemplos. Reemplazar título, datos y `fotos` cuando lleguen las piezas reales. */
-  {
-    slug: 'ampolleta-bronce',
-    tipo: 'ampolleta',
-    titulo: 'Ampolleta de bronce',
-    epoca: 'Época a confirmar',
-    origen: 'Origen a confirmar',
-    descripcion: 'Reloj de arena con ampollas de vidrio y estructura de bronce.',
-    detalles: [
-      { label: 'Materiales', valor: 'Vidrio y bronce' },
-      { label: 'Duración', valor: CONFIRMAR },
-      { label: 'Altura', valor: CONFIRMAR },
-      { label: 'Estado', valor: CONFIRMAR },
-    ],
-    fotos: 0,
-  },
-  {
-    slug: 'ampolleta-madera',
-    tipo: 'ampolleta',
-    titulo: 'Ampolleta de madera',
-    epoca: 'Época a confirmar',
-    origen: 'Origen a confirmar',
-    descripcion: 'Reloj de arena con ampollas de vidrio y columnas de madera.',
-    detalles: [
-      { label: 'Materiales', valor: 'Vidrio y madera' },
-      { label: 'Duración', valor: CONFIRMAR },
-      { label: 'Altura', valor: CONFIRMAR },
-      { label: 'Estado', valor: CONFIRMAR },
-    ],
-    fotos: 0,
-  },
-  {
-    slug: 'ampolleta-bronce-madera',
-    tipo: 'ampolleta',
-    titulo: 'Ampolleta de bronce y madera',
-    epoca: 'Época a confirmar',
-    origen: 'Origen a confirmar',
-    descripcion: 'Reloj de arena con bases de madera y herrajes de bronce.',
-    detalles: [
-      { label: 'Materiales', valor: 'Vidrio, bronce y madera' },
-      { label: 'Duración', valor: CONFIRMAR },
-      { label: 'Altura', valor: CONFIRMAR },
-      { label: 'Estado', valor: CONFIRMAR },
-    ],
-    fotos: 0,
-  },
 ];
+
+/** Primero los relojes de bolsillo (marcan la hora) y después las ampolletas (cronómetros con pulsadores), sin mezclar. */
+export const PIEZAS_BOLSILLO: PiezaBolsillo[] = [...TODAS.filter((p) => p.tipo === 'bolsillo'), ...TODAS.filter((p) => p.tipo === 'ampolleta')];
