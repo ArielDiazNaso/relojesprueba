@@ -36,7 +36,7 @@ export const site: SiteConfig = {
   email: '',
   instagram: 'lamaquinadeltiempo_mdp',
   mapa: 'https://www.google.com/maps/search/?api=1&query=La+M%C3%A1quina+del+Tiempo+Galer%C3%ADa+Luro+Mar+del+Plata',
-  reputacion: '4,9 en Google, con más de 120 opiniones',
+  reputacion: '4,9 en Google Maps, con casi 200 calificaciones',
 };
 
 /**

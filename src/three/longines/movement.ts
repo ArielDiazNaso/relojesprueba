@@ -30,7 +30,7 @@ function spiral(r0: number, r1: number, turns: number, thick: number, mat: MeshP
  * Calibre automático en cinco capas: calendario, platina, barrilete con su muelle y rodaje hasta el
  * escape, puentes con côtes de Genève y volante con espiral, y la masa oscilante grabada.
  */
-export function buildLonginesMovement(an: number) {
+export function buildLonginesMovement(an: number, legendText = 'LONGINES · AUTOMATIC · SWISS') {
   const steel = shiny();
   const brushed = satin(0.3);
   const brass = gilt();
@@ -201,7 +201,7 @@ export function buildLonginesMovement(an: number) {
   mass.position.z = -6.05;
   const legend = new Mesh(
     new CircleGeometry(R, 96),
-    new MeshPhysicalMaterial({ map: arcLegend('LONGINES · AUTOMATIC · SWISS', 0.865, an, { size: 62, weight: 700, color: '#4a3210' }), transparent: true, alphaTest: 0.2, roughness: 0.5, metalness: 0.3 }),
+    new MeshPhysicalMaterial({ map: arcLegend(legendText, 0.865, an, { size: 62, weight: 700, color: '#4a3210' }), transparent: true, alphaTest: 0.2, roughness: 0.5, metalness: 0.3 }),
   );
   legend.rotation.y = Math.PI;
   legend.position.z = -6.2;

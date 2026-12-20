@@ -29,6 +29,7 @@ import { buildHilfigerWatch } from './hilfiger/buildHilfigerWatch';
 import { buildDiesel } from './diesel/buildDiesel';
 import { buildJaguar } from './jaguar/buildJaguar';
 import { buildLongines } from './longines/buildLongines';
+import { buildKingDiver, buildWorldDiver } from './orient/buildOrient';
 import type { ExplodeNode, PartAnchor, WatchModel } from './types';
 
 /**
@@ -61,6 +62,8 @@ export function buildProceduralWatch(opts: {
   if (style.forma === 'diesel') return buildDiesel({ ...opts, style });
   if (style.forma === 'jaguar') return buildJaguar({ ...opts, style });
   if (style.forma === 'longines') return buildLongines({ ...opts, style });
+  if (style.forma === 'orientKing') return buildKingDiver({ ...opts, style });
+  if (style.forma === 'orientWorld') return buildWorldDiver({ ...opts, style });
   const inMetal = <T,>(build: () => T) => withMetal(style.metal, build);
   const root = new Group();
   root.name = 'reloj';
