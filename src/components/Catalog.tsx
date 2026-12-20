@@ -3,14 +3,11 @@ import { SOLD } from '../config/sold';
 import { onNavClick, watchHref } from '../router';
 import { WATCHES, catalogImageOf, watchName } from '../watches';
 
-/** Vitrina: grilla de fotos de catálogo. Cada una abre la ficha del reloj; los vendidos van solo como foto, a la mitad de la grilla. */
+/** Vitrina: grilla de fotos de catálogo. Cada una abre la ficha del reloj; los vendidos van solo como foto con su nombre, mezclados entre los demás. */
 export function Catalog() {
-  const mitad = Math.floor(WATCHES.length / 2);
-  const items = [
-    ...WATCHES.slice(0, mitad).map((w) => ({ w })),
-    ...SOLD.map((v) => ({ v })),
-    ...WATCHES.slice(mitad).map((w) => ({ w })),
-  ];
+  // Los vendidos se mezclan entre los publicados: uno al tercio y otro a los dos tercios de la grilla
+  const items: ({ w: (typeof WATCHES)[number] } | { v: (typeof SOLD)[number] })[] = WATCHES.map((w) => ({ w }));
+  SOLD.forEach((v, i) => items.splice(Math.round((WATCHES.length * (i + 1)) / (SOLD.length + 1)) + i, 0, { v }));
   return (
     <section id="relojes" className="catalog" aria-labelledby="catalog-title">
       <header className="section__intro">
@@ -27,6 +24,11 @@ export function Catalog() {
             return (
               <li key={v.src} className="tile tile--sold">
                 <img src={v.src} alt={v.alt} width={v.ancho} height={v.alto} loading="lazy" />
+                <span className="tile__caption">
+                  <span className="tile__brand">{v.marca}</span>
+                  <span className="tile__name">{v.modelo}</span>
+                  <span className="tile__more" aria-hidden="true">Vendido</span>
+                </span>
               </li>
             );
           }
