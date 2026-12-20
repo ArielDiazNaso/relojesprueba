@@ -1,9 +1,16 @@
 import { site, whatsappUrl } from '../config/site';
+import { SOLD } from '../config/sold';
 import { onNavClick, watchHref } from '../router';
 import { WATCHES, catalogImageOf, watchName } from '../watches';
 
-/** Vitrina: grilla de fotos de catálogo. Cada una abre la ficha del reloj. */
+/** Vitrina: grilla de fotos de catálogo. Cada una abre la ficha del reloj; los vendidos van solo como foto, a la mitad de la grilla. */
 export function Catalog() {
+  const mitad = Math.floor(WATCHES.length / 2);
+  const items = [
+    ...WATCHES.slice(0, mitad).map((w) => ({ w })),
+    ...SOLD.map((v) => ({ v })),
+    ...WATCHES.slice(mitad).map((w) => ({ w })),
+  ];
   return (
     <section id="relojes" className="catalog" aria-labelledby="catalog-title">
       <header className="section__intro">
@@ -14,7 +21,16 @@ export function Catalog() {
       </header>
 
       <ul className="catalog__grid" role="list">
-        {WATCHES.map((w) => {
+        {items.map((it) => {
+          if ('v' in it) {
+            const v = it.v;
+            return (
+              <li key={v.src} className="tile tile--sold">
+                <img src={v.src} alt={v.alt} width={v.ancho} height={v.alto} loading="lazy" />
+              </li>
+            );
+          }
+          const w = it.w;
           const img = catalogImageOf(w);
           return (
             <li key={w.slug}>

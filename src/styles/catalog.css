@@ -405,3 +405,15 @@
 .lazy-slot {
   min-height: 100svh;
 }
+
+/* Vendidos: solo la foto, sin enlace ni movimiento */
+.tile--sold {
+  height: auto;
+  align-self: start;
+}
+.tile--sold::before {
+  display: none;
+}
+.tile--sold img {
+  display: block;
+}
