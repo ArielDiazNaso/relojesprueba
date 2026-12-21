@@ -60,6 +60,38 @@ const CONFIRMAR = 'A confirmar en el local';
 
 const TODAS: PiezaBolsillo[] = [
   {
+    slug: 'nardin-plata-savonette',
+    tipo: 'bolsillo',
+    titulo: 'Ulysse Nardin de plata con tapa',
+    epoca: 'Época a confirmar',
+    origen: 'Suiza',
+    descripcion: 'Esfera blanca con números arábigos y segundero a las 6. En la tapa interior, grabados de premios de cronometría.',
+    detalles: [
+      { label: 'Cuerda', valor: 'Manual, máquina firmada U. Nardin, con rubíes' },
+      { label: 'Caja', valor: 'Plata 0,900, con tapa' },
+      { label: 'Diámetro', valor: CONFIRMAR },
+      { label: 'Estado', valor: 'Marcas de uso en la caja. Un golpe en el esmalte de la esfera, cerca del 4. Funcionamiento a confirmar' },
+    ],
+    marcas: ['U. Nardin · Locle & Genève', '0,900', 'Chronomètres Marine et Poche', 'Buenos-Aires 1910'],
+    fotos: 12,
+  },
+  {
+    slug: 'duplex-navegacion',
+    tipo: 'ampolleta',
+    titulo: 'Cronómetro Duplex «Navegación»',
+    epoca: 'Época a confirmar',
+    origen: 'Suiza',
+    descripcion: 'Cronómetro de mano con dos agujas centrales y un pequeño contador de 30. Tapa grabada «Navegación».',
+    detalles: [
+      { label: 'Cuerda', valor: 'Manual. Puente con leyenda en español sobre piezas de recambio' },
+      { label: 'Caja', valor: 'Metal plateado, con tapa lisa' },
+      { label: 'Diámetro', valor: CONFIRMAR },
+      { label: 'Estado', valor: 'Rayas en la esfera y el vidrio. Funcionamiento a confirmar' },
+    ],
+    marcas: ['Duplex', 'Suiza', 'Navegación 793226', 'Nº 3364 · D.R.P. 388992'],
+    fotos: 8,
+  },
+  {
     slug: 'zenith-plata-savonette',
     tipo: 'bolsillo',
     titulo: 'Zenith de plata con tapa labrada',
