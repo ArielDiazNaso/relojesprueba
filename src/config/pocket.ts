@@ -141,11 +141,11 @@ const TODAS: PiezaBolsillo[] = [
   },
   {
     slug: 'longines-cronometro-medical',
-    tipo: 'ampolleta',
-    titulo: 'Longines Cronómetro-Médical de plata',
+    tipo: 'bolsillo',
+    titulo: 'Longines monopulsante de plata',
     epoca: 'Época a confirmar',
     origen: 'Suiza',
-    descripcion: 'Cronógrafo de bolsillo para médicos, con escala para medir el pulso cada 30 pulsaciones. Incluye cadena.',
+    descripcion: 'Reloj de bolsillo con cronógrafo monopulsante y contador de minutos. Escala de 30 pulsaciones en la esfera. Incluye cadena.',
     detalles: [
       { label: 'Cuerda', valor: 'Manual, máquina firmada Longines' },
       { label: 'Caja', valor: 'Plata 0,900, con doble tapa trasera' },
