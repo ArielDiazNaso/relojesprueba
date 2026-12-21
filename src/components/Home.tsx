@@ -29,7 +29,7 @@ export function Home() {
         <div className="home-hero__photo" aria-hidden="true" />
         <div className="home-hero__inner">
           <p className="home-hero__badge" data-enter>
-            Galería Luro, Local 8, Mar del Plata
+            {site.direccion}
           </p>
           <h1 id="home-title" className="home-hero__title" data-enter>
             El Tiempo <em>se cuida.</em>
@@ -50,7 +50,10 @@ export function Home() {
           </div>
           {site.reputacion && (
             <p className="home-hero__proof" data-enter>
-              <span aria-hidden="true">★</span> {site.reputacion}
+              {site.reputacion}
+              <span className="home-hero__stars" aria-hidden="true">
+                ★★★★★
+              </span>
             </p>
           )}
           <p className="home-hero__note" data-enter>

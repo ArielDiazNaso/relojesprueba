@@ -209,8 +209,19 @@ html:has(.home) {
   line-height: 1.5;
   text-wrap: balance;
 }
-.home-hero__proof span {
-  color: var(--oro);
+/* Estrellas de Google: 4,9 de 5, la última queda apenas incompleta */
+.home-hero__stars {
+  display: block;
+  width: fit-content;
+  margin: 0.3rem auto 0;
+  text-shadow: none;
+  font-size: 1.375rem;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: transparent;
+  background: linear-gradient(90deg, var(--oro) 96%, var(--acero-tenue) 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 @media (max-width: 560px) {
   .home-hero__actions {

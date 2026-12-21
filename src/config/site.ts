@@ -30,12 +30,12 @@ export const site: SiteConfig = {
   /** Mensaje con el que se abre el chat desde los botones generales. */
   mensajeWhatsapp: 'Hola Gustavo, vi la página de La Máquina del Tiempo y quería hacerte una consulta.',
 
-  direccion: 'Galería Luro, Local 8, Mar del Plata',
+  direccion: 'Galería Luro, Av. Pedro Luro 3050, Local 8, Mar del Plata',
   horario: 'Lunes a Viernes de 9.30 a 18 hs. Sábados: de 9.30 a 13 hs.',
   telefono: '(223) 599-7500',
   email: '',
   instagram: 'lamaquinadeltiempo_mdp',
-  mapa: 'https://www.google.com/maps/search/?api=1&query=La+M%C3%A1quina+del+Tiempo+Galer%C3%ADa+Luro+Mar+del+Plata',
+  mapa: 'https://www.google.com/maps/search/?api=1&query=La+M%C3%A1quina+del+Tiempo+Galer%C3%ADa+Luro+Av.+Pedro+Luro+3050+Mar+del+Plata',
   reputacion: '4,9 en Google, con casi 200 opiniones',
 };
 
