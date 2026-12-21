@@ -42,7 +42,7 @@ export function PocketSection() {
           <li key={p.slug} className="pocket__item">
             <button type="button" className="mil-card" onClick={() => setAbierta(p)} aria-haspopup="dialog">
               <span className="mil-card__media">
-                {p.fotos > 0 ? <img src={fotoMin(p, 1)} alt="" loading="lazy" decoding="async" /> : <SinFoto />}
+                {p.fotos > 0 ? <img src={fotoMin(p, 1)} alt={p.titulo} loading="lazy" decoding="async" /> : <SinFoto />}
                 {p.fotos > 1 && <span className="mil-card__badge">+{p.fotos - 1} fotos</span>}
               </span>
               <span className="mil-card__body">

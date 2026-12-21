@@ -168,6 +168,23 @@ export function Hero({ marca, modelo, origen, categoria, partes, modelStyle }: H
     { scope: sectionRef, dependencies: [viewer, reducedMotion], revertOnUpdate: true },
   );
 
+  // El despiece va atado al scroll: si las fotos de arriba cambian el alto de la página al
+  // cargar, se vuelven a calcular los tramos para que no se desfasen.
+  useEffect(() => {
+    const el = sectionRef.current?.closest('main');
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    let t = 0;
+    const ro = new ResizeObserver(() => {
+      window.clearTimeout(t);
+      t = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+    });
+    ro.observe(el);
+    return () => {
+      window.clearTimeout(t);
+      ro.disconnect();
+    };
+  }, []);
+
   /** Scroll de la ventana que corresponde a un nivel de despiece. */
   const scrollFor = (explode: number) => {
     const section = sectionRef.current!;

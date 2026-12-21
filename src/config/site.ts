@@ -3,6 +3,8 @@
  * Los campos vacíos ('') no se muestran en la página.
  */
 export interface SiteConfig {
+  /** Dirección pública del sitio, sin barra al final. La usan Google y las redes. */
+  url: string;
   nombre: string;
   bajada: string;
   whatsapp: string;
@@ -21,6 +23,7 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
+  url: 'https://lamaquinadeltiempomdq.com',
   nombre: 'La Máquina del Tiempo',
   bajada: 'Relojería y Antigüedades',
 

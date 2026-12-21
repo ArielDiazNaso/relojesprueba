@@ -1,9 +1,11 @@
+import { useEffect } from 'react';
 import { Home } from './components/Home';
 import { LightboxHost } from './components/Lightbox';
 import { MilitariaPage } from './components/MilitariaPage';
 import { SiteFooter, SiteHeader } from './components/SiteChrome';
 import { WatchPage } from './components/WatchPage';
 import { MILITARIA, militariaHref, useCollection, useWatchSlug } from './router';
+import { absoluta, seoDe } from './seo';
 import { consultaWhatsapp, findWatch } from './watches';
 
 const WATCH_NAV = [
@@ -32,11 +34,20 @@ const MILITARIA_NAV = [
 
 export function App() {
   // Si el slug no existe (enlace viejo o mal copiado) se muestra la vitrina
-  const watch = findWatch(useWatchSlug());
+  const slug = useWatchSlug();
+  const watch = findWatch(slug);
   const coleccion = useCollection();
   const militaria = !watch && coleccion === MILITARIA;
 
   const page = watch ? watch.slug : militaria ? MILITARIA : 'inicio';
+
+  // Al pasar de una página a otra sin recargar se actualiza lo que leen el navegador y los buscadores
+  useEffect(() => {
+    const seo = seoDe(slug, coleccion);
+    document.title = seo.titulo;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', seo.descripcion);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', absoluta(seo.ruta));
+  }, [slug, coleccion]);
 
   return (
     <>

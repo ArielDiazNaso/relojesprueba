@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import {
   CATEGORIAS,
   PIEZAS,
@@ -20,11 +20,12 @@ const PARAM = 'pieza';
 /** Página de Militaria y Antigüedades: filtros por categoría, grilla de piezas y visor a pantalla completa. */
 export function MilitariaPage() {
   const [filtro, setFiltro] = useState<Filtro>('todos');
-  // Un enlace compartido con "&pieza=<slug>" abre el visor directo en esa pieza
-  const [abierta, setAbierta] = useState<Pieza | null>(() => {
+  const [abierta, setAbierta] = useState<Pieza | null>(null);
+  // Un enlace compartido con "?pieza=<slug>" abre el visor directo en esa pieza
+  useEffect(() => {
     const slug = new URLSearchParams(window.location.search).get(PARAM);
-    return PIEZAS.find((p) => p.slug === slug) ?? null;
-  });
+    setAbierta(PIEZAS.find((p) => p.slug === slug) ?? null);
+  }, []);
 
   const visibles = useMemo(() => (filtro === 'todos' ? PIEZAS : PIEZAS.filter((p) => p.categoria === filtro)), [filtro]);
 
@@ -81,7 +82,7 @@ export function MilitariaPage() {
             <li key={p.slug} style={{ '--i': Math.min(i, 12) } as CSSProperties}>
               <button type="button" className="mil-card" onClick={() => abrir(p)} aria-haspopup="dialog">
                 <span className="mil-card__media">
-                  <img src={fotoMin(p, 1)} alt="" loading={i < 8 ? 'eager' : 'lazy'} decoding="async" />
+                  <img src={fotoMin(p, 1)} alt={p.titulo} loading={i < 8 ? 'eager' : 'lazy'} decoding="async" />
                   {p.fotos > 1 && <span className="mil-card__badge">+{p.fotos - 1} fotos</span>}
                 </span>
                 <span className="mil-card__body">

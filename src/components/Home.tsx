@@ -87,7 +87,7 @@ export function Home() {
 
       <StoreSection />
 
-      <section id="legal" className="legal" aria-labelledby="legal-title">
+      <section id="legal" className="legal" data-nosnippet aria-labelledby="legal-title">
         <details>
           <summary id="legal-title">Términos y aviso legal</summary>
           {provisorio && <p className="legal__draft">Textos provisorios, pendientes de redacción final.</p>}

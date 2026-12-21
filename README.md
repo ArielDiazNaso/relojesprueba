@@ -78,6 +78,10 @@ src/state/         estado compartido entre el visor y las secciones
 src/styles/        tokens, base, hero y secciones
 ```
 
+## Buscadores (SEO)
+
+`npm run build` genera un HTML con el texto completo para la portada, militaria y cada reloj (`scripts/prerender.mjs`), más `sitemap.xml` y `robots.txt`. Títulos, descripciones y datos estructurados salen de `src/seo.ts`; un reloj nuevo en `src/watches/index.ts` se suma solo. Si cambia el horario en `site.ts`, actualizalo también en `src/seo.ts`.
+
 ## Notas
 
 - El despiece sigue el scroll del primer bloque. Los botones, la escala y la demo mueven ese mismo scroll, así que todo queda sincronizado.

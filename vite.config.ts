@@ -1,9 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   build: {
+    // La compilación auxiliar (la que genera los HTML) no necesita copiar las fotos
+    copyPublicDir: !isSsrBuild,
     target: 'es2022',
     chunkSizeWarningLimit: 900,
     rollupOptions: {
@@ -16,4 +18,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

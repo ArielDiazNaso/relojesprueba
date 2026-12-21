@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 
 /**
  * Monta a los hijos recién cuando el bloque está por entrar en pantalla. Sirve para no crear
@@ -6,11 +6,15 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
  */
 export function LazyMount({ children, id, margin = '800px' }: { children: ReactNode; id?: string; margin?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(() => typeof IntersectionObserver === 'undefined');
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (visible || !el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) setVisible(true);
@@ -21,6 +25,7 @@ export function LazyMount({ children, id, margin = '800px' }: { children: ReactN
     return () => io.disconnect();
   }, [visible, margin]);
 
-  if (visible) return <>{children}</>;
-  return <div id={id} ref={ref} className="lazy-slot" aria-hidden="true" />;
+  const espera = <div id={id} ref={ref} className="lazy-slot" aria-hidden="true" />;
+  // El código del visor también se descarga recién ahí: mientras llega, se mantiene el lugar
+  return visible ? <Suspense fallback={espera}>{children}</Suspense> : espera;
 }

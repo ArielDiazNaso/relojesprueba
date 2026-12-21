@@ -1,15 +1,15 @@
-import { useEffect, useRef } from 'react';
+import { lazy, useEffect } from 'react';
 import { ZoomPhoto } from './Lightbox';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { site, whatsappUrl } from '../config/site';
+import { whatsappUrl } from '../config/site';
 import { viewerStore } from '../state/viewerStore';
-import { consultaWhatsapp, partsFor, realPhotosOf, watchFullName, watchName } from '../watches';
+import { consultaWhatsapp, partsFor, realPhotosOf, watchFullName } from '../watches';
 import type { WatchData } from '../watches/types';
 import { Contact, WhatsAppIcon } from './Contact';
-import { Hero } from './Hero';
 import { LazyMount } from './LazyMount';
 import { OriginMark } from './OriginMark';
 import { Specs } from './Specs';
+
+const Hero = lazy(() => import('./Hero').then((m) => ({ default: m.Hero })));
 
 /** Datos sueltos de todas las fichas técnicas, sin los que están "a confirmar", para el resumen del banner. */
 const resumenSpecs = (w: WatchData, max = 8) =>
@@ -24,40 +24,17 @@ const resumenSpecs = (w: WatchData, max = 8) =>
  * Después, el detalle de piezas y la consulta. La foto de catálogo queda solo en la vitrina.
  */
 export function WatchPage({ watch }: { watch: WatchData }) {
-  const mainRef = useRef<HTMLElement>(null);
   const reales = realPhotosOf(watch);
   const datos = resumenSpecs(watch);
   // Foto vertical puesta como banner provisorio: se recorta a 16:9 hasta que llegue el definitivo
   const bannerVertical = !!watch.banner && watch.banner.ancho < watch.banner.alto;
 
   useEffect(() => {
-    const prev = document.title;
-    document.title = `${watchName(watch)} · ${site.nombre}`;
     viewerStore.reset();
-    return () => {
-      document.title = prev;
-    };
   }, [watch]);
 
-  // El despiece del 3D va atado al scroll: si las fotos de arriba cambian el alto de la página al
-  // cargar, se vuelven a calcular los tramos para que no se desfasen.
-  useEffect(() => {
-    const el = mainRef.current;
-    if (!el || typeof ResizeObserver === 'undefined') return;
-    let t = 0;
-    const ro = new ResizeObserver(() => {
-      window.clearTimeout(t);
-      t = window.setTimeout(() => ScrollTrigger.refresh(), 200);
-    });
-    ro.observe(el);
-    return () => {
-      window.clearTimeout(t);
-      ro.disconnect();
-    };
-  }, []);
-
   return (
-    <main id="contenido" ref={mainRef}>
+    <main id="contenido">
       {/* 1º Banner con la ficha */}
       <section
         id="ficha"
@@ -66,7 +43,7 @@ export function WatchPage({ watch }: { watch: WatchData }) {
       >
         {watch.banner && (
           <figure className="wp-banner__media">
-            <img src={watch.banner.src} alt={watch.banner.alt} width={watch.banner.ancho} height={watch.banner.alto} loading="lazy" style={{ objectPosition: watch.banner.foco }} />
+            <img src={watch.banner.src} alt={watch.banner.alt} width={watch.banner.ancho} height={watch.banner.alto} fetchPriority="high" style={{ objectPosition: watch.banner.foco }} />
           </figure>
         )}
         <div className="wp-banner__body">

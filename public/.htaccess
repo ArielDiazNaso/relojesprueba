@@ -1,0 +1,10 @@
+# Direcciones viejas del sitio: redirección permanente a las nuevas
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{QUERY_STRING} ^reloj=([a-z0-9-]+)$
+RewriteRule ^$ /relojes/%1/? [R=301,L]
+RewriteCond %{QUERY_STRING} ^coleccion=militaria-antiguedades$
+RewriteRule ^$ /militaria-antiguedades/? [R=301,L]
+RewriteCond %{QUERY_STRING} ^coleccion=militaria-antiguedades&pieza=([a-z0-9-]+)$
+RewriteRule ^$ /militaria-antiguedades/?pieza=%1 [R=301,L]
+</IfModule>
